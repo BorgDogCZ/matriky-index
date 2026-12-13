@@ -4,7 +4,7 @@ Stav k 13. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2450 knih** (matrika 2322, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **20 477 stran** převedených strojově (PERO OCR), **4 235 488 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **149 736 zápisů přečtených očima**: narození 62305, sňatky 24673, úmrtí 56501, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1915
+- **149 758 zápisů přečtených očima**: narození 62305, sňatky 24674, úmrtí 56522, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1915
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2450,14 +2450,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O + I-O Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1884, ř.-kat. fara Velké Karlovice, sign. Vs IX 5, inv. č. 2479](https://digi.archives.cz/da/permalink?xid=be880966-f13c-102f-8255-0050568c0263) | matrika | 1786–1884 |  |  | 2 (O 2) |
 | [Z + I-Z Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1884, ř.-kat. fara Velké Karlovice, sign. Vs IX 7, inv. č. 2481](https://digi.archives.cz/da/permalink?xid=be880a56-f13c-102f-8255-0050568c0263) | matrika | 1786–1884 |  |  | 2 (Z 2) |
 | [N, Z, O Halenkov, Hovězí, Nový Hrozenkov, Zděchov 1752–1784, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 1, inv. č. 2445](https://digi.archives.cz/da/permalink?xid=be87f84a-f13c-102f-8255-0050568c0263) | matrika | 1752–1784 |  |  | 12 (N 8 O 4) |
-| [Z + I-Z Nový Hrozenkov 1834–1868, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 10, inv. č. 2454](https://digi.archives.cz/da/permalink?xid=be87fcaa-f13c-102f-8255-0050568c0263) | matrika | 1834–1868 |  |  | 10 (Z 10) |
+| [Z + I-Z Nový Hrozenkov 1834–1868, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 10, inv. č. 2454](https://digi.archives.cz/da/permalink?xid=be87fcaa-f13c-102f-8255-0050568c0263) | matrika | 1834–1868 |  |  | 15 (Z 15) |
 | [N + I-N Nový Hrozenkov 1856–1900, ř.-kat. fara Halenkov, sign. Vs VI 11, inv. č. 2455 (farní sv. III)](https://digi.archives.cz/da/permalink?xid=be87fd18-f13c-102f-8255-0050568c0263) | matrika | 1856–1900 |  |  | 4 (N 4) |
 | [N, I-N Nový Hrozenkov 1873–1892, sign. Vs VI 12, inv. č. 2456 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be87fd86-f13c-102f-8255-0050568c0263) | matrika | 1873–1892 |  |  | 8 (N 8) |
 | [N, I-N Nový Hrozenkov 1893–1896, sign. Vs VI 13, inv. č. 2457 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be87fdfe-f13c-102f-8255-0050568c0263) | matrika | 1893–1896 |  |  | 2 (N 2) |
 | [N, I-N Nový Hrozenkov 1897–1901, sign. Vs VI 14, inv. č. 2458 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be87fe62-f13c-102f-8255-0050568c0263) | matrika | 1897–1901 |  |  | 5 (N 5) |
 | [O + I-O Nový Hrozenkov 1883–1902, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 15 (farní Kn. IV)](https://digi.archives.cz/da/permalink?xid=be87fed0-f13c-102f-8255-0050568c0263) | matrika | 1883–1902 |  |  | 7 (O 7) |
-| [Z + I-Z Nový Hrozenkov 1869–1889, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 17 (inv. č. 2461)](https://digi.archives.cz/da/permalink?xid=be87ffb6-f13c-102f-8255-0050568c0263) | matrika | 1869–1889 |  |  | 6 (Z 6) |
-| [Z, I-Z Nový Hrozenkov 1890–1901, sign. Vs VI 18, inv. č. 2462 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be880024-f13c-102f-8255-0050568c0263) | matrika | 1890–1901 |  |  | 3 (Z 3) |
+| [Z + I-Z Nový Hrozenkov 1869–1889, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 17 (inv. č. 2461)](https://digi.archives.cz/da/permalink?xid=be87ffb6-f13c-102f-8255-0050568c0263) | matrika | 1869–1889 |  |  | 14 (Z 14) |
+| [Z, I-Z Nový Hrozenkov 1890–1901, sign. Vs VI 18, inv. č. 2462 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be880024-f13c-102f-8255-0050568c0263) | matrika | 1890–1901 |  |  | 7 (Z 7) |
 | [N + I-N Nový Hrozenkov 1784–1819, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 2 (inv. č. 2446)](https://digi.archives.cz/da/permalink?xid=be87f912-f13c-102f-8255-0050568c0263) | matrika | 1784–1819 |  |  | 30 (N 30) |
 | [N, I-N Nový Hrozenkov 1902–1912, sign. Vs VI 20, inv. č. 13156 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7ec1) | matrika | 1902–1912 |  |  | 4 (N 4) |
 | [N, I-N Nový Hrozenkov 1913–1921, sign. Vs VI 21, inv. č. 13837 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7ec0) | matrika | 1913–1921 |  |  | 6 (N 6) |
@@ -2465,11 +2465,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O, I-O Nový Hrozenkov 1924–1939, sign. Vs VI 28, inv. č. 13158 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb9) | matrika | 1924–1939 |  |  | 1 (O 1) |
 | [O + I-O Nový Hrozenkov 1939–1946, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 29 (farní sv. 7)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb8) | matrika | 1939–1946 |  |  | 3 (O 3) |
 | [N + I-N Nový Hrozenkov 1820–1849, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 3 (inv. č. 2447)](https://digi.archives.cz/da/permalink?xid=be87f98a-f13c-102f-8255-0050568c0263) | matrika | 1820–1849 |  |  | 34 (N 34) |
-| [Z + I-Z Nový Hrozenkov 1902–1931, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 31 (inv. č. 13159)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb6) | matrika | 1902–1931 |  |  | 11 (Z 11) |
-| [Z, I-Z Nový Hrozenkov 1932–1949, sign. Vs VI 32, inv. č. 14749 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb5) | matrika | 1932–1949 |  |  | 6 (Z 6) |
+| [Z + I-Z Nový Hrozenkov 1902–1931, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 31 (inv. č. 13159)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb6) | matrika | 1902–1931 |  |  | 13 (Z 13) |
+| [Z, I-Z Nový Hrozenkov 1932–1949, sign. Vs VI 32, inv. č. 14749 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb5) | matrika | 1932–1949 |  |  | 8 (Z 8) |
 | [N + I-N Nový Hrozenkov 1850–1864, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 5, inv. č. 2449](https://digi.archives.cz/da/permalink?xid=be87fa70-f13c-102f-8255-0050568c0263) | matrika | 1850–1864 |  |  | 4 (N 4) |
 | [N + I-N Nový Hrozenkov 1865–1873, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 6, inv. č. 2450](https://digi.archives.cz/da/permalink?xid=be87fade-f13c-102f-8255-0050568c0263) | matrika | 1865–1873 |  |  | 10 (N 10) |
-| [O + I-O Nový Hrozenkov 1784–1849, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 7, inv. č. 2451](https://digi.archives.cz/da/permalink?xid=be87fb56-f13c-102f-8255-0050568c0263) | matrika | 1784–1849 |  |  | 30 (O 30) |
+| [O + I-O Nový Hrozenkov 1784–1849, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 7, inv. č. 2451](https://digi.archives.cz/da/permalink?xid=be87fb56-f13c-102f-8255-0050568c0263) | matrika | 1784–1849 |  |  | 31 (O 31) |
 | [O + I-O Nový Hrozenkov 1850–1882, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 8, inv. č. 2452](https://digi.archives.cz/da/permalink?xid=be87fbc4-f13c-102f-8255-0050568c0263) | matrika | 1850–1882 |  |  | 15 (O 15) |
 | [Z, I-Z Nový Hrozenkov 1784–1833, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 9, inv. č. 2453](https://digi.archives.cz/da/permalink?xid=be87fc32-f13c-102f-8255-0050568c0263) | matrika | 1784–1833 |  |  | 4 (Z 4) |
 | [Z + I-Z Zděchov, ř.-kat. fara Zděchov, 1896–1949, sign. Vs X 11 (farní sv. III)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7ef1) | matrika | 1896–1949 |  |  | 1 (Z 1) |
