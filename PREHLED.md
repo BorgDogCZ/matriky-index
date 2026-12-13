@@ -2,9 +2,9 @@
 
 Stav k 13. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2480 knih** (matrika 2352, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
+- **2481 knih** (matrika 2353, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **20 477 stran** převedených strojově (PERO OCR), **4 235 488 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **149 982 zápisů přečtených očima**: narození 62407, sňatky 24711, úmrtí 56607, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1915
+- **149 984 zápisů přečtených očima**: narození 62407, sňatky 24711, úmrtí 56609, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1915
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1848,7 +1848,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (283)
+## Moravský zemský archiv – Acta Publica (284)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1991,6 +1991,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Pozořice, kn. 1563, N+O+Z 1695–1749 (narození sn. 2–232, oddaní 232–305, zemřelí 307–393)](https://www.mza.cz/actapublica/matrika/detail/4195) | matrika | 1695–1749 |  |  | 12 (N 7 O 3 Z 2) |
 | [Pozořice, kn. 1564, N+O+Z 1750–1784 (narození sn. 1–204)](https://www.mza.cz/actapublica/matrika/detail/4196) | matrika | 1750–1784 |  |  | 6 (N 1 O 2 Z 3) |
 | [Matriky, kniha č. 448 (fara Kunštát), 1833-1907](https://www.mza.cz/actapublica/matrika/detail/42) | matrika |  |  |  | 1 (O 1) |
+| [Matriky, kniha č. 452 (fara Kunštát), 1833-1913](https://www.mza.cz/actapublica/matrika/detail/43) | matrika |  |  |  | 2 (Z 2) |
 | [Z 1868 - 1923, kniha č. 5665, sv. III, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/430) | matrika |  |  |  | 11 (Z 11) |
 | [Šlapanice, kn. 1844, N+O+Z 1689–1768](https://www.mza.cz/actapublica/matrika/detail/4381) | matrika | 1689–1768 |  |  | 1 (N 1) |
 | [Šlapanice, kn. 1845, N 1769–1812](https://www.mza.cz/actapublica/matrika/detail/4382) | matrika | 1769–1812 |  |  | 1 (N 1) |
