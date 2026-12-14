@@ -1,0 +1,2 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-14	r8	3R–74R; 142L–148R	29	21	89.8	74.6	64.0		15.2	zapsáno	ocr-pp6-657d8ccf-r8.tsv	b64123500d24223b	claude-opus-5-5/medium	řádky z rozložení kraken blla; startovní model doladěný na jiné knize téže farnosti (sha256 b64123500d24223b), model bez doladění na knihy této farnosti 68,3 %; PERO knihu nemá
