@@ -1,0 +1,3 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-14	rab	5L–133R (A, 1626–1682); 134L–157R (B, 1683–1689)	59	41	83.5	73.6	75.5		8.0	zapsáno	ocr-pp6-c4be24e2-rab.tsv	d2e883c0630c3084	claude-opus-5-5/medium	tištěná tabulka, řádky = řádky buněk z kraken blla (max_endpoints 3000); trénink na buňkách slepených po 8; ruka A sn. 45: 87,9 % (start 67,2, TužkaOCR 74,1); ruka B sn. 140: 75,0 % (start 69,4, TužkaOCR 62,0); epocha vybrána podle kontrolních řádků; PERO knihu nemá
+2026-12-14	r1690	158L–168R (C, 1690–1691)	30	14	89.7	81.3	89.7		0.0	nevede		d2e883c0630c3084	claude-opus-5-5/medium	latinská úhledná ruka; doladěný model (společný s rab) jen vyrovnal TužkuOCR; ruka D (1692–1699, sn. 169–201) neměřena

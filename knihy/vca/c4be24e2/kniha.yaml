@@ -5,3 +5,12 @@ roky: "1626–1699"
 obsah: "N Ústí nad Orlicí s filiálkou Řetová 1626–1699, chronologicky; tištěná tabulka BAPTIZATI (Annus, Nomen infantis, Parentum, Patrinorum, Locus, Mensis, Dies, stav otce), 2 × 18 zápisů na snímku; sn. 114 = 1670–1671, 116 = 1672, 118 = 1672–1673, 121 = 1674–1675, 126 = 1679–1680, 130 = 1681–1682, 136 = 1683–1684, 139 = 1685; Přívrat zapisován „z Pžiwratu“, „z Přiwrat“; kód zipu JKEDUIJP, 201 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/c4be24e2-e309-447a-8ecc-c5e5ba845c75"
 poznamka: "1672 – II 1685 (sn. 116–139) prohlédnuto ve sloupcích dítě, rodiče, místo; vypsány jen vybrané zápisy"
+ocr:
+- soubor: "ocr-pp6-c4be24e2-rab.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken, max_endpoints 3000 místo 400, jinak na husté tabulce chybí celé sloupce); řádek = řádek textu v buňce tabulky; skeny v plném rozlišení (4078 px)"
+  model: "pp6-c4be24e2-rab: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na třech rukách této knihy; soubor modelu sha256 f6335e7b2052b423"
+  nastaveni: "doladěno na 59 řádcích buněk (strany 41L, 139R, 160L; přepis claude-opus-5-5/medium) slepených po 8 do 80 syntetických řádků (krátké buňky samotné trénink zhroutí), od modelu sha256 d2e883c0630c3084, epocha 2; na 41 kontrolních řádcích (45, 140, 161) přesnost znaků 83,5 %, slov 40,0 % (startovní model 73,6 %, TužkaOCR 75,5 %); po rukou: sn. 45 87,9 %, sn. 140 75,0 %; zapsány jen ruce A (1626–1682) a B (1683–1689), hranice rukou podle vzorku každého 5. snímku"
+  datum: "2026-12-14"
+  snimky: "5–157"
+  stranek: 153
+  radku: 47178
