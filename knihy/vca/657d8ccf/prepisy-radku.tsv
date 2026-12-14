@@ -49,3 +49,34 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 66	657d8ccf_0066	R	1344	1231	742	109	2400	1859	kuba Wodiczkeho Nahorzan Matky Anny	nejistá	kontrola	r8	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Wodiczkeho nejisté
 66	657d8ccf_0066	R	1287	1418	760	102	2400	1859	Item Pokrzteno gest dite Gmenem Jan Otze	jistá	kontrola	r8	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
 66	657d8ccf_0066	R	1360	1597	679	81	2400	1859	Waclaw Mlynarz Wssickni od Mista;	jistá	kontrola	r8	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	414	306	750	77	2400	1859	9 Martij Pokrzten gest Syn gmenem Girzik z Otze Martina	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	428	492	735	71	2400	1859	Tohoz dne Pokrzten gest Syn gmenem Jan, z Otze Matiege	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	449	626	718	68	2400	1859	Tohoz dne Pokrzten gest Syn gmenem Girzik z Otze	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	516	668	671	60	2400	1859	Jakuba Ssimona, Matky Barbory, z wsy Ssonowa,	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	443	797	743	68	2400	1859	Tohoz dne Pokrzten gest Syn gmenem Girzik z Otze Waczlawa	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	542	842	668	62	2400	1859	Hossowskeho, Matky Doroty, z Noweho Mesta, Kmotrowe	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+85	657d8ccf_0085	L	452	989	716	58	2400	1859	10 Martij Pokrztena gest Dczera gmenem Marye z Otze Jana	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+90	657d8ccf_0090	L	417	632	758	73	2400	1859	8 8bris Pokrzten gest Syn gmenem Waczlaw, z Otze Baltzara	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+104	657d8ccf_0104	L	299	148	918	76	2400	1859	25 Xbris pokrztieno gest dwoy ditek Blizencu starssj gmenem Adam	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Blizencu nejisté
+104	657d8ccf_0104	L	382	194	825	63	2400	1859	z Otze Waczlawa Stetele a z Matky Mariany z Wrssowky, Kmotrow	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Stetele nejisté
+104	657d8ccf_0104	L	303	379	914	74	2400	1859	26. Xbris pokrztieno gest ditie w Bohuslawiczych gmenem Anna, z Otze Girzika	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+104	657d8ccf_0104	L	312	515	906	77	2400	1859	27 Xbris pokrztieno gest ditie gmenem Matieg z Otze Matiege Duchaize	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Duchaize nejisté
+104	657d8ccf_0104	L	416	556	794	62	2400	1859	z Nahorzan, a z Matky Doroty, Kmotrowe Waczlaw Polywka, Karel	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+104	657d8ccf_0104	L	324	656	869	70	2400	1859	31. Xbris pokrztieno gest ditie gmenem Melichar z Otze Girzika	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+104	657d8ccf_0104	L	373	701	813	62	2400	1859	Hoffmana, a z Matky Marije z Miesta, Kmotrowe Jan Sladek	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+104	657d8ccf_0104	L	390	742	786	64	2400	1859	Waczlaw Kubin, Jan Kelhoyn, Kmotryne Anna Dydaktowa,	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Kelhoyn nejisté
+120	657d8ccf_0120	L	329	137	876	73	2400	1859	10. Pokrzten gest Syn gmenem Jan z Otze Lukasse Danka ze	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Danka nejisté
+120	657d8ccf_0120	L	331	326	898	60	2400	1859	11. Pokrztiena gest Dcera gmenem Lydmilla z Otze Waczlawa Rytlarze	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Rytlarze nejisté
+127	657d8ccf_0127	L	303	136	914	96	2400	1859	26. Pokrztiena gest Dcera gmenem Katerzina z Otze Girzika	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+127	657d8ccf_0127	L	363	203	857	73	2400	1859	Drahorada ze wsy Wrssowky, a Matky Doroty, Kmotrowe	jistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+127	657d8ccf_0127	L	364	250	860	77	2400	1859	Jan Wydik, Dorota Dasskowa, Katerzina Jiablkowa	nejistá	trenink	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla; Jiablkowa nejisté
+92	657d8ccf_0092	L	353	265	839	93	2400	1859	12. Januarij Pokrztena Dczera Gmenem Dorota z Otze Girzika Swatonie	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+92	657d8ccf_0092	L	507	328	695	67	2400	1859	Matky Marthy, Kmotrowe geji Jan Chmelik, Pani Mary	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+92	657d8ccf_0092	L	508	368	712	77	2400	1859	ana Rectorka, Dorota Bielohaubkowa, wssichni z Bohuslawic;	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+92	657d8ccf_0092	L	388	434	784	87	2400	1859	14. Januarij Pokrztena Dczera Gmenem Dorota z Otze Wogtiecha	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+92	657d8ccf_0092	L	550	669	664	75	2400	1859	Mandalena Man: Tobiasse Hoffmana, Katerzina Manzel:	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+105	657d8ccf_0105	L	303	179	913	72	2400	1859	7 Feb: pokrztieno gest ditie gmenem Dorota z Otze Wita Daska z Matky Do	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+105	657d8ccf_0105	L	359	243	863	65	2400	1859	roty z Wrssowky. Kmotra Pani Mandalena Spatowa, Pani Justina Hoff	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+130	657d8ccf_0130	L	310	150	830	79	2400	1859	23. Pokrzten gest Syn gmenem Jan z Otze Girzika Prochazky	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+130	657d8ccf_0130	L	380	208	653	53	2400	1859	mesti Horskeho a Matky Lydmilly, Kmotrowe	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
+130	657d8ccf_0130	L	303	356	913	63	2400	1859	27. Pokrztiena gest Dcera gmenem Dorota z Otze Waczlawa	jistá	kontrola	r1654	claude-opus-5-5/medium 2026-12-14	řádky z rozložení kraken blla
