@@ -30,7 +30,8 @@ def ctenar(cetl):
     „2026-11-06–2026-12-04“) zmizí celý, spojka rozsahu jménem není."""
     t = re.sub(r"\([^)]*(?:\)|$)", " ", MODEL_EFFORT.sub(" ", cetl))
     datum = r"\d{4}(?:-\d{2}){0,2}"
-    t = re.sub(rf"{datum}(?:\s*(?:až|–|—|-)\s*{datum})?", " ", t)
+    # Čtyřčíslí uvnitř slova („agentperi1492-cell“) je součást jména, ne rok.
+    t = re.sub(rf"(?<![\w-]){datum}(?:\s*(?:až|–|—|-)\s*{datum})?(?!\w|-[^\W\d])", " ", t)
     t = PRODUKT.sub(" ", POZNAMKA.sub(" ", t))
     return " ".join(t.replace("+", " ").replace(",", " ").replace(")", " ").split())
 
