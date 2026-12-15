@@ -761,3 +761,22 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 514R	1736-11-24	Z	Janauschendorf	zemřelý: Infans Martini Kubiczek	2 Annum; Sepultus Jokelsdorf (datum čteno "29", podle posloupnosti 24 [?])	střední	claude-sonnet-5-5/xhigh 2026-11-03	
 514R	1736-11-24	Z	Nikles	zemřelá: Catharina Pohlin [čtení Pohlin/Pehlin; ne Polakin]	70 Annorum; Sepulta Niklesdorf (Eodem)	střední	claude-sonnet-5-5/xhigh 2026-11-03	
 514R	1736-11-24	Z	Mertzdorf	zemřelý: Infans Georgii Zikritt	32 Septimanorum; Sepultus Mertzdorf (Eodem)	vysoká	claude-sonnet-5-5/xhigh 2026-11-03	
+239	1701	O		oddíl O, fol. 1: nadpis „Liber Copulatorum“ a „Anno 1701 Incipitur 18 Martij qua Die R. D. Wenceslaus Ignatius Klinghart Moravus … ad Parochiam Eisenbergensem venit“; sňatky IV–VIII 1701, levá strana prázdná; čteno v prohlížeči v rozlišení obrazovky	přehled	vysoká	claude-opus-5-5/xhigh 2026-12-15	
+240	1701	O		fol. 2–3: sňatky X–XI 1701, dolní část fol. 3 prázdná; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+241	1702	O		fol. 4–5: „Anno 1702“, sňatky I–II a V–X 1702; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+242	1702–1703	O		fol. 6–7: sňatky X–XI 1702, „Anno 1703“, I–V 1703; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+243	1703	O		fol. 8–9: sňatky VI–XI 1703; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+244	1703–1704	O		fol. 10–11: XI 1703, „Anno 1704“, sňatky I–II a VI–IX 1704; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+245	1704	O		fol. 12–13: sňatky IX–XI 1704, konec roku („28“); čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+246	1705	O		str. 14–15: „Anno 1705“, sňatky I–X 1705; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+247	1705–1706	O		str. 16–17: sňatky X–XI 1705 („29“), „Anno 1706“, I 1706; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+248	1706	O		str. 18–19: sňatky II–X 1706; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+249	1706–1707	O		str. 20–21: sňatky X–XII 1706 („30“), „Anno 1707“, I–II 1707; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+250	1707	O		str. 22–23: sňatky II–IX 1707; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+251	1707	O		str. 24–25: sňatky IX–XI 1707; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+258	1711	O		str. 38–39: „Anno 1711“, sňatky I–II a V–IX 1711; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+259	1711	O		str. 40–41: sňatky X–XI 1711, konec roku („27“); čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+260	1712	O		str. 42–43: „Anno 1712“, sňatky I–II a IV–VII 1712; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+261	1712	O		str. 44–45: sňatky IX–XI 1712; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+262	1712–1713	O		str. 46–47: XI 1712, konec roku („29“), „Anno 1713“, sňatky I–II 1713; čteno v prohlížeči v rozlišení obrazovky	přehled	střední	claude-opus-5-5/xhigh 2026-12-15	
+240L	1701-10-23	O	Hrabenov	ženich: Jan Ziſka z Hrabenowa; nevěsta: Barbora, pozůstalá vdova po Neb. Janu W[?]olaſſu[?] z …[?] Chamſky[?]	„Eadem“ po zápisu 23.[?] X 1701; svědci Jan Lunak[?] a Jan Ziſka; čteno v prohlížeči v rozlišení obrazovky	nízká (den, příjmení zemřelého, obec)	claude-opus-5-5/xhigh 2026-12-15	
