@@ -95,8 +95,13 @@ def trenuj(a):
     vystup.mkdir(exist_ok=True)
     seznam = ruka / "trenink.txt"
     seznam.write_text("\n".join(tren) + "\n", encoding="utf-8")
+    parametry = PARAMETRY
+    if Path(a.model).suffix == ".mlmodel":
+        # starší modely krakenu (VGSL, např. modely kurentu ze Zenoda) --max-width nepřijímají
+        i = parametry.index("--max-width")
+        parametry = parametry[:i] + parametry[i + 2:]
     cmd = [sys.executable, "-c", "import sys; from kraken.ketos import cli; cli()", "train", "-i",
-           str(Path(a.model).resolve()), *PARAMETRY, "-N", str(a.epochy), "-o", str(vystup), "-t", str(seznam)]
+           str(Path(a.model).resolve()), *parametry, "-N", str(a.epochy), "-o", str(vystup), "-t", str(seznam)]
     env = dict(os.environ, PYTHONUTF8="1", COLUMNS="160")
     if platform.system() == "Windows":
         bat = ruka / "trenink.cmd"

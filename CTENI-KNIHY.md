@@ -237,19 +237,24 @@ všechny pokusy jsou v `doladeni.tsv` knih):
 | kurzíva v latinské tabulce | 86,8 % | 71,6 % | Nové Město n. M. 114-1, křty 1652 |
 | tištěná tabulka s ručně psanými údaji | 83–86 % | 74–81 % | Litomyšl 1944, Ústí nad Orlicí 2061 |
 | úhledná ruka, kterou už čte startovní model | 89–91 % | 81–90 % | Deštné 24-4 (latinská tabulka) +0,8 bodu, Ústí nad Orlicí (latina) jen vyrovnal TužkuOCR |
-| německý kurent, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 % |
+| německý kurent, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 %, doladěný model kurentu 60,0 % |
 
 - **Nejvíc pomáhá** u rychlé, osobité ruky české kurzívy nebo latiny, kterou startovní model čte špatně: proti PERO
   o 10–17 bodů znaků a o 14–27 bodů víc nalezených jmen.
 - **Nic nepřidá** u úhledné ruky, kterou startovní model čte dobře; takovou ruku stačí přečíst startovním modelem
   (`ocr.py dokonci … --bez-treninku`, `shoda.tsv` to doporučí sám).
 - **Nefungoval na německém kurentu.** V Rokytnici (farář F. Schmid, 1835–1857) startovní model kurent skoro nezná
-  a 45 řádků to nedohnalo; kurent zatím čte nejlépe PERO. Přepis byl navíc nejistý u 29 ze 63 řádků a šikmé písmo
-  dává do výřezu kus sousedního řádku. Je to jediný pokus: jiná ruka kurentu, přepis od člověka, který kurent čte,
-  nebo startovní model učený na kurentu může dopadnout jinak.
+  a 45 řádků to nedohnalo; kurent zatím čte nejlépe PERO. Nepomohl ani start z modelů krakenu učených na kurentu:
+  [german_handwriting](https://zenodo.org/records/7933463) (UB Mannheim) se doladěním zlepšil z 33,6 na 60,0 %,
+  [rec_bohemica](https://zenodo.org/records/11673242) (AV ČR, hlavně německé židovské matriky z Čech) z 22,6 na
+  47,2 %. Na 8 jistě přepsaných řádcích čte PERO 74,6 %, german_handwriting 69,3 %, PP-OCRv6 67,6 %. Tyto modely
+  potřebují vyšší rychlost učení než PP-OCRv6 (`-r 5e-4`, 60 epoch; s výchozím nastavením 48,3 a 31,3 %), přesnost
+  na ověřovacích řádcích ale přestala růst už kolem 30. epochy: chybí víc a jistěji přepsaných řádků, ne delší
+  trénink. Přepis byl nejistý u 29 ze 63 řádků a šikmé písmo dává do výřezu kus sousedního řádku. Jiná ruka
+  kurentu nebo přepis od člověka, který kurent čte, může dopadnout jinak.
 - **Jen na ruku, na kterou se ladilo.** Na ruce jiného písaře může číst hůř než PERO (Litomyšl 1314), proto se ladí
   každá ruka zvlášť a čtení se zapíše jen tam, kde model vede aspoň o 2 body (`--min-naskok`).
-- **Nezkoušeno:** latinka 19. století, další ruce kurentu, hebrejština, tisk.
+- **Nezkoušeno:** latinka 19. století, další ruce kurentu, TrOCR pro kurent, hebrejština, tisk.
 
 Kontrolních řádků bývá 8–20, čísla jsou proto orientační (chyba kolem několika bodů). Kdo zkusí jiné písmo, napište
 výsledek do issue knihy; `doladeni.tsv` ho zapíše i tak.
