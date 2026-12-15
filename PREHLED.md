@@ -1,10 +1,10 @@
 # Přehled indexu
 
-Stav k 14. 12. 2026 (generuje `python tools/prehled.py`).
+Stav k 15. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2496 knih** (matrika 2368, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
-- **20 556 stran** převedených strojově (PERO OCR), **4 240 375 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **150 106 zápisů přečtených očima**: narození 62446, sňatky 24716, úmrtí 56664, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1938
+- **2497 knih** (matrika 2369, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
+- **20 624 stran** převedených strojově (PERO OCR), **4 264 490 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **150 144 zápisů přečtených očima**: narození 62484, sňatky 24716, úmrtí 56664, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1938
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -834,7 +834,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Okresní úřad Nový Bydžov, inv. č.: 1155, 1880 – Zadražany čp. 1-34](https://aron.vychodoceskearchivy.cz/apu/d13ad424-de8d-432b-a87b-cd26f9ab3b14) | sčítání lidu | 1880 |  |  | 2 (S 2) |
 | [Zámrsk O 1842–1892, sign. 2709](https://aron.vychodoceskearchivy.cz/apu/d18c52b9-0349-46ff-9c80-9cd6d5c526d1) | matrika | 1842–1892 |  |  | 1 (O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 58-9 (poř.č. 4045), 1832-1864 – římskokatolická matrika ZEMŘELÝCH, Chotěborky + Vilantice, Malý Vřešťov + Velký Vřešťov (2.1832-5.1850), Lhota + Lužany, Hustířany, Jeřičky (od 2.1832)](https://aron.vychodoceskearchivy.cz/apu/d19703b9-daeb-47fd-b0a2-bc418ddf502e) | matrika | 1832–1864 |  |  | 1 (Z 1) |
-| [Sbírka matrik Východočeského kraje, sign.: 2694 (poř.č. 13033), 4.1760-10.1783](https://aron.vychodoceskearchivy.cz/apu/d1cb6f01-512a-4504-9405-e09873e97ef4) | matrika | 1760–1783 |  |  | 3 (Z 3) |
+| [Sbírka matrik Východočeského kraje, sign.: 2694 (poř.č. 13033), 4.1760-10.1783](https://aron.vychodoceskearchivy.cz/apu/d1cb6f01-512a-4504-9405-e09873e97ef4) | matrika | 1760–1783 | 68 | 24115 | 3 (Z 3) |
 | [Horní Roveň N 1801–1832, sign. 521](https://aron.vychodoceskearchivy.cz/apu/d29808b8-68a9-4344-976c-9401edf4923f) | matrika | 1801–1832 |  |  | 7 (N 7) |
 | [Státní oblastní archiv v Hradci Králové: Sbírka matrik Východočeského kraje, sign.: 472 (poř.č. 2802), 1813-2.1844](https://aron.vychodoceskearchivy.cz/apu/d2c8b9b1-e866-4a57-aeb8-8873e631abd1) | matrika | 1813-2.1844 |  |  | 1 (J 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 148-6648 (poř.č. 10398), 9.1884-8.1916 – římskokatolická matrika ZEMŘELÝCH, Loučná Hora](https://aron.vychodoceskearchivy.cz/apu/d3af9cf5-ff51-44f0-8a1e-0ed24a181c21) | matrika | 1884–1916 |  |  | 1 (Z 1) |
@@ -1447,7 +1447,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žehuň 10 – N 1864–1881](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9864) | matrika | 1864–1881 |  |  | 1 (N 1) |
 | [Kniha aktiv a pasiv (pozemková kniha) vsí Trněný Újezd a Kozolupy, 1789–1879](https://ebadatelna.soapraha.cz/pages/ArchivaliePage/archivalieId/2189) | pozemková kniha | 1789–1879 |  |  | 2 (P 2) |
 
-## SOA Třeboň – DigiArchiv (311)
+## SOA Třeboň – DigiArchiv (312)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1517,6 +1517,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Čížová O 1800–1834 (kniha 14, DigiArchiv 3038)](https://digi.ceskearchivy.cz/3038) | matrika |  |  |  | 1 (O 1) |
 | [Čkyně 11 1821-1851](https://digi.ceskearchivy.cz/3062) | matrika |  |  |  | 1 (N 1) |
 | [Čkyně 17 1821-1873](https://digi.ceskearchivy.cz/3068) | matrika |  |  |  | 1 (N 1) |
+| [Dobrš 12 1820-1892](https://digi.ceskearchivy.cz/3214) | matrika | 1820-1892 |  |  | 38 (N 38) |
 | [Doudleby 3 1751–1783 (N 1751–1783, O 1757–1783)](https://digi.ceskearchivy.cz/3278) | matrika | 1751–1783 |  |  | 1 (O 1) |
 | [Dub 10 1784-1821](https://digi.ceskearchivy.cz/3376) | matrika |  |  |  | 1 (O 1) |
 | [Dub 11 1784-1882](https://digi.ceskearchivy.cz/3377) | matrika |  |  |  | 1 (N 1) |
