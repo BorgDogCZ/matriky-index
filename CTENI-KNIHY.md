@@ -221,22 +221,38 @@ o něj může požádat.
 
 ## Jaké písmo
 
-Postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech) a na latině
-18. století. V matrice Deštné v Orlických horách 1756–1784 (VČA, sign. 24-4) přečetl model doladěný na 41 řádcích
-souvislého latinského textu jedné ruky 88,4 % znaků kontrolních řádků (startovní model 82,6 %, TužkaOCR 74,7 %)
-a 54 % slov s velkým písmenem (startovní model 38 %, TužkaOCR 28 %); jiná ruka téže knihy 88,6 % znaků (startovní
-model 75,5 %, TužkaOCR 74,6 %) a 50 % slov s velkým písmenem (startovní model i TužkaOCR 9 %). Úhlednou ruku téže knihy v latinské tabulce
-četl už startovní model na 89,8 % a doladění na 43 řádcích přidalo jen 0,8 bodu (90,6 %, TužkaOCR 88,0 %), jména
-nečetlo lépe. PERO tahle kniha nemá, srovnání s ním chybí.
+Doladěný model vychází z **PP-OCRv6 small** (PaddleOCR, převedený pro kraken, [Zenodo 10.5281/zenodo.21788405](https://zenodo.org/records/21788405),
+Apache-2.0, 13 MB). Je to obecný model pro rozpoznávání textu ve 44 jazycích, ne model pro staré rukopisy; bez doladění
+čte matriky na 55–90 % znaků podle písma. Jde ladit i od modelu, který už je doladěný na jiné knize téže farnosti nebo
+podobné ruky (`ocr.py --model <soubor> dokonci …`); ve výzkumu to přidalo asi 4 body, v Novém Městě nad Metují 114-2 vedlo
+k 86,0 % proti 64,4 % startu.
 
-Na německém kurentu doladěný model nevedl. V matrice oddaných Rokytnice v Orlických horách 1812–1857 (VČA,
-sign. 138-11) píše farář F. Schmid 1835–1857 rychlý, silně skloněný kurent v tabulce. Na 18 kontrolních řádcích
-přečetl startovní model 55,5 % znaků, model doladěný na 45 řádcích 63,1 %, TužkaOCR 63,8 % a PERO 65,8 %; na 8
-řádcích, jejichž přepisem si byl Claude jistý, doladěný 67,6 % a TužkaOCR 69,3 %. Doladění přidalo 7,6 bodu, ale
-start na kurentu je tak nízko, že 45 řádků nestačí; kurent zatím čte nejlépe PERO. Přepis byl nejistý u 29 ze 63
-řádků (jména a místa) a šikmé písmo dává do výřezu kus sousedního řádku. Jestli pomůže víc tréninkových řádků nebo
-přepis od člověka, který kurent čte, zatím nikdo nezkusil. Pozdější písmo (latinku 19. století) zatím nikdo
-nezkusil; kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue knihy.
+Výsledky dosavadních pokusů (podíl správně přečtených znaků na kontrolních řádcích, které model při tréninku neviděl;
+všechny pokusy jsou v `doladeni.tsv` knih):
+
+| písmo | doladěný model | startovní model | příklady |
+|---|---|---|---|
+| česká kurzíva 17.–18. století, souvislý text | 80–90 % | 64–83 % | Nový Hrádek 117-1 88,5 % (PERO 71,0 %), Nové Město n. M. 114-1 89,8 %, 114-4 87,7 %, Opočno 120-1 80,8 % (Transkribus 71,1 %) |
+| latina 18. století, souvislý text | 88–89 % | 75–83 % | Deštné 24-4: 88,4 a 88,6 %, jmen 50–54 % proti 9–38 % u startu |
+| kurzíva v latinské tabulce | 86,8 % | 71,6 % | Nové Město n. M. 114-1, křty 1652 |
+| tištěná tabulka s ručně psanými údaji | 83–86 % | 74–81 % | Litomyšl 1944, Ústí nad Orlicí 2061 |
+| úhledná ruka, kterou už čte startovní model | 89–91 % | 81–90 % | Deštné 24-4 (latinská tabulka) +0,8 bodu, Ústí nad Orlicí (latina) jen vyrovnal TužkuOCR |
+| německý kurent, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 % |
+
+- **Nejvíc pomáhá** u rychlé, osobité ruky české kurzívy nebo latiny, kterou startovní model čte špatně: proti PERO
+  o 10–17 bodů znaků a o 14–27 bodů víc nalezených jmen.
+- **Nic nepřidá** u úhledné ruky, kterou startovní model čte dobře; takovou ruku stačí přečíst startovním modelem
+  (`ocr.py dokonci … --bez-treninku`, `shoda.tsv` to doporučí sám).
+- **Nefungoval na německém kurentu.** V Rokytnici (farář F. Schmid, 1835–1857) startovní model kurent skoro nezná
+  a 45 řádků to nedohnalo; kurent zatím čte nejlépe PERO. Přepis byl navíc nejistý u 29 ze 63 řádků a šikmé písmo
+  dává do výřezu kus sousedního řádku. Je to jediný pokus: jiná ruka kurentu, přepis od člověka, který kurent čte,
+  nebo startovní model učený na kurentu může dopadnout jinak.
+- **Jen na ruku, na kterou se ladilo.** Na ruce jiného písaře může číst hůř než PERO (Litomyšl 1314), proto se ladí
+  každá ruka zvlášť a čtení se zapíše jen tam, kde model vede aspoň o 2 body (`--min-naskok`).
+- **Nezkoušeno:** latinka 19. století, další ruce kurentu, hebrejština, tisk.
+
+Kontrolních řádků bývá 8–20, čísla jsou proto orientační (chyba kolem několika bodů). Kdo zkusí jiné písmo, napište
+výsledek do issue knihy; `doladeni.tsv` ho zapíše i tak.
 
 ## Kontrola mimo vaše počítače
 
