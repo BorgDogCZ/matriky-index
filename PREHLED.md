@@ -4,7 +4,7 @@ Stav k 15. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2497 knih** (matrika 2369, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **20 624 stran** převedených strojově (PERO OCR), **4 264 490 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **150 144 zápisů přečtených očima**: narození 62484, sňatky 24716, úmrtí 56664, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1938
+- **150 188 zápisů přečtených očima**: narození 62484, sňatky 24716, úmrtí 56708, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1938
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1758,7 +1758,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bavorov 33C 1784-1948](https://digi.ceskearchivy.cz/9116) | matrika |  |  |  | 1 (Z 1) |
 | [Boršov nad Vltavou 24A 1922-1949](https://digi.ceskearchivy.cz/9312) | matrika | 1922–1949 |  |  | 1 (Z 1) |
 | [Boršov nad Vltavou 18A 1893-1949](https://digi.ceskearchivy.cz/9313) | matrika | 1893–1949 |  |  | 1 (O 1) |
-| [Z Brloh 1888–1932, kniha 11A – římskokatolická matrika ZEMŘELÝCH, fara Brloh (okr. Český Krumlov); Brloh sn. 3–103, Nová Ves 216–291, Roušín 337–362](https://digi.ceskearchivy.cz/9343) | matrika | 1888–1932 |  |  | 9 (Z 9) |
+| [Z Brloh 1888–1932, kniha 11A – římskokatolická matrika ZEMŘELÝCH, fara Brloh (okr. Český Krumlov); Brloh sn. 3–103, Nová Ves 216–291, Roušín 337–362](https://digi.ceskearchivy.cz/9343) | matrika | 1888–1932 |  |  | 53 (Z 53) |
 | [Želiv 12A, N 1895–1907](https://digi.ceskearchivy.cz/9462) | matrika | 1895–1907 |  |  | 2 (N 2) |
 | [České Budějovice (sv. Mikuláš) 53A 1848-1920](https://digi.ceskearchivy.cz/9490) | matrika | 1848–1920 |  |  | 1 (N 1) |
 | [Matrika zemřelých České Budějovice – sv. Mikuláš, kniha 111B (1939–1949)](https://digi.ceskearchivy.cz/9512) | matrika |  |  |  | 1 (Z 1) |
