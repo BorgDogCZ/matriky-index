@@ -32,3 +32,7 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 83R		J		(písmeno S, kniha křtěných I, sloupec narození 1704–1708, str. 165: Barbora mezi jmény není)		střední	claude-opus-5-5/medium 2026-12-15	
 84L		J		(písmeno S, narození 1708–1712, str. 166, levý sloupec: Barbora mezi jmény není)		střední	claude-opus-5-5/medium 2026-12-15	
 84R		J		(písmeno S, narození 1713–1716, str. 167, levý sloupec: Barbora mezi jmény není)		střední	claude-opus-5-5/medium 2026-12-15	
+41R		J		(písmeno K, oddaní knihy II fol. 63–71 a zemřelí knihy I/II str. 16–28, prohlédnuto kvůli Kodýtkům: Kodýtek/Kodýček mezi nimi není)		nízká	claude-opus-5-5/medium 2026-12-15	
+42L		J		(písmeno K, oddaní knihy II fol. 68–75: „Kodýček[?] Jan 72“, „Kodýček Jan 73“, „Kodýček Petr 75“; zemřelí knihy II fol. 113–120: „Kodýček Matěj 114“; Václav Kodýtek není)		nízká	claude-opus-5-5/medium 2026-12-15	
+43L		J		(písmeno K, zemřelí knihy II fol. 129–140: „Kodýček Martin 130“, „Kodýček Mařena 131“; Václav Kodýtek není)		nízká	claude-opus-5-5/medium 2026-12-15	
+43R		J		(písmeno K, zemřelí knihy II fol. 140–142, poslední zápisy sloupce; narození knihy II 1727–1728: „Kodýtková Rozina 7“[?]; od sn. 44 jen narození)		nízká	claude-opus-5-5/medium 2026-12-15	
