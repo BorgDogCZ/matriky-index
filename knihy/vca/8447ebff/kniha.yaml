@@ -1,0 +1,19 @@
+archiv: "vca"
+kniha: "8447ebff"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1944 (poř.č. 1275), 1635–1714 – Česká Třebová NAROZENÝCH"
+druh: "matrika"
+farnost: "Česká Třebová"
+roky: "1641–1714"
+obsah: "N 1641–1714 chronologicky (popis ARON 1635–1714, štítek „von 1. Novembris 1650 bis 1714“; první zápisy 1641); tištěná tabulka BAPTIZATI (Annus, Nomen infantis, Parentum, Patrinorum, Locus, Mensis, Dies, stav otce); sn. 10 = 1641, 11 = 1642, 12 = 1647, 23 = 1655, 25 = 1656–1657, 37 = 1664, 82 = 1685, 86 = XII 1686, 97 = 1691, 100 = 1692, 103 = 1693, 111 = 1696, 125 = 1701, 130 = 1703, 138 = 1706, 160 = 1710; levé strany prvních snímků prázdné; kód zipu 4LPACW2L, 191 snímků; snímek = pořadí snímku v ARON"
+url: "https://aron.vychodoceskearchivy.cz/apu/8447ebff-f4ea-4bd2-becf-9c552468b22f"
+poznamka: "jen vybrané zápisy"
+ocr:
+- soubor: "ocr-pp6-8447ebff-r1656.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken, max_endpoints 3000); řádek = řádek textu v buňce tabulky; skeny v plném rozlišení (4100 px)"
+  model: "pp6-8447ebff-r1656: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na této knize; soubor modelu sha256 2aff8a946e0edd97"
+  nastaveni: "doladěno na 36 buňkách (strany 25L, 37R; přepis claude-opus-5-5/medium) slepených po 6 do 80 syntetických řádků, od modelu sha256 f6335e7b2052b423 (doladěný na Ústí n. O. N 2061), 8 epoch, vybrána epocha 7; na 17 kontrolních buňkách (sn. 30) přesnost znaků 86,4 %, slov 55 % (startovní model 80,9 %, model HD 68,2 %)"
+  datum: "2026-12-15"
+  snimky: "10–45"
+  stranek: 36
+  radku: 10781
+  poznamka: "jen úsek ruky 1641–1666 kolem měřených stran (hranice podle vzorku každého 15. snímku); souřadnice v pixelech obrázku (viz stranky-pp6-8447ebff-r1656.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

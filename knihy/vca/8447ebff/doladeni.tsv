@@ -1,0 +1,2 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-15	r1656	10–45 (1641–1666)	36	17	86.4	80.9			5.5	zapsáno	ocr-pp6-8447ebff-r1656.tsv	f6335e7b2052b423	claude-opus-5-5/medium	tištěná tabulka, řádky = řádky buněk z kraken blla (max_endpoints 3000); trénink na buňkách slepených po 6; kontrolní sada malá (110 znaků, převážně jména dětí a data); TužkaOCR ani PERO neměřeny; ostatní ruce knihy (sn. 46–191) čteny týmž modelem, neměřeny, do indexu nezapsány
