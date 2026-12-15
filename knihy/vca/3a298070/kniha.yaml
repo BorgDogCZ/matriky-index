@@ -7,3 +7,13 @@ roky: "1727–1753"
 obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nové Město nad Metují (Dolsko, Domkov, Doubravice, Krčín, Lhota, Nahořany, Nové Město nad Metují, Obora, Osma, Provodov, Přibyslav, Spy, Starkoč, Šeřeč, Šonov u Nového Města nad Metují …; kniha má 502 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/3a298070-1dca-4820-bbef-5996df0065d1"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-pp6-3a298070-r1727.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken)"
+  model: "pp6-3a298070-r1727: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na hlavní ruku křtů 1727–1737 této knihy; soubor modelu sha256 80d2941700d05cf2"
+  nastaveni: "doladěno na 39 řádcích (strany 22L, 22R, 30R, 37L, 37R; přepis claude-opus-5-5/medium) od modelu sha256 8d5d5ae4fa30dea3 (PP-OCRv6 doladěný na jiné knize téže farnosti), 20 epoch; na 16 kontrolních řádcích (105L, 105R) přesnost znaků 87,7 %, slov 57,5 % (startovní model 79,7 %, model bez doladění na knihy farnosti 68,0 %, TužkaOCR 64,7 %)"
+  datum: "2026-12-15"
+  snimky: "1–59, 100–150"
+  stranek: 110
+  radku: 10287
+  poznamka: "jen křty 1727–1731 a 1734–1737 (snímky mezi nimi nejsou stažené), hlavní ruka a bledší druhá ruka 1728–1731; kontrolní řádky jen z hlavní ruky, polovina z nich jsou opakované formule; souřadnice v pixelech obrázku (viz stranky-pp6-3a298070-r1727.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

@@ -1,0 +1,2 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-15	r1727	1L–59R; 100L–150R	39	16	87.7	79.7	64.7		8.0	zapsáno	ocr-pp6-3a298070-r1727.tsv	8d5d5ae4fa30dea3	claude-opus-5-5/medium	řádky z rozložení kraken blla; hlavní ruka křtů 1727–1737 a bledší druhá ruka 1728–1731 laděny spolu, kontrolní řádky jen z hlavní ruky (sn. 105, 1734); startovní model doladěný na jiné knize téže farnosti (sha256 8d5d5ae4fa30dea3), model bez doladění na knihy farnosti 68,0 %; PERO knihu nemá
