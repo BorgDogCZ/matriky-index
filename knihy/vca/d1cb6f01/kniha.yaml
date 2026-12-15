@@ -8,3 +8,19 @@ obsah: "římskokatolická matrika ZEMŘELÝCH, farnost Žumberk (Zaječice, Bí
 snimku: 87
 url: "https://aron.vychodoceskearchivy.cz/apu/d1cb6f01-512a-4504-9405-e09873e97ef4"
 poznamka: "zápisy přečtené při práci na rodokmenu (ověřeno dvojím nezávislým čtením); jen vybrané zápisy, ne celá kniha"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/d1cb6f01-512a-4504-9405-e09873e97ef4.json"
+import:
+  prefix: "zumberk2694"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "526c38b5-f2b8-4e8c-b207-ac88d3b1d1b5"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-14"
+  export: "zumberk2694.pagexml.zip"
+  snimky: "2, 17–19, 21–39, 41–59, 61–86"
+  stranek: 68
+  radku: 24115
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
