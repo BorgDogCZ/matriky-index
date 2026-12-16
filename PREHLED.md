@@ -2,9 +2,9 @@
 
 Stav k 16. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2527 knih** (matrika 2399, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
+- **2529 knih** (matrika 2401, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **21 136 stran** převedených strojově (PERO OCR), **4 354 632 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **152 046 zápisů přečtených očima**: narození 63606, sňatky 25284, úmrtí 56810, převody gruntů 163, soupisy 4150, katastrální mapy 40, jiné 1993
+- **152 059 zápisů přečtených očima**: narození 63609, sňatky 25286, úmrtí 56818, převody gruntů 163, soupisy 4150, katastrální mapy 40, jiné 1993
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2191,7 +2191,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
-| [Zliechov (fara, okr. Ilava, Slovensko) – římskokatolické matriky N 1816–1895, O+Z 1814–1895, Z 1884–1896; film DGS 004946471](https://www.familysearch.org/search/film/004946471) | matrika | 1816–1896 |  |  | 29 (N 22 O 7) |
+| [Zliechov (fara, okr. Ilava, Slovensko) – římskokatolické matriky N 1816–1895, O+Z 1814–1895, Z 1884–1896; film DGS 004946471](https://www.familysearch.org/search/film/004946471) | matrika | 1816–1896 |  |  | 37 (N 23 O 8 Z 6) |
 | [Uničov (fara), N Uničov 1795–1833, FS vol. 7986 – snímky ZA Opava na FamilySearch, film DGS 005386901](https://www.familysearch.org/search/film/005386901) | matrika | 1795–1833 |  |  | 1 (N 1) |
 | [Uničov (fara), N Uničov 1851–1862, sign. U I 8, inv. č. 7989 – snímky ZA Opava na FamilySearch, film DGS 005386905](https://www.familysearch.org/search/film/005386905) | matrika | 1851–1862 |  |  | 3 (N 3) |
 | [Uničov (fara), O Uničov 1836–1890, sign. U I 18, inv. č. 7999 – snímky ZA Opava na FamilySearch, film DGS 005386916](https://www.familysearch.org/search/film/005386916) | matrika | 1836–1890 |  |  | 3 (O 3) |
@@ -2311,7 +2311,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr Svatobořice 1787–1789 (MZA D 6, sign. 1899, sada B1872)](https://www.familysearch.org/search/film/105754610) | matrika |  |  |  | 6 (K 6) |
 | [Josefský katastr Vacenovice 1787–1789 (MZA D 6, sada B1877, panství Milotice)](https://www.familysearch.org/search/film/105754625) | matrika |  |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (241)
+## Zemský archiv v Opavě (243)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2522,10 +2522,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Z O Halenkov, Hovězí 1784–1789, ř.-kat. fara Hovězí, sign. Vs IV 9, inv. č. 2420](https://digi.archives.cz/da/permalink?xid=be87ebe8-f13c-102f-8255-0050568c0263) | matrika | 1784–1789 |  |  | 1 (N 1) |
 | [N Z O + I-N Velké Karlovice 1753–1794 (N 1753–1794, Z 1753–1786, O 1753–1785), ř.-kat. fara Velké Karlovice, sign. Vs IX 1, inv. č. 2475](https://digi.archives.cz/da/permalink?xid=be880790-f13c-102f-8255-0050568c0263) | matrika | 1753–1794 |  |  | 9 (N 7 O 1 Z 1) |
 | [N + I-N Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1883, ř.-kat. fara Velké Karlovice, sign. Vs IX 2, inv. č. 2476](https://digi.archives.cz/da/permalink?xid=be880808-f13c-102f-8255-0050568c0263) | matrika | 1786–1883 |  |  | 2 (N 2) |
-| [O + I-O Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1884, ř.-kat. fara Velké Karlovice, sign. Vs IX 5, inv. č. 2479](https://digi.archives.cz/da/permalink?xid=be880966-f13c-102f-8255-0050568c0263) | matrika | 1786–1884 |  |  | 2 (O 2) |
+| [N + I-N Velké Karlovice 1829–1857, ř.-kat. fara Velké Karlovice, sign. Vs IX 3, inv. č. 2477](https://digi.archives.cz/da/permalink?xid=be880876-f13c-102f-8255-0050568c0263) | matrika | 1829–1857 |  |  | 1 (N 1) |
+| [O + I-O Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1884, ř.-kat. fara Velké Karlovice, sign. Vs IX 5, inv. č. 2479](https://digi.archives.cz/da/permalink?xid=be880966-f13c-102f-8255-0050568c0263) | matrika | 1786–1884 |  |  | 3 (O 3) |
+| [Z + I-Z Velké Karlovice 1844–1877, ř.-kat. fara Velké Karlovice, sign. Vs IX 6, inv. č. 2480](https://digi.archives.cz/da/permalink?xid=be8809d4-f13c-102f-8255-0050568c0263) | matrika | 1844–1877 |  |  | 1 (Z 1) |
 | [Z + I-Z Horní Bečva, Prostřední Bečva, Solanec pod Soláněm, Velké Karlovice 1786–1884, ř.-kat. fara Velké Karlovice, sign. Vs IX 7, inv. č. 2481](https://digi.archives.cz/da/permalink?xid=be880a56-f13c-102f-8255-0050568c0263) | matrika | 1786–1884 |  |  | 2 (Z 2) |
 | [N, Z, O Halenkov, Hovězí, Nový Hrozenkov, Zděchov 1752–1784, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 1, inv. č. 2445](https://digi.archives.cz/da/permalink?xid=be87f84a-f13c-102f-8255-0050568c0263) | matrika | 1752–1784 |  |  | 12 (N 8 O 4) |
-| [Z + I-Z Nový Hrozenkov 1834–1868, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 10, inv. č. 2454](https://digi.archives.cz/da/permalink?xid=be87fcaa-f13c-102f-8255-0050568c0263) | matrika | 1834–1868 |  |  | 15 (Z 15) |
+| [Z + I-Z Nový Hrozenkov 1834–1868, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 10, inv. č. 2454](https://digi.archives.cz/da/permalink?xid=be87fcaa-f13c-102f-8255-0050568c0263) | matrika | 1834–1868 |  |  | 16 (Z 16) |
 | [N + I-N Nový Hrozenkov 1856–1900, ř.-kat. fara Halenkov, sign. Vs VI 11, inv. č. 2455 (farní sv. III)](https://digi.archives.cz/da/permalink?xid=be87fd18-f13c-102f-8255-0050568c0263) | matrika | 1856–1900 |  |  | 4 (N 4) |
 | [N, I-N Nový Hrozenkov 1873–1892, sign. Vs VI 12, inv. č. 2456 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be87fd86-f13c-102f-8255-0050568c0263) | matrika | 1873–1892 |  |  | 8 (N 8) |
 | [N, I-N Nový Hrozenkov 1893–1896, sign. Vs VI 13, inv. č. 2457 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=be87fdfe-f13c-102f-8255-0050568c0263) | matrika | 1893–1896 |  |  | 2 (N 2) |
@@ -2539,7 +2541,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O + I-O Nový Hrozenkov 1903–1923, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 27 (farní Tomus V)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eba) | matrika | 1903–1923 |  |  | 4 (O 4) |
 | [O, I-O Nový Hrozenkov 1924–1939, sign. Vs VI 28, inv. č. 13158 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb9) | matrika | 1924–1939 |  |  | 1 (O 1) |
 | [O + I-O Nový Hrozenkov 1939–1946, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 29 (farní sv. 7)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb8) | matrika | 1939–1946 |  |  | 3 (O 3) |
-| [N + I-N Nový Hrozenkov 1820–1849, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 3 (inv. č. 2447)](https://digi.archives.cz/da/permalink?xid=be87f98a-f13c-102f-8255-0050568c0263) | matrika | 1820–1849 |  |  | 34 (N 34) |
+| [N + I-N Nový Hrozenkov 1820–1849, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 3 (inv. č. 2447)](https://digi.archives.cz/da/permalink?xid=be87f98a-f13c-102f-8255-0050568c0263) | matrika | 1820–1849 |  |  | 35 (N 35) |
 | [Z + I-Z Nový Hrozenkov 1902–1931, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 31 (inv. č. 13159)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb6) | matrika | 1902–1931 |  |  | 13 (Z 13) |
 | [Z, I-Z Nový Hrozenkov 1932–1949, sign. Vs VI 32, inv. č. 14749 (římskokatolická fara Nový Hrozenkov)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7eb5) | matrika | 1932–1949 |  |  | 8 (Z 8) |
 | [N + I-N Nový Hrozenkov 1850–1864, ř.-kat. fara Nový Hrozenkov, sign. Vs VI 5, inv. č. 2449](https://digi.archives.cz/da/permalink?xid=be87fa70-f13c-102f-8255-0050568c0263) | matrika | 1850–1864 |  |  | 4 (N 4) |
