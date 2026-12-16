@@ -59,10 +59,11 @@ cteni_bez_stitku() {
   gh api -X DELETE "repos/$REPO/issues/$ISSUE/labels/$(jq -rn --arg s "$1" '$s|@uri')" --silent 2>/dev/null || true
 }
 
-# Pracovní kopie na větvi knihy cteni-<issue>: otevřený pull request pokračuje (převinutý na main), jinak nová větev
-# z main. Nástroje jsou vždy z main; commituje se jen knihy/.
+# Pracovní kopie na větvi knihy cteni-<issue>. Větev pokračuje (převinutá na main), když na ni míří otevřený pull
+# request, nebo když nese commity, které main nemá, a žádný pull request z ní nebyl zavřen bez sloučení (výsledek ruky
+# zapsaný po sloučení přepisu). Jinak je to nová větev z main. Nástroje jsou vždy z main; commituje se jen knihy/.
 cteni_vetev() {
-  local pr
+  local pr pokracuj=0 odmitnute
   git config user.name "$BOT_JMENO"
   git config user.email "$BOT_EMAIL"
   git fetch -q origin "+refs/heads/main:refs/remotes/origin/main"
@@ -70,7 +71,16 @@ cteni_vetev() {
   git fetch -q origin "+refs/heads/$VETEV:refs/remotes/origin/$VETEV" 2>/dev/null \
     || git update-ref -d "refs/remotes/origin/$VETEV" 2>/dev/null || true
   pr=$(gh pr list --repo "$REPO" --head "$VETEV" --state open --json number --jq '.[0].number // empty')
-  if [ -n "$pr" ] && git rev-parse -q --verify "refs/remotes/origin/$VETEV" >/dev/null; then
+  if git rev-parse -q --verify "refs/remotes/origin/$VETEV" >/dev/null; then
+    if [ -n "$pr" ]; then
+      pokracuj=1
+    elif [ -n "$(git rev-list -1 "origin/main..origin/$VETEV")" ]; then
+      odmitnute=$(gh pr list --repo "$REPO" --head "$VETEV" --state closed --json mergedAt \
+        --jq '[.[] | select(.mergedAt == null)] | length')
+      if [ "$odmitnute" = 0 ]; then pokracuj=1; fi
+    fi
+  fi
+  if [ "$pokracuj" = 1 ]; then
     git checkout -q -B "$VETEV" "origin/$VETEV"
     if ! git rebase -q origin/main; then
       git rebase --abort
