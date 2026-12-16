@@ -22,7 +22,9 @@ a jméno očištěné na písmena. Spouštět s python -I.
     pr <stav.json> <výstup> --issue N --repo R        název a popis pull requestu
     formular <pracovní složka> <ruka> <výstup.json> --kniha K    podklady formuláře na webu (výřezy, snímky)
     kontrola <pracovní složka> <ruka> <výstup.json> --kniha K    kontrolní řádky po tréninku pro stránku výsledku
-    web <_site> --repo R [--vydani <složka>]          cist.html a data cesty 3 pro web indexu
+    web <_site> --repo R [--vydani <složka>]          cist.html a data cesty 3 pro web indexu, i stav zápisů z webu
+                                                      a prosby o přečtení
+    prosba-z-pr <událost pull_request (JSON)>         číslo prosby, kterou sloučený pull request čte (prosba-precteno.yml)
 
 Přepis přijde jako příloha komentáře (.tsv, .txt, .zip), nebo vložený do komentáře jako blok ```tsv: tak ho posílá
 formulář na webu přes prostředníka (tools/cteni_relay/), protože čtenář z webu nemá účet na GitHubu.
@@ -1077,6 +1079,75 @@ def issues_se_stitkem(repo, token, stitek):
     return out
 
 
+ZNACKA_PROSBY = "<!-- prosba-web -->"  # tělo prosby o přečtení z webu (tools/cteni_relay/worker.js)
+DATA_PROSBY = re.compile(r"^<!-- prosba-data: (\{.*\}) -->$", re.M)
+# Pole prosby a jejich tvar; prostředník je už ověřil, tady se ověřují znovu, protože issue jde upravit.
+POLE_PROSBY = {
+    "kniha": re.compile(r"^[a-z]+/[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"), "url": re.compile(r"^https://\S{1,300}$"),
+    "snimek": re.compile(r"^\d{1,5}[LR]?$"), "typ": re.compile(r"^[NOZPSKJ]$"), "rok": re.compile(r"^1\d{3}$"),
+    "poradi": re.compile(r"^\d{1,3}$"), "radek": re.compile(r"^\d{1,4}$"), "ram": re.compile(r"^\d{1,5}(,\d{1,5}){3}$"),
+    "soubor": re.compile(r"^[A-Za-z0-9._-]{1,80}$"), "datum": re.compile(r"^~?1\d{3}(-\d{2}(-\d{2})?)?$"),
+}
+TEXT_PROSBY = {"nazev": 150, "obec": 120, "osoby": 400, "ocr": 300, "poznamka": 300}
+LHUTY_PROSBY = {"N": 100, "S": 100, "O": 75, "Z": 75}
+
+
+def prosba_z_issue(i, letos=None):
+    """Prosba o přečtení pro web (cist.html#prosby) z issue od prostředníka, nebo None."""
+    import web
+    telo = str(i.get("body") or "")
+    m = DATA_PROSBY.search(telo)
+    if not telo.startswith(ZNACKA_PROSBY) or not m:
+        return None
+    try:
+        d = json.loads(m[1])
+    except ValueError:
+        return None
+    if not isinstance(d, dict):
+        return None
+    p = {"issue": i["issue"]}
+    for pole, vzor in POLE_PROSBY.items():
+        v = str(d.get(pole) or "")
+        if v and not vzor.match(v):
+            return None
+        if v:
+            p[pole] = v
+    for pole, delka in TEXT_PROSBY.items():
+        v = " ".join(str(d.get(pole) or "").split())[:delka]
+        if v:
+            p[pole] = v
+    letos = letos or datetime.date.today().year
+    if not all(k in p for k in ("snimek", "typ", "rok")) or ("kniha" in p) == ("url" in p):
+        return None
+    if int(p["rok"]) > letos - LHUTY_PROSBY.get(p["typ"], 0):
+        return None
+    if "kniha" in p:
+        ky = KNIHY / p["kniha"] / "kniha.yaml"
+        if not ky.exists():
+            return None
+        import yaml
+        meta = yaml.safe_load(ky.read_text(encoding="utf-8")) or {}
+        archiv, slozka = p["kniha"].split("/")
+        sablona = web.url_snimku(archiv, slozka, str(meta.get("url") or ""))
+        p["nazev"] = str(meta.get("nazev") or slozka)[:150]
+        p["odkaz"] = sablona.replace("{snimek}", re.match(r"\d+", p["snimek"])[0]) if sablona else str(meta.get("url") or "")
+    else:
+        p["odkaz"] = p["url"]
+    p["digiarchiv"] = p.get("kniha", "").startswith("soatrebon/") or "digi.ceskearchivy.cz" in p.get("url", "")
+    p["stav"] = ("precteno" if "přečteno" in i.get("labels", []) else "ceka") if i.get("state") == "open" else "uzavreno"
+    return p
+
+
+def cmd_prosba_z_pr(a):
+    """Číslo prosby, ke které patří sloučený pull request (značka z tools/z_issue.py), pro prosba-precteno.yml."""
+    udalost = cti_json(a.udalost, {})
+    telo = str(((udalost or {}).get("pull_request") or {}).get("body") or "")
+    m = re.search(r"^<!-- prosba: (\d{1,7}) -->$", telo, re.M)
+    if m:
+        print(m[1])
+    return 0
+
+
 def stav_zapisu(i):
     """Stav issue se zápisy z webu pro rámeček „Moje zápisy“ na webu."""
     if i.get("state") == "open":
@@ -1092,7 +1163,9 @@ def cmd_web(a):
     if a.issues:
         issues = cti_json(a.issues, [])
     elif os.environ.get("GH_TOKEN"):
-        issues = stavy_z_githubu(a.repo, os.environ["GH_TOKEN"]) + issues_se_stitkem(a.repo, os.environ["GH_TOKEN"], "nové čtení")
+        token = os.environ["GH_TOKEN"]
+        issues = (stavy_z_githubu(a.repo, token) + issues_se_stitkem(a.repo, token, "nové čtení")
+                  + issues_se_stitkem(a.repo, token, "prosba"))
     else:
         issues = []
     vydani = Path(a.vydani) if a.vydani else None
@@ -1141,6 +1214,8 @@ def cmd_web(a):
     zapisy = {i["issue"]: stav_zapisu(i) for i in issues
               if "nové čtení" in i.get("labels", []) and str(i.get("body") or "").startswith(ZNACKA_ZAPISU)}
     pis(site / "data" / "zapisy-web.json", json.dumps(zapisy, ensure_ascii=False, separators=(",", ":")))
+    prosby = [p for i in issues if "prosba" in i.get("labels", []) and (p := prosba_z_issue(i))]
+    pis(site / "data" / "prosby.json", json.dumps(prosby, ensure_ascii=False, separators=(",", ":")))
     relay = os.environ.get("CTENI_RELAY", "")
     pis(site / "data" / "cteni-config.json", json.dumps({
         "relay": relay if relay.startswith("https://") else "",
@@ -1154,7 +1229,8 @@ def cmd_web(a):
             (site / cil).mkdir(exist_ok=True)
             for f in vydani.glob(vzor):
                 shutil.copy(f, site / cil / f.name)
-    print(f"cesta 3 na webu: {len(knihy)} knih ve stromu, {len(ruce)} rukou hledá čtenáře, {len(vysledky)} výsledků")
+    print(f"cesta 3 na webu: {len(knihy)} knih ve stromu, {len(ruce)} rukou hledá čtenáře, {len(vysledky)} výsledků, "
+          f"{sum(p['stav'] != 'uzavreno' for p in prosby)} otevřených proseb")
     return 0
 
 
@@ -1242,6 +1318,7 @@ def main():
     p("vysledky", cmd_vysledky, "stav", "slozka", "vystup", issue={"required": True}, run={"required": True},
       repo={"required": True})
     p("pr", cmd_pr, "stav", "vystup", issue={"required": True}, repo={"required": True})
+    p("prosba-z-pr", cmd_prosba_z_pr, "udalost")
     a = ap.parse_args()
     try:
         sys.exit(a.fn(a))

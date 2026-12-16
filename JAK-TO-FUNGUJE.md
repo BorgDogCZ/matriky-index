@@ -95,8 +95,23 @@ a nároky na počítač je v [CTENI-KNIHY.md](CTENI-KNIHY.md).
 
 ## Prosba o přečtení zápisu
 
-*Připravujeme.* Kdo najde svého předka v knize, kterou sám nepřečte, požádá o přečtení jednoho zápisu nebo řádku
-a dobrovolníci mu ho přečtou.
+Našli jste předka v knize, ale zápis nepřečtete? Požádejte o přečtení a dobrovolníci, kteří staré písmo čtou, vám
+ho přečtou. Obrázek se neposílá: čtenář si snímek otevře v archivu, proto prosba popisuje co nejpřesněji, kde zápis
+je.
+
+| krok | kdo | jak dlouho | co se stane |
+|---|---|---|---|
+| prosba | žadatel | | na webu u řádku strojového textu knihy „požádat o přečtení“ (přenese knihu, snímek, stranu a místo řádku), nebo [formulář prosby](https://pe-pan.github.io/matriky-index/cist.html#prosba): kniha z indexu nebo odkaz na portál archivu, snímek, strana, kolikátý zápis shora nebo datum, typ a rok (povinný kvůli lhůtám), co jste už přečetli, krátká poznámka; e-mail nepovinně |
+| zveřejnění | prostředník, bot | sekundy | ověří, že odesílá člověk, tvar a lhůty, a založí issue „Prosba: <archiv>/<kniha> sn. <snímek>“ se štítkem `prosba`; nejvýš 20 proseb denně za celý web |
+| seznam proseb | workflow | při nejbližší aktualizaci webu | prosba se objeví v [seznamu proseb](https://pe-pan.github.io/matriky-index/cist.html#prosby) s odkazem přímo na snímek, kde to archiv dovolí, jinak na knihu |
+| čtení | čtenář | | otevře snímek v archivu, zápis přečte a pošle ho tlačítkem „Přečíst“, tedy formulářem zápisu s číslem prosby; dál jako [vlastní čtení](#poslání-vlastního-čtení) |
+| oznámení | workflow, prostředník | minuty po sloučení | do prosby přibude komentář a štítek `přečteno`; nechal-li žadatel e-mail, přijde mu zpráva s odkazem na knihu v indexu |
+| uzavření | správce | | prosba zůstává otevřená pro druhé čtení, které by první potvrdilo; zavírá ji správce |
+
+Žadatel je anonymní: prosba neobsahuje jeho jméno ani účet. Do poznámky nepatří nic o rodině ani o žijících lidech,
+prosba je veřejná. O zápisy mladší než 100 let (narození) nebo 75 let (sňatky, úmrtí) žádat nejde; hlídá to
+prohlížeč, prostředník i sestavení webu. Knihy z DigiArchivu (SOA Třeboň) čtou jen lidé očima, bez nástrojů umělé
+inteligence; žádný automatický krok jejich skeny neotevírá.
 
 ## Kontrola a sloučení
 
@@ -121,7 +136,8 @@ a dobrovolníci mu ho přečtou.
 - **Veřejné** je vše v repozitáři: zápisy, jméno čtenáře ve sloupcích `cetl` a `prepsal`, účet na GitHubu, ze
   kterého přišel pull request nebo issue, a historie změn.
 - **E-mail** z formulářů na webu je nepovinný. Zůstává jen u prostředníka (ne na GitHubu, ne v datech indexu),
-  po odeslání zprávy se smaže a nejpozději po 180 dnech (žádost o knihu) nebo roce (přepis) vyprší sám.
+  po odeslání zprávy se smaže a nejpozději po 180 dnech (žádost o knihu, prosba o přečtení) nebo roce (přepis)
+  vyprší sám.
 - **Lhůty.** Zápisy narozených a sčítání lidu se přidávají jen starší než 100 let, sňatků a úmrtí starší než
   75 let (zákon o matrikách 301/2000 Sb.); mladší kontrola odmítne. Přepisy řádků jen z knih, které končí
   nejpozději před 100 lety.
@@ -139,5 +155,6 @@ V [Diskuzích](../../discussions) se ptejte a radíte, ne v issue:
 - **Oznámení** – novinky indexu, píše správce;
 - **Obecné** – vše ostatní.
 
-Issue jsou pro konkrétní práci: „Čtu: <archiv>/<kniha>“, „Nové čtení“, „Přepíšu řádky“ a chyby v indexu. Do
+Issue jsou pro konkrétní práci: „Čtu: <archiv>/<kniha>“, „Nové čtení“, „Přepíšu řádky“, prosby o přečtení a chyby
+v indexu. Do
 diskuzí ani issue nepište údaje o žijících lidech ani rodinné podrobnosti, které nechcete mít veřejně.

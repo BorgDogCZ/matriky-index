@@ -1,12 +1,12 @@
 // Prostředník mezi formuláři na webu indexu (cist.html) a GitHubem. Čtenář z webu nemá účet na GitHubu: formulář
 // pošle žádost o knihu, hotový přepis řádků nebo přečtené zápisy sem, prostředník ověří, že odesílá člověk
 // (Cloudflare Turnstile), zkontroluje tvar dat a jako GitHub App vloží issue „Čtu: <archiv>/<kniha>“, komentář
-// s přepisem, nebo issue se zápisy ve tvaru formuláře „Nové čtení“. Kontrolu a zápis do indexu dělají dál workflow
+// s přepisem, issue se zápisy ve tvaru formuláře „Nové čtení“, nebo prosbu o přečtení zápisu. Kontrolu a zápis do indexu dělají dál workflow
 // cteni-prepis.yml a cteni-z-issue.yml. Volitelný e-mail čtenáře zůstane jen tady (KV) a po oznámení z workflow
 // (POST /oznam) se smaže. Nastavení a nasazení: README.md v této složce.
 //
 // Proměnné (vars): GITHUB_REPO, POVOLENY_PUVOD, GH_APP_ID, GH_INSTALLATION_ID, PRIPRAV_ARCHIVY, PRIPRAV_ZA_DEN,
-// ZADOSTI_ZA_DEN, ZAPISY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
+// ZADOSTI_ZA_DEN, ZAPISY_ZA_DEN, PROSBY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
 // RESEND_API_KEY nebo BREVO_API_KEY. KV: EMAILY.
 
 const KNIHA = /^(portafontium|vca)\/[a-z0-9][a-z0-9-]{0,63}$/;
@@ -35,6 +35,7 @@ export default {
       if (cesta === "/zadost") return odpoved(await zadost(data, env), 200, cors);
       if (cesta === "/prepis") return odpoved(await prepis(data, env), 200, cors);
       if (cesta === "/zapis") return odpoved(await zapis(data, env), 200, cors);
+      if (cesta === "/prosba") return odpoved(await prosba(data, env), 200, cors);
       throw new Chyba(404, "neznámá adresa");
     } catch (e) {
       const kod = e instanceof Chyba ? e.kod : 500;
@@ -359,6 +360,84 @@ async function zapis(data, env) {
   return { ok: true, issue: issue.number, zapisu: zapisy.length };
 }
 
+// --- prosba o přečtení zápisu -------------------------------------------------------------------------------------
+
+export const ZNACKA_PROSBY = "<!-- prosba-web -->";
+const NAZVY_TYPU = { N: "narození, křest", O: "sňatek", Z: "úmrtí, pohřeb", P: "převod gruntu", S: "soupis, sčítání",
+  K: "katastrální mapa", J: "jiné" };
+
+// Text od žadatele: jeden řádek bez <, >, | a ```; do tabulky v issue ještě bez označení lidí (@) a odkazů (#).
+const textProsby = (text, max, nazev) => bunka(String(text ?? "").replace(/[<>]/g, " "), max, nazev);
+const doTabulky = text => text.replace(/@/g, "@​").replace(/#/g, "#​");
+
+export function overProsbu(d, letos) {
+  if (!d || typeof d !== "object") throw new Chyba(400, "prosba nemá správný tvar");
+  const kniha = String(d.kniha || ""), url = String(d.url || ""), vIndexu = KNIHA_INDEXU.test(kniha);
+  if (!vIndexu && !portalOk(url)) throw new Chyba(400, "kniha: vyberte knihu z indexu, nebo vložte odkaz na knihu na portálu archivu");
+  const snimek = String(d.snimek || "").trim();
+  if (!/^\d{1,5}[LR]?$/.test(snimek)) throw new Chyba(400, "snímek: číslo snímku a případně strana, např. 124R");
+  const typ = String(d.typ || "");
+  if (typ.length !== 1 || !TYPY.includes(typ)) throw new Chyba(400, "typ zápisu chybí");
+  const rok = String(d.rok || "").trim();
+  if (!/^1\d{3}$/.test(rok)) throw new Chyba(400, "rok zápisu je povinný (kvůli ochraně žijících lidí)");
+  if (LHUTA[typ] && Number(rok) > letos - LHUTA[typ]) {
+    throw new Chyba(400, `zápis z roku ${rok} je mladší než ${LHUTA[typ]} let; o jeho přečtení tu nejde žádat`);
+  }
+  const p = { kniha: vIndexu ? kniha : "", url: vIndexu ? "" : url, nazev: vIndexu ? "" : textProsby(d.nazev, 150, "název knihy"),
+    snimek, typ, rok };
+  for (const [pole, vzor, popis] of [["poradi", /^\d{1,3}$/, "pořadí zápisu"], ["radek", /^\d{1,4}$/, "řádek"],
+    ["ram", /^\d{1,5},\d{1,5},\d{1,5},\d{1,5}$/, "obdélník řádku"], ["soubor", /^[A-Za-z0-9._-]{1,80}$/, "soubor snímku"],
+    ["datum", /^~?1\d{3}(-\d{2}(-\d{2})?)?$/, "datum"]]) {
+    const v = String(d[pole] ?? "").trim();
+    if (v && !vzor.test(v)) throw new Chyba(400, `${popis} nemá správný tvar`);
+    if (v) p[pole] = v;
+  }
+  for (const [pole, max, popis] of [["obec", 120, "obec"], ["osoby", 400, "co jste přečetli"], ["ocr", 300, "strojový text"],
+    ["poznamka", 300, "poznámka"]]) {
+    const v = textProsby(d[pole], max, popis);
+    if (v) p[pole] = v;
+  }
+  return p;
+}
+
+// Tělo issue prosby: data pro web (tools/cteni_issue.py) ve skrytém řádku a tabulka pro lidi.
+export function teloProsby(p, web) {
+  const misto = [p.poradi ? `${p.poradi}. zápis shora` : "", p.radek ? `řádek ${p.radek} strojového textu` : "",
+    p.ram ? `obdélník ${p.ram} px na snímku ${p.soubor || ""}`.trim() : ""].filter(Boolean).join(" · ");
+  const radky = [["kniha", p.kniha ? `\`${p.kniha}\`` : `${p.url} ${p.nazev ? `(${doTabulky(p.nazev)})` : ""}`],
+    ["snímek", p.snimek], ["místo na straně", misto], ["typ a rok", `${p.typ} – ${NAZVY_TYPU[p.typ]}, ${p.rok}`],
+    ["datum", p.datum || ""], ["obec", doTabulky(p.obec || "")], ["co žadatel přečetl", doTabulky(p.osoby || "")],
+    ["strojový text řádku", doTabulky(p.ocr || "")], ["poznámka", doTabulky(p.poznamka || "")]].filter(r => r[1]);
+  const data = JSON.stringify(p).replace(/>/g, "\\u003e");
+  return [ZNACKA_PROSBY, `<!-- prosba-data: ${data} -->`,
+    "Prosba o přečtení zápisu z formuláře na webu indexu. Žadatel je anonymní.", "", "| | |", "|---|---|",
+    ...radky.map(([a, b]) => `| ${a} | ${b} |`), "",
+    `Přečíst ho může kdokoli na webu: ${web}cist.html#prosby (zápis se pošle formulářem zápisu s číslem této prosby).`,
+    ...(p.kniha.startsWith("soatrebon/") || p.url.includes("digi.ceskearchivy.cz")
+      ? ["", "Kniha je z DigiArchivu (SOA Třeboň): číst jen očima, bez nástrojů umělé inteligence."] : []), ""].join("\n");
+}
+
+async function prosba(data, env) {
+  const p = overProsbu(data, new Date().getUTCFullYear());
+  const adresa = email(data);
+  if (p.kniha && !(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${p.kniha}/kniha.yaml`))) {
+    throw new Chyba(400, `kniha ${p.kniha} v indexu není`);
+  }
+  if (!(await pocitadlo(env, "prosby", Number(env.PROSBY_ZA_DEN || 20)))) {
+    throw new Chyba(429, "dnes už přišlo hodně proseb; zkuste to prosím zítra");
+  }
+  const web = env.WEB || "https://pe-pan.github.io/matriky-index/";
+  const issue = await gh(env, `repos/${env.GITHUB_REPO}/issues`, {
+    method: "POST", body: JSON.stringify({ title: `Prosba: ${p.kniha || "kniha mimo index"} sn. ${p.snimek}`,
+      body: teloProsby(p, web), labels: ["prosba"] }),
+  });
+  if (adresa) {
+    await env.EMAILY.put(`ceka:${issue.number}:prosba:${crypto.randomUUID()}`, JSON.stringify({ email: adresa, kniha: p.kniha }),
+      { expirationTtl: 180 * DNI });
+  }
+  return { ok: true, issue: issue.number };
+}
+
 // --- oznámení z workflow --------------------------------------------------------------------------------------------
 
 function stejne(a, b) {
@@ -380,6 +459,11 @@ const ZPRAVY = {
       + `v indexu. Jak model čte a celý strojově přečtený text najdete zde:\n${odkaz}\n\n`
       + `Děkujeme za vaši práci!\nIndex matrik`,
   }),
+  prosba: (z, odkaz) => ({
+    predmet: "Zápis, o který jste prosili, je přečtený",
+    text: `Dobrý den,\n\nzápis, o jehož přečtení jste požádal(a) na webu Indexu matrik, někdo přečetl a čtení je `
+      + `v indexu. Najdete ho zde:\n${odkaz}\n\nIndex matrik`,
+  }),
 };
 
 async function oznam(request, env) {
@@ -398,6 +482,7 @@ async function oznam(request, env) {
       if (!z) continue;
       if (d.udalost === "precteno" && Array.isArray(d.ruce) && z.ruka && !d.ruce.includes(z.ruka)) { ponechano++; continue; }
       const odkaz = d.udalost === "pripraveno" ? `${web}cist.html#cist`
+        : d.udalost === "prosba" ? (z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#prosby`)
         : `${web}cist.html#vysledek/${z.kniha}/${z.ruka || ""}`;
       if (await posliEmail(env, z.email, ZPRAVY[d.udalost](z, odkaz))) {
         await env.EMAILY.delete(name);

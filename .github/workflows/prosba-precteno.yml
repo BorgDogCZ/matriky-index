@@ -1,0 +1,48 @@
+# Prosba o přečtení (JAK-TO-FUNGUJE.md): správce sloučil pull request se zápisem k prosbě (větev cteni-issue-<n>
+# z formuláře zápisu na webu, popis s <!-- prosba: N --> z tools/z_issue.py). Workflow napíše do prosby komentář,
+# dá jí štítek „přečteno“ a řekne prostředníkovi (tools/cteni_relay), ať pošle žadateli e-mail, pokud ho nechal.
+# Prosba zůstává otevřená pro další čtení; zavírá ji správce.
+#
+# Popis pull requestu čte jen tools/cteni_issue.py (python -I) ze souboru události; do příkazů jde jen číslo prosby,
+# ověřené jako číslice a jako issue se štítkem „prosba“.
+name: Prosba – přečteno
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  prosba:
+    if: >-
+      github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'cteni-issue-') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Komentář do prosby a oznámení žadateli
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
+          CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
+        run: |
+          prosba=$(python -I tools/cteni_issue.py prosba-z-pr "$GITHUB_EVENT_PATH")
+          case "$prosba" in ''|*[!0-9]*) echo "pull request nečte žádnou prosbu"; exit 0 ;; esac
+          stitky=$(gh api "repos/$REPO/issues/$prosba" --jq '[.labels[].name] | join(",")')
+          case ",$stitky," in *,prosba,*) ;; *) echo "issue $prosba není prosba"; exit 0 ;; esac
+          printf '<!-- prosba-precteno -->\nZápis je přečtený a v indexu (pull request #%s). Děkujeme čtenáři! Prosba zůstává otevřená pro další čtení, které by ho potvrdilo; zavře ji správce.\n' "$PR" > ../komentar.md
+          gh api "repos/$REPO/issues/$prosba/comments" -F body=@../komentar.md --silent
+          gh api "repos/$REPO/issues/$prosba/labels" -f "labels[]=přečteno" --silent
+          if [ -n "${CTENI_RELAY:-}" ] && [ -n "${CTENI_OZNAM:-}" ]; then
+            printf '{"issue": %s, "udalost": "prosba"}' "$prosba" > ../oznam.json
+            curl -sS --fail-with-body --max-time 60 -X POST "${CTENI_RELAY%/}/oznam" -H "Authorization: Bearer $CTENI_OZNAM" \
+              -H "Content-Type: application/json" --data @../oznam.json || echo "prostředník oznámení nepřijal"
+          fi

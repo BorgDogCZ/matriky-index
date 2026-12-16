@@ -70,7 +70,7 @@ globalThis.fetch = async (url, volby = {}) => {
 const env = {
   GITHUB_REPO: "o/r", POVOLENY_PUVOD: "https://pe-pan.github.io", GH_APP_ID: "42", GH_INSTALLATION_ID: "7",
   GH_APP_KEY: privateKey, TURNSTILE_SECRET: "s", OZNAM_TAJEMSTVI: "tajne", PRIPRAV_ARCHIVY: "vca", PRIPRAV_ZA_DEN: "1",
-  ZADOSTI_ZA_DEN: "20", ZAPISY_ZA_DEN: "2", RESEND_API_KEY: "re", ODESILATEL: "Index matrik <prepis@example.org>",
+  ZADOSTI_ZA_DEN: "20", ZAPISY_ZA_DEN: "2", PROSBY_ZA_DEN: "2", RESEND_API_KEY: "re", ODESILATEL: "Index matrik <prepis@example.org>",
   WEB: "https://pe-pan.github.io/matriky-index/", EMAILY: kv(),
 };
 
@@ -167,15 +167,49 @@ over(pocetIssue() === pred + 1, "odmítnuté zápisy nezaloží issue");
 r = await posli("/zapis", zapisDat([zapisN]));
 over(r.kod === 429 && pocetIssue() === pred + 1, "denní limit zápisů");
 
+const prosbaDat = (dalsi = {}) => ({ kniha: "vca/abc", snimek: "12L", typ: "N", rok: "1790", poradi: "3",
+  osoby: "otec: Václav Novák[?] @admin", poznamka: "hledám kmotra <b>", turnstile: "ok", ...dalsi });
+pred = pocetIssue();
+r = await posli("/prosba", prosbaDat({ email: "zadatel@example.org", souhlas: true }));
+const pi = gh.issues[gh.issues.length - 1];
+over(r.kod === 200 && r.data.issue === pi.number && pi.title === "Prosba: vca/abc sn. 12L"
+  && pi.labels.map(l => l.name).join() === "prosba", "prosba: issue se štítkem „prosba“");
+over(pi.body.startsWith("<!-- prosba-web -->\n<!-- prosba-data: {") && pi.body.includes("| typ a rok | N – narození, křest, 1790 |")
+  && pi.body.includes("@\u200badmin") && !pi.body.includes("<b>") && !pi.body.includes("zadatel@example.org")
+  && [...env.EMAILY.m.values()].some(v => v.includes("zadatel@example.org")),
+  "prosba: data pro web, tabulka bez označení lidí a HTML, e-mail jen v KV");
+r = await posli("/prosba", prosbaDat({ rok: String(Number(dnes.slice(0, 4)) - 30) }));
+over(r.kod === 400 && r.data.chyba.includes("mladší než 100 let"), "prosba o zápis mladší než 100 let se odmítne");
+r = await posli("/prosba", prosbaDat({ rok: "" }));
+over(r.kod === 400, "prosba bez roku se odmítne");
+r = await posli("/prosba", prosbaDat({ kniha: "", url: "https://jinde.example/1" }));
+over(r.kod === 400, "prosba s odkazem na neznámý portál se odmítne");
+r = await posli("/prosba", prosbaDat({ poznamka: "x".repeat(301) }));
+over(r.kod === 400 && pocetIssue() === pred + 1, "dlouhá poznámka se odmítne");
+r = await posli("/prosba", prosbaDat({ kniha: "", url: "https://digi.ceskearchivy.cz/12345", nazev: "Lhota N 1780–1800" }));
+over(r.kod === 200 && gh.issues[gh.issues.length - 1].body.includes("DigiArchiv"), "prosba z DigiArchivu: jen očima");
+r = await posli("/prosba", prosbaDat());
+over(r.kod === 429, "denní limit proseb");
+env.EMAILY.m.delete(`zapisy:${dnes}`);
+r = await posli("/zapis", zapisDat([zapisN], { prosba: pi.number }));
+over(r.kod === 200 && gh.issues[gh.issues.length - 1].body.includes(`### Prosba\n\n${pi.number}\n`), "čtení k prosbě: pole Prosba");
+r = await posli("/zapis", zapisDat([zapisN], { prosba: i.number }));
+over(r.kod === 400, "čtení k issue, které není prosba, se odmítne");
+r = await posli("/oznam", { issue: pi.number, udalost: "prosba" }, { hlavicky: { Authorization: "Bearer tajne" } });
+over(r.data.odeslano === 1 && gh.emaily[gh.emaily.length - 1].to[0] === "zadatel@example.org"
+  && gh.emaily[gh.emaily.length - 1].text.includes("matriky-index/#kniha/vca/abc"), "oznámení prosby: e-mail žadateli s odkazem na knihu");
+
+const emailu = gh.emaily.length;
 r = await posli("/oznam", { issue: i.number, udalost: "pripraveno" }, { hlavicky: { Authorization: "Bearer spatne" } });
-over(r.kod === 401 && gh.emaily.length === 0, "oznámení se špatným tajemstvím se odmítne");
+over(r.kod === 401 && gh.emaily.length === emailu, "oznámení se špatným tajemstvím se odmítne");
 r = await posli("/oznam", { issue: i.number, udalost: "pripraveno" }, { hlavicky: { Authorization: "Bearer tajne" } });
-over(r.data.odeslano === 1 && gh.emaily[0].to[0] === "jan@example.org" && gh.emaily[0].text.includes("cist.html#cist"),
+const prvni = gh.emaily.find(e => e.to[0] === "jan@example.org");
+over(r.data.odeslano === 1 && prvni && prvni.text.includes("cist.html#cist"),
   "oznámení o připravené knize: e-mail s odkazem");
 r = await posli("/oznam", { issue: i.number, udalost: "precteno", ruce: ["r6"] }, { hlavicky: { Authorization: "Bearer tajne" } });
 over(r.data.odeslano === 0 && r.data.ponechano === 1, "oznámení pro jinou ruku: e-mail počká");
 r = await posli("/oznam", { issue: i.number, udalost: "precteno", ruce: ["r4"] }, { hlavicky: { Authorization: "Bearer tajne" } });
-over(r.data.odeslano === 1 && gh.emaily[1].text.includes("cist.html#vysledek/vca/abc/r4")
+over(r.data.odeslano === 1 && gh.emaily[gh.emaily.length - 1].text.includes("cist.html#vysledek/vca/abc/r4")
   && ![...env.EMAILY.m.keys()].some(x => x.startsWith("ceka:")), "oznámení o přečtené knize: e-mail a adresa smazaná");
 
 over(jmeno("<script>alert(1)</script>") === "script alert script", "jméno jen z písmen");

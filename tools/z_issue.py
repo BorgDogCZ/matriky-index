@@ -5,6 +5,8 @@
 Pole „Knihy a zápisy“: řádek s odkazem na knihu na portálu archivu (nebo <archiv>/<kniha> knihy, která v indexu
 je), u nové knihy za odkazem název a roky; pod ním zápisy té knihy, sloupce oddělené tabulátorem: snimek, datum,
 typ, obec, osoby, ostatni, jistota. Sloupec cetl je u všech zápisů text pole „Kdo a čím četl“, odkaz zůstává prázdný.
+Pole „Prosba“ (jen z formuláře zápisu na webu) nese číslo prosby o přečtení; popis pull requestu ho uvede, aby po
+sloučení workflow prosba-precteno.yml dal žadateli vědět.
 
 Text issue je nedůvěryhodný: skript z něj jen zapisuje do knihy/<archiv>/<kniha>/ (složka vzniká z odkazu podle
 vzorů níže, nikdy z volného textu) a co z něj vrací do komentářů, escapuje.
@@ -23,6 +25,7 @@ KNIHY = ROOT / "knihy"
 HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
 POLE_ZAPISY = "Knihy a zápisy"
 POLE_CETL = "Kdo a čím četl"
+POLE_PROSBA = "Prosba"
 MAX_ZAPISU = 10000
 ZWSP = "\u200b"
 
@@ -213,9 +216,12 @@ def main():
         pridano, bylo = vysledek[(k["archiv"], k["kniha"])]
         popis = f"nová kniha: {bezpecne(k['nazev'])}" if k["nova"] else ""
         tabulka.append(f"| {k['archiv']}/{k['kniha']} | {pridano} | {bylo} | {popis.replace('|', '/')} |")
+    prosba = pole.get(POLE_PROSBA, "").strip()
+    prosba = int(prosba) if re.fullmatch(r"\d{1,7}", prosba) else None
     pr = [f"Zápisy z formuláře Nové čtení v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedené automaticky.",
-          "", *tabulka, "", f"Četl: {bezpecne(cetl)}", "", f"<!-- prispevatel-issue: {bezpecne(autor)} -->",
-          f"Closes #{cislo}"]
+          "", *tabulka, "", f"Četl: {bezpecne(cetl)}", "",
+          *([f"Čtení k prosbě o přečtení #{prosba}.", f"<!-- prosba: {prosba} -->", ""] if prosba else []),
+          f"<!-- prispevatel-issue: {bezpecne(autor)} -->", f"Closes #{cislo}"]
     (ven / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
     print("\n".join(pr))
     return 0

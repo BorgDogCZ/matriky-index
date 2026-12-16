@@ -68,7 +68,9 @@ details.verze .old { border-left: 3px solid var(--line); padding-left: 8px; marg
 .tabs button { background: transparent; color: var(--accent); }
 .tabs button.on { background: var(--accent); color: #fff; }
 .ocr { font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: pre-wrap; }
-.ocr .ln { display: grid; grid-template-columns: 3.5em 1fr; gap: 6px; padding: 1px 0; }
+.ocr .ln { display: grid; grid-template-columns: 3.5em 1fr auto; gap: 6px; padding: 1px 0; }
+.ocr .ln a.pr { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); text-decoration: none; opacity: .5; }
+.ocr .ln:hover a.pr, .ocr .ln a.pr:focus { opacity: 1; color: var(--accent); }
 .ocr .no { color: var(--muted); text-align: right; }
 .ocr .fixed { background: var(--fix); border-left: 3px solid var(--fix-line); padding-left: 4px; }
 mark { background: var(--mark); color: inherit; }
@@ -252,7 +254,7 @@ function hlava(cil) {
         prohledáte na stránce knihy.</p>
       <div class="dvere">
         <a href="#hledat/"><b>Hledám předka</b>Jméno v zápisech, které už někdo přečetl, a ve strojovém textu knih vaší
-          farnosti. Každý zápis vede na snímek v archivu.</a>
+          farnosti. Zápis, který nepřečtete, vám přečtou dobrovolníci.</a>
         <a href="cist.html"><b>Pomůžu číst v prohlížeči</b>Přepíšete 70 řádků jednoho písaře a počítač se podle nich naučí
           číst celou knihu. Bez instalace a bez účtu.</a>
         <a href="${gh("CTENI-KNIHY.md")}"><b>Čtu s Claudem nebo se skripty</b>Celou knihu na svém počítači: s Claude Code,
@@ -357,7 +359,9 @@ function search(query, opts) {
         <button>Hledat</button>
       </form>
     </div>
-    <div class="panel"><p>${m ? `Nalezeno <b>${num(rows.length)}</b> zápisů${rows.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.` : "Zadejte hledaný výraz."}</p>
+    <div class="panel"><p class="small muted" style="margin-top:0">Hledá se v zápisech, které už někdo přečetl. Strojový text celé
+      knihy prohledáte na stránce knihy; našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>.</p>
+      <p>${m ? `Nalezeno <b>${num(rows.length)}</b> zápisů${rows.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.` : "Zadejte hledaný výraz."}</p>
     ${rows.length ? entryRows(rows.slice(0, limit), query, true) : ""}</div>`;
   document.getElementById("f").onsubmit = e => {
     e.preventDefault();
@@ -380,6 +384,13 @@ function overlap(a, b) {
   const [ax, ay, aw, ah] = [a.x, a.y, a.sirka, a.vyska].map(Number), [bx, by, bw, bh] = [b.x, b.y, b.sirka, b.vyska].map(Number);
   const w = Math.min(ax + aw, bx + bw) - Math.max(ax, bx), h = Math.min(ay + ah, by + bh) - Math.max(ay, by);
   return w <= 0 || h <= 0 ? 0 : w * h / Math.min(aw * ah, bw * bh);
+}
+
+// Prosba o přečtení řádku strojového textu: formulář v cist.html dostane knihu, snímek, stranu a obdélník řádku.
+function odkazProsby(k, r) {
+  const p = new URLSearchParams({ kniha: k.id, snimek: `${r.snimek}${r.strana || ""}`, soubor: r.soubor, radek: r.radek,
+    ram: [r.x, r.y, r.sirka, r.vyska].map(v => Math.round(+v || 0)).join(","), ocr: String(r.text || "").slice(0, 150) });
+  return `<a class="pr" href="cist.html#prosba?${esc(p)}" title="Nepřečtete tento řádek? Požádejte o přečtení zápisu">požádat o přečtení</a>`;
 }
 
 async function book(id, tab, param) {
@@ -444,7 +455,7 @@ async function book(id, tab, param) {
       const s = stranky.find(x => x.soubor === soubor);
       html = `<p class="small">Snímek ${linkSnimek(k, s ? s.snimek : "")} · soubor ${esc(soubor)} · ${lines.length} řádků. Text je strojový a nekontrolovaný;
         <span class="fixed" style="padding:0 4px">zeleně</span> řádky opravené člověkem (najetím myší se ukáže původní čtení).</p><div class="ocr">` +
-        lines.map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}" ${r.text_ocr ? `title="OCR: ${esc(r.text_ocr)} – opravil ${esc(r.oprava)}"` : ""}><span class="no">${esc(r.strana)}${esc(r.radek)}</span><span>${esc(r.text)}</span></div>`).join("") + "</div>";
+        lines.map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}" ${r.text_ocr ? `title="OCR: ${esc(r.text_ocr)} – opravil ${esc(r.oprava)}"` : ""}><span class="no">${esc(r.strana)}${esc(r.radek)}</span><span>${esc(r.text)}</span>${odkazProsby(k, r)}</div>`).join("") + "</div>";
     }
     document.getElementById("ocrview").innerHTML = html;
   };

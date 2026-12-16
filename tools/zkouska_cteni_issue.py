@@ -397,8 +397,55 @@ try:
              and radky[-1] == "3R\t1790-03-01\tN\tLhota 7\tdítě: Jan; otec: Václav Novák\tkmotr Jan Kříž\tvysoká\t"
                               "Eva Malá + claude-opus-5-5/xhigh 2026-12-16\t\tDne 1. Března|pokřtěn Jan",
              "zápis z webu: tělo issue od prostředníka převede z_issue.py na řádek precteno.tsv")
+
+        # prosba o přečtení celou cestou: tělo issue od prostředníka → seznam proseb na webu → čtení s číslem prosby
+        # → popis pull requestu → číslo prosby pro prosba-precteno.yml
+        skript = ("import { overProsbu, teloProsby } from './tools/cteni_relay/worker.js';"
+                  "process.stdout.write(teloProsby(overProsbu(JSON.parse(process.argv[1]), 2026), 'https://web/'));")
+        def telo_prosby(d):
+            return subprocess.run(["node", "--input-type=module", "-e", skript, json.dumps(d, ensure_ascii=False)], cwd=INDEX,
+                                  capture_output=True, text=True, encoding="utf-8").stdout
+        prosba = {"kniha": KNIHA, "snimek": "3R", "typ": "N", "rok": "1790", "radek": "14", "ram": "100,200,900,60",
+                  "soubor": "0003", "osoby": "otec: Václav Novák[?]", "ocr": "Dne 1. Marcze pokrz"}
+        (tmp / "issues-prosby.json").write_text(json.dumps([
+            {"issue": 120, "title": "Prosba", "state": "open", "labels": ["prosba"], "body": telo_prosby(prosba)},
+            {"issue": 121, "title": "Prosba", "state": "open", "labels": ["prosba", "přečteno"], "body": telo_prosby({**prosba, "snimek": "4L"})},
+            {"issue": 122, "title": "Prosba", "state": "open", "labels": ["prosba"],
+             "body": telo_prosby(prosba).replace('"rok":"1790"', '"rok":"2000"')},
+            {"issue": 123, "title": "Prosba", "state": "open", "labels": ["prosba"], "body": "<!-- prosba-web -->\nruční text"},
+            {"issue": 124, "title": "Čtení z webu", "state": "closed", "state_reason": "completed", "labels": ["nové čtení"],
+             "body": r.stdout}], ensure_ascii=False), encoding="utf-8")
+        site2 = tmp / "_site2"
+        spust("web", site2, "--repo", REPO, "--issues", tmp / "issues-prosby.json")
+        prosby = {p["issue"]: p for p in json.loads((site2 / "data" / "prosby.json").read_text(encoding="utf-8"))}
+        over(set(prosby) == {120, 121} and prosby[120]["stav"] == "ceka" and prosby[121]["stav"] == "precteno"
+             and prosby[120]["radek"] == "14" and prosby[120]["nazev"] == "Zkouška cteni_issue",
+             "web: prosby z issues, mladší než lhůta a ručně upravené vynechané")
+        over(json.loads((site2 / "data" / "zapisy-web.json").read_text(encoding="utf-8")) == {"124": "v-indexu"},
+             "web: stav dávky zápisů z webu")
+        r = subprocess.run(["node", "--input-type=module", "-e",
+                            "import { overZapis, teloZapisu } from './tools/cteni_relay/worker.js';"
+                            "const z = JSON.parse(process.argv[1]);"
+                            "process.stdout.write(teloZapisu([overZapis(z, 2026)], 'Eva Malá 2026-12-16', 120));",
+                            json.dumps({**zapis, "snimek": "4L"}, ensure_ascii=False)],
+                           cwd=INDEX, capture_output=True, text=True, encoding="utf-8")
+        udalost.write_text(json.dumps({"issue": {"number": 125, "user": {"login": "matriky-index-prepis[bot]"},
+                                                 "body": r.stdout}}, ensure_ascii=False), encoding="utf-8")
+        z = subprocess.run([sys.executable, "-I", str(INDEX / "tools" / "z_issue.py"), str(udalost), str(tmp / "zapis2")],
+                           capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+        pr_md = (tmp / "zapis2" / "pr.md").read_text(encoding="utf-8") if z.returncode == 0 else ""
+        (tmp / "udalost-pr.json").write_text(json.dumps({"pull_request": {"body": pr_md}}), encoding="utf-8")
+        cislo = subprocess.run([sys.executable, "-I", str(SKRIPT), "prosba-z-pr", str(tmp / "udalost-pr.json")],
+                               capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        over("<!-- prosba: 120 -->" in pr_md and "Closes #125" in pr_md and cislo == "120",
+             "čtení k prosbě: popis pull requestu nese číslo prosby a prosba-z-pr ho najde")
+        (tmp / "udalost-pr.json").write_text(json.dumps({"pull_request": {"body": "Closes #5\n<!-- prosba: x1 -->"}}),
+                                             encoding="utf-8")
+        cislo = subprocess.run([sys.executable, "-I", str(SKRIPT), "prosba-z-pr", str(tmp / "udalost-pr.json")],
+                               capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        over(cislo == "", "pull request bez prosby: prosba-z-pr nic nevypíše")
     else:
-        print("node chybí: zkouška zápisu z webu přeskočena")
+        print("node chybí: zkouška zápisu z webu a prosby přeskočena")
 finally:
     if not a.nechat:
         shutil.rmtree(kniha_dir, ignore_errors=True)

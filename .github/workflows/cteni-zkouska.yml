@@ -1,13 +1,15 @@
-# Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py) a prostředníka (tools/cteni_relay) bez GitHubu, bez
-# Cloudflare a bez OCR, při každé jejich změně.
+# Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py), prostředníka (tools/cteni_relay), zápisů a proseb z webu
+# (tools/z_issue.py) bez GitHubu, bez Cloudflare a bez OCR, při každé jejich změně.
 name: Zkouška čtení z issue
 on:
   push:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", ".github/workflows/cteni-*.yml"]
+            "web/cist.html", "tools/z_issue.py", ".github/workflows/cteni-*.yml",
+            ".github/workflows/prosba-*.yml"]
   pull_request:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", ".github/workflows/cteni-*.yml"]
+            "web/cist.html", "tools/z_issue.py", ".github/workflows/cteni-*.yml",
+            ".github/workflows/prosba-*.yml"]
   workflow_dispatch:
 jobs:
   zkouska:
