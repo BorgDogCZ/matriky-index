@@ -1,13 +1,14 @@
-# Prostředník formuláře na webu (Cloudflare Worker)
+# Prostředník formulářů na webu (Cloudflare Worker)
 
-Formulář cesty 3 na webu indexu ([`web/cist.html`](../../web/cist.html), na webu `cist.html`) je pro čtenáře bez
-účtu na GitHubu. Statická stránka na GitHub Pages sama do repozitáře nic zapsat nemůže, proto odesílá žádosti
-o knihu a hotové přepisy sem, na malý program u Cloudflare ([`worker.js`](worker.js)):
+Formuláře na webu indexu ([`web/cist.html`](../../web/cist.html), na webu `cist.html`) jsou pro čtenáře bez účtu
+na GitHubu. Statická stránka na GitHub Pages sama do repozitáře nic zapsat nemůže, proto odesílá žádosti o knihu,
+hotové přepisy a přečtené zápisy sem, na malý program u Cloudflare ([`worker.js`](worker.js)):
 
 | adresa | kdo volá | co udělá |
 |---|---|---|
 | `POST /zadost` | formulář, krok 1 | ověří, že odesílá člověk (Turnstile), že kniha je v indexu; založí issue „Čtu: <archiv>/<kniha>“ (nebo vrátí otevřené) a u VČA přidá štítek `připravit` (nejvýš `PRIPRAV_ZA_DEN` knih denně; Porta fontium vždy správce) |
 | `POST /prepis` | formulář, krok 2 | ověří člověka a tvar přepisu; vloží do issue knihy komentář se značkou `<!-- cteni-prepis-web -->`, řádkem `Jméno:` a blokem ```` ```tsv ````; dál ho převezme `cteni-prepis.yml` |
+| `POST /zapis` | formulář zápisu (`cist.html#zapis`) | ověří člověka, tvar zápisů (nejvýš 50 v dávce, 10 knih), lhůty 100 a 75 let a že kniha je v indexu, nebo že odkaz vede na známý portál archivu; založí issue se štítkem `nové čtení` ve tvaru formuláře „Nové čtení“ (značka `<!-- zapis-web -->`), dál ho převezme `cteni-z-issue.yml`; nejvýš `ZAPISY_ZA_DEN` dávek denně |
 | `POST /oznam` | workflow (`cteni-priprava.yml`, `cteni-zverejneno.yml`) s tajemstvím | pošle čekající e-maily čtenářů („kniha je připravená“, „kniha je přečtená“) a adresy smaže |
 
 E-mail čtenáře zůstává jen v úložišti KV prostředníka (ne na GitHubu, ne v datech indexu) a po odeslání zprávy se
@@ -56,6 +57,7 @@ Pořadí je důležité: GitHub App → Cloudflare → proměnné repozitáře. 
    | `PRIPRAV_ARCHIVY` | Text | `vca` (archivy, kde žádost spustí přípravu sama) |
    | `PRIPRAV_ZA_DEN` | Text | `3` |
    | `ZADOSTI_ZA_DEN` | Text | `20` |
+   | `ZAPISY_ZA_DEN` | Text | `20` (dávek zápisů z webu za den) |
    | `GH_APP_KEY` | Secret | celý obsah souboru `.pem` včetně řádků `-----BEGIN …` a `-----END …` |
    | `TURNSTILE_SECRET` | Secret | Secret Key z kroku 2 |
    | `OZNAM_TAJEMSTVI` | Secret | dlouhý náhodný řetězec ✎ (viz níže), stejný jako tajemství `CTENI_OZNAM` na GitHubu |

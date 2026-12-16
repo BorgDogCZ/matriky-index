@@ -1060,6 +1060,30 @@ def stavy_z_githubu(repo, token):
     return out
 
 
+ZNACKA_ZAPISU = "<!-- zapis-web -->"  # tělo issue se zápisy z webu (tools/cteni_relay/worker.js)
+
+
+def issues_se_stitkem(repo, token, stitek):
+    """[{issue, title, state, state_reason, labels, body}] všech issues s daným štítkem, bez komentářů."""
+    out = []
+    for strana in range(1, 20):
+        issues = gh_api(f"repos/{repo}/issues?labels={urllib.parse.quote(stitek)}&state=all&per_page=100&page={strana}",
+                        token)
+        out += [{"issue": i["number"], "title": i.get("title") or "", "state": i.get("state"),
+                 "state_reason": i.get("state_reason"), "labels": [x["name"] for x in i.get("labels") or []],
+                 "body": i.get("body") or ""} for i in issues if not i.get("pull_request")]
+        if len(issues) < 100:
+            break
+    return out
+
+
+def stav_zapisu(i):
+    """Stav issue se zápisy z webu pro rámeček „Moje zápisy“ na webu."""
+    if i.get("state") == "open":
+        return "kontrola"
+    return "v-indexu" if i.get("state_reason") in (None, "completed") else "zavreno"
+
+
 def cmd_web(a):
     """Data a stránka cesty 3 pro web indexu (GitHub Pages): cist.html, strom knih se stavem čtení, ruce hledající
     čtenáře, výsledky, podklady formulářů a kontrolní řádky z vydání podkladů, adresa prostředníka."""
@@ -1068,7 +1092,7 @@ def cmd_web(a):
     if a.issues:
         issues = cti_json(a.issues, [])
     elif os.environ.get("GH_TOKEN"):
-        issues = stavy_z_githubu(a.repo, os.environ["GH_TOKEN"])
+        issues = stavy_z_githubu(a.repo, os.environ["GH_TOKEN"]) + issues_se_stitkem(a.repo, os.environ["GH_TOKEN"], "nové čtení")
     else:
         issues = []
     vydani = Path(a.vydani) if a.vydani else None
@@ -1076,6 +1100,8 @@ def cmd_web(a):
     podle_id = {k["id"]: k for k in knihy}
     ruce, vysledky = [], []
     for i in issues:
+        if "čtu" not in i.get("labels", []):
+            continue
         stav = i.get("stav") or {}
         kniha = stav.get("kniha") or next((m for m in re.findall(r"[a-z]+/[a-z0-9-]+", i.get("title") or "")
                                            if m in podle_id), None)
@@ -1112,6 +1138,9 @@ def cmd_web(a):
     pis(site / "data" / "cteni-knihy.json", json.dumps(knihy, ensure_ascii=False, separators=(",", ":")))
     pis(site / "data" / "cteni-ruce.json", json.dumps(ruce, ensure_ascii=False, separators=(",", ":")))
     pis(site / "data" / "cteni-vysledky.json", json.dumps(vysledky, ensure_ascii=False, separators=(",", ":")))
+    zapisy = {i["issue"]: stav_zapisu(i) for i in issues
+              if "nové čtení" in i.get("labels", []) and str(i.get("body") or "").startswith(ZNACKA_ZAPISU)}
+    pis(site / "data" / "zapisy-web.json", json.dumps(zapisy, ensure_ascii=False, separators=(",", ":")))
     relay = os.environ.get("CTENI_RELAY", "")
     pis(site / "data" / "cteni-config.json", json.dumps({
         "relay": relay if relay.startswith("https://") else "",

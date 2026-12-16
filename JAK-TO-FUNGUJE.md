@@ -24,19 +24,23 @@ znovu. Hodí se i zápisy, které se vaší rodiny netýkají.
 | pull request | s gitem nebo s AI agentem (Claude Code, Codex …) | nové řádky v `knihy/<archiv>/<kniha>/precteno.tsv`; agent ho připraví sám podle [AGENTS.md](AGENTS.md) |
 | formulář „Nové čtení“ | bez gitu, s účtem na GitHubu | [Issues → Nové čtení](../../issues/new?template=nove-cteni.yml): odkaz na knihu a pod ním zápisy zkopírované z tabulky |
 | úprava v prohlížeči | s účtem na GitHubu | `precteno.tsv` knihy na GitHubu → tužka → nové řádky na konec → „Propose changes“ |
-| formulář zápisu na webu | bez účtu | *připravujeme* |
+| formulář zápisu na webu | bez účtu | [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis): kniha z indexu nebo odkaz na portál archivu, zápis po polích a doslovný text po řádcích; zápisy se sbírají do dávky |
 
 Co se pak stane:
 
 | krok | kdo | jak dlouho | co se stane |
 |---|---|---|---|
-| převod | workflow | minuty | u formuláře „Nové čtení“ vznikne z issue pull request sám; issue dostane komentář s odkazem na něj |
+| odeslání z webu | prostředník, bot | sekundy | ověří, že odesílá člověk, zkontroluje tvar a lhůty a založí issue se štítkem `nové čtení` ve stejném tvaru jako formulář na GitHubu; nejvýš 20 dávek denně za celý web |
+| převod | workflow | minuty | z issue „Nové čtení“ vznikne pull request sám; issue dostane komentář s odkazem na něj |
 | kontrola dat | workflow | minuty | `tools/kontrola.py` ověří formát a pravidla a dá pull requestu štítek (viz [Kontrola a sloučení](#kontrola-a-sloučení)) |
-| oprava | vy | | při štítku `kontrola-chyby` opravíte pull request nebo issue (Edit); kontrola proběhne znovu |
+| oprava | vy | | při štítku `kontrola-chyby` opravíte pull request nebo issue (Edit); kontrola proběhne znovu. Zápisy z webu upravit nejdou: pošlete opravené znovu a správce původní issue zavře |
+| kontrola modelem | správce | dny | u zápisů z webu porovná jazykový model pole zápisu s vaším doslovným textem; rozdíly popíše správce komentářem v issue |
 | sloučení | správce | dny | namátkou porovná několik zápisů se skeny a pull request sloučí; issue se zavře samo |
 | zveřejnění | workflow | minuty | zápisy jsou na webu a v [PREHLED.md](PREHLED.md); body bez jmen jdou do [Mapy matrik](https://github.com/ondrnovy/mapa-matrik) |
 
-Veřejné je všechno, co pošlete: zápisy, jméno ve sloupci `cetl` a účet na GitHubu, ze kterého jste je poslali.
+Veřejné je všechno, co pošlete: zápisy, jméno ve sloupci `cetl` a účet na GitHubu, ze kterého jste je poslali
+(z webu účet nepotřebujete, issue založí bot). Stav odeslaných zápisů z webu ukazuje rámeček „Moje zápisy“ na
+stránce [Pomoci číst](https://pe-pan.github.io/matriky-index/cist.html); pamatuje si ho jen váš prohlížeč.
 Pravidla (co se smí měnit, lhůty, licence) jsou v [CONTRIBUTING.md](CONTRIBUTING.md), formát v
 [docs/FORMAT.md](docs/FORMAT.md).
 
@@ -103,6 +107,9 @@ a dobrovolníci mu ho přečtou.
   - `kontrola-ok` – bez chyb i bez bodů k posouzení.
 - **Správce** pull request projde a namátkou porovná několik řádků se skeny. Pull requesty z issue slučuje vždy
   správce.
+- **Kontrola modelem** u zápisů z webu: jazykový model porovná pole zápisu (datum, typ, obec, osoby, ostatní)
+  s doslovným textem téhož čtenáře, ne se skenem. Hledá jméno nebo datum, které v textu není, typ, kterému text
+  odporuje, a výklad v polích. Rozdíly navrhne a komentář do issue napíše správce.
 - **Jen přidávat.** Řádky, které už v indexu jsou, se nemění ani nemažou. Jiné čtení téhož zápisu se přidá jako
   další řádek; index pak ukáže **shodu** (čtení se ve jménech shodují), nebo **rozpor**, který rozhodne sken
   ([docs/HLEDANI.md](docs/HLEDANI.md#víc-čtení-téhož-zápisu-shoda-a-rozpor)).

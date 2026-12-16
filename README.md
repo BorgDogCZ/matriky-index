@@ -12,7 +12,8 @@ kterých se model naučí číst celou knihu. Nic se neinstaluje a účet nepot�
 
 - **Data:** `knihy/<archiv>/<kniha>/`, co v indexu je, ukazuje [PREHLED.md](PREHLED.md).
 - **Poslání čtení:** pull request (Claude Code nebo jiný agent ho připraví sám podle [AGENTS.md](AGENTS.md)),
-  formulář „Nové čtení“ v [Issues](../../issues/new/choose), nebo úprava `precteno.tsv` v prohlížeči.
+  formulář „Nové čtení“ v [Issues](../../issues/new/choose), úprava `precteno.tsv` v prohlížeči, nebo bez účtu
+  [formulář na webu](https://pe-pan.github.io/matriky-index/cist.html#zapis).
 - **Čtení celé knihy** s Claudem, se skripty nebo jen přepisem řádků: [CTENI-KNIHY.md](CTENI-KNIHY.md).
 - **Otázky a nápady:** [Diskuze](../../discussions).
 

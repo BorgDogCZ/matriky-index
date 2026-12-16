@@ -376,6 +376,29 @@ try:
     titul = (tmp / "titul.txt").read_text(encoding="utf-8")
     over(v.get("hotovo") == "1" and "Closes #7" in body and titul.startswith(f"{KNIHA}: čtení doladěným modelem"),
          "pull request: název a Closes, když má výsledek každá ruka")
+
+    # zápis z webu: tělo issue od prostředníka (worker.js) převede z_issue.py stejně jako formulář Nové čtení
+    if shutil.which("node"):
+        zapis = {"kniha": KNIHA, "snimek": "3R", "datum": "1790-03-01", "typ": "N", "obec": "Lhota 7",
+                 "osoby": "dítě: Jan; otec: Václav Novák", "ostatni": "kmotr Jan Kříž", "jistota": "vysoká",
+                 "text": "Dne 1. Března|pokřtěn Jan"}
+        skript = ("import { overZapis, teloZapisu } from './tools/cteni_relay/worker.js';"
+                  "const z = JSON.parse(process.argv[1]);"
+                  "process.stdout.write(teloZapisu([overZapis(z, 2026)], 'Eva Malá + claude-opus-5-5/xhigh 2026-12-16', 0));")
+        r = subprocess.run(["node", "--input-type=module", "-e", skript, json.dumps(zapis, ensure_ascii=False)],
+                           cwd=INDEX, capture_output=True, text=True, encoding="utf-8")
+        udalost = tmp / "udalost-zapis.json"
+        udalost.write_text(json.dumps({"issue": {"number": 99, "user": {"login": "matriky-index-prepis[bot]"},
+                                                 "body": r.stdout}}, ensure_ascii=False), encoding="utf-8")
+        z = subprocess.run([sys.executable, "-I", str(INDEX / "tools" / "z_issue.py"), str(udalost), str(tmp / "zapis")],
+                           capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+        radky = (kniha_dir / "precteno.tsv").read_text(encoding="utf-8").splitlines() if (kniha_dir / "precteno.tsv").exists() else []
+        over(r.returncode == 0 and z.returncode == 0 and "Closes #99" in (tmp / "zapis" / "pr.md").read_text(encoding="utf-8")
+             and radky[-1] == "3R\t1790-03-01\tN\tLhota 7\tdítě: Jan; otec: Václav Novák\tkmotr Jan Kříž\tvysoká\t"
+                              "Eva Malá + claude-opus-5-5/xhigh 2026-12-16\t\tDne 1. Března|pokřtěn Jan",
+             "zápis z webu: tělo issue od prostředníka převede z_issue.py na řádek precteno.tsv")
+    else:
+        print("node chybí: zkouška zápisu z webu přeskočena")
 finally:
     if not a.nechat:
         shutil.rmtree(kniha_dir, ignore_errors=True)

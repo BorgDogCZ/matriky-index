@@ -70,7 +70,7 @@ globalThis.fetch = async (url, volby = {}) => {
 const env = {
   GITHUB_REPO: "o/r", POVOLENY_PUVOD: "https://pe-pan.github.io", GH_APP_ID: "42", GH_INSTALLATION_ID: "7",
   GH_APP_KEY: privateKey, TURNSTILE_SECRET: "s", OZNAM_TAJEMSTVI: "tajne", PRIPRAV_ARCHIVY: "vca", PRIPRAV_ZA_DEN: "1",
-  ZADOSTI_ZA_DEN: "20", RESEND_API_KEY: "re", ODESILATEL: "Index matrik <prepis@example.org>",
+  ZADOSTI_ZA_DEN: "20", ZAPISY_ZA_DEN: "2", RESEND_API_KEY: "re", ODESILATEL: "Index matrik <prepis@example.org>",
   WEB: "https://pe-pan.github.io/matriky-index/", EMAILY: kv(),
 };
 
@@ -123,6 +123,49 @@ r = await posli("/prepis", { kniha: "vca/def", ruka: "r4", issue: i.number, jmen
 over(r.kod === 400, "přepis do issue jiné knihy se odmítne");
 r = await posli("/prepis", { kniha: "vca/abc", ruka: "r4", issue: i.number, jmeno: "Eva", prepis: tsv + "```\n", turnstile: "ok" });
 over(r.kod === 400 && gh.komentare.length === 1, "přepis s ``` se odmítne");
+
+const zapisN = { kniha: "vca/abc", snimek: "12L", datum: "1790-03-01", typ: "N", obec: "Lhota 7",
+  osoby: "dítě: Jan; otec: Václav Novák; matka: Ludmila", ostatni: "kmotr Jan Kříž", jistota: "vysoká",
+  text: "Dne 1. Března | pokřtěn Jan, syn | Wáclawa Nowáka" };
+const zapisMza = { url: "https://www.mza.cz/actapublica/matrika/detail/5136", nazev: "Vacenovice N 1830–1850", snimek: "333L",
+  datum: "1839-07-01", typ: "N", obec: "Vacenovice 74", osoby: "dítě: Peter; otec: Joseph Domanský", ostatni: "",
+  jistota: "střední", text: "" };
+const zapisDat = (zapisy, dalsi = {}) => ({ zapisy, jmeno: "Eva Malá", model: "claude-opus-5-5/xhigh", souhlas: true,
+  turnstile: "ok", ...dalsi });
+const pocetIssue = () => gh.issues.length;
+let pred = pocetIssue();
+r = await posli("/zapis", zapisDat([zapisN, zapisMza]));
+let zi = gh.issues[gh.issues.length - 1];
+const dnes = new Date().toISOString().slice(0, 10);
+over(r.kod === 200 && r.data.issue === zi.number && zi.labels.map(l => l.name).join() === "nové čtení"
+  && zi.title === "Čtení z webu: vca/abc a další (1)", "zápis: issue se štítkem „nové čtení“");
+over(zi.body.startsWith("<!-- zapis-web -->") && zi.body.includes("### Knihy a zápisy\n\n```\nvca/abc\n12L\t1790-03-01\tN\tLhota 7\t")
+  && zi.body.includes("\tvysoká\tDne 1. Března|pokřtěn Jan, syn|Wáclawa Nowáka\n")
+  && zi.body.includes("https://www.mza.cz/actapublica/matrika/detail/5136 Vacenovice N 1830–1850\n333L\t")
+  && zi.body.includes(`### Kdo a čím četl\n\nEva Malá + claude-opus-5-5/xhigh ${dnes}\n`) && zi.body.includes("- [X] Souhlasím"),
+  "zápis: tělo ve tvaru formuláře Nové čtení, doslovný text spojený znakem |");
+pred = pocetIssue();
+r = await posli("/zapis", zapisDat([{ ...zapisN, datum: `${Number(dnes.slice(0, 4)) - 50}-01-01` }]));
+over(r.kod === 400 && r.data.chyba.includes("mladší než 100 let"), "zápis mladší než 100 let se odmítne");
+r = await posli("/zapis", zapisDat([{ ...zapisN, typ: "Z", datum: `${Number(dnes.slice(0, 4)) - 80}` }]));
+over(r.kod === 200, "úmrtí starší než 75 let projde");
+r = await posli("/zapis", zapisDat([{ ...zapisMza, url: "https://jinde.example/kniha/1" }]));
+over(r.kod === 400, "odkaz na neznámý portál se odmítne");
+r = await posli("/zapis", zapisDat([{ ...zapisMza, nazev: "Vacenovice" }]));
+over(r.kod === 400, "nová kniha bez roků v názvu se odmítne");
+r = await posli("/zapis", zapisDat([{ ...zapisN, osoby: "dítě: Jan ```" }]));
+over(r.kod === 400, "``` v poli se odmítne");
+r = await posli("/zapis", zapisDat([{ ...zapisN, kniha: "vca/neni" }]));
+over(r.kod === 400, "kniha, která v indexu není, se odmítne");
+r = await posli("/zapis", zapisDat([zapisN], { souhlas: false }));
+over(r.kod === 400, "zápis bez souhlasu s licencí se odmítne");
+r = await posli("/zapis", zapisDat([zapisN], { model: "Claude" }));
+over(r.kod === 400, "model bez effortu se odmítne");
+r = await posli("/zapis", zapisDat(Array(51).fill(zapisN)));
+over(r.kod === 400, "víc než 50 zápisů najednou se odmítne");
+over(pocetIssue() === pred + 1, "odmítnuté zápisy nezaloží issue");
+r = await posli("/zapis", zapisDat([zapisN]));
+over(r.kod === 429 && pocetIssue() === pred + 1, "denní limit zápisů");
 
 r = await posli("/oznam", { issue: i.number, udalost: "pripraveno" }, { hlavicky: { Authorization: "Bearer spatne" } });
 over(r.kod === 401 && gh.emaily.length === 0, "oznámení se špatným tajemstvím se odmítne");

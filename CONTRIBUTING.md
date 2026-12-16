@@ -4,7 +4,7 @@ Index je společný: co jednou někdo přečetl, nemusí už nikdo číst znovu.
 sčítání lidu nebo jiný pramen (očima, přes PERO OCR, Claude nebo jiný nástroj), pošlete výsledek sem, ne jen do svého
 klonu. Přečtené zápisy se hodí, i když se netýkají vaší rodiny – právě ty ušetří práci ostatním.
 
-## Tři cesty
+## Čtyři cesty
 
 1. **Pull request** (doporučeno; Claude Code nebo jiný agent ho připraví sám, viz [AGENTS.md](AGENTS.md)):
    fork repozitáře → nová větev → přidané řádky v `knihy/<archiv>/<kniha>/` → `python tools/kontrola.py` →
@@ -15,6 +15,9 @@ klonu. Přečtené zápisy se hodí, i když se netýkají vaší rodiny – pr�
    a pull request se přepíše. S gitem nebo s agentem pošlete pull request (cesta 1), ne formulář.
 3. **Úprava v prohlížeči**: na GitHubu otevřete `precteno.tsv` knihy, tužkou ho upravte (přidejte řádky na konec) a
    zvolte „Propose changes“ – GitHub sám vytvoří fork a pull request.
+4. **Formulář na webu** [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis) bez účtu na GitHubu:
+   zápisy po polích a doslovný text po řádcích, odeslané v dávce. Issue „Nové čtení“ z nich založí bot a dál to běží
+   jako u cesty 2; co se děje krok za krokem, popisuje [JAK-TO-FUNGUJE.md](JAK-TO-FUNGUJE.md).
 
 Než začnete číst celou knihu, podívejte se do [PREHLED.md](PREHLED.md) a `python tools/hledej.py`, jestli už přečtená
 není, a založte Issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“), ať ji nečte někdo další souběžně. Do popisu
