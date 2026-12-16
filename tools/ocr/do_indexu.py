@@ -4,6 +4,8 @@ a položku v kniha.yaml. Bere jen řádky v úsecích dané ruky (useky.tsv).
     python do_indexu.py <pracovní složka knihy> <ruka> <archiv/kniha> <název čtení> --prepsal <kdo> \
         --start <startovní model> --kraken <verze> --tuzka <verze>
     python do_indexu.py … --bez-treninku     čtení startovním modelem; do kniha.yaml jde shoda se TužkouOCR
+    python do_indexu.py … --cteci trocr --pripona <ruka>.trocr --transformers <verze> [--paprsky 1] \
+        [--start-popis <odkud je startovní model>]     čtení doladěným TrOCR (start je složka modelu)
 """
 import argparse
 import csv
@@ -25,10 +27,20 @@ ap.add_argument("nazev", help="název čtení, např. pp6-1314-r1685; soubor bud
 ap.add_argument("--prepsal", help="kdo přepsal řádky tréninku, např. claude-opus-5-5/xhigh")
 ap.add_argument("--bez-treninku", action="store_true", help="čtení startovním modelem bez doladění")
 ap.add_argument("--start", required=True, help="startovní model, ze kterého se ladilo")
-ap.add_argument("--kraken", required=True)
+ap.add_argument("--cteci", choices=("kraken", "trocr"), default="kraken")
+ap.add_argument("--kraken", help="verze krakenu (čtení krakenem)")
+ap.add_argument("--transformers", help="verze transformers (čtení TrOCR)")
 ap.add_argument("--tuzka", required=True)
 ap.add_argument("--epochy", type=int, default=20)
+ap.add_argument("--pripona", help="přípona souborů čtení <id>.<přípona>.txt (výchozí název ruky)")
+ap.add_argument("--paprsky", type=int, default=1, help="paprskové hledání při čtení TrOCR")
+ap.add_argument("--start-popis", help="odkud je startovní TrOCR, např. dh-unibe/trocr-kurrent (Hugging Face, MIT)")
 a = ap.parse_args()
+trocr = a.cteci == "trocr"
+if trocr and a.bez_treninku:
+    sys.exit("čtení startovním TrOCR bez doladění se do indexu nezapisuje")
+if not (a.transformers if trocr else a.kraken):
+    sys.exit("chybí --transformers" if trocr else "chybí --kraken")
 prace = Path(a.prace)
 ruka = prace / "ruce" / a.ruka
 kniha = INDEX / "knihy" / a.kniha
@@ -57,7 +69,7 @@ for sn in sorted(s for s in snimky if s is not None):
         for r in sorted((r for r in d["radky"] if r["strana"] == strana), key=lambda r: (r["y"], r["x0"])):
             if not any(od <= misto(r) <= do for od, do in meze):
                 continue
-            f = prace / "radky" / f"{sn:04d}" / f"{r['id']}.{a.ruka}.txt"
+            f = prace / "radky" / f"{sn:04d}" / f"{r['id']}.{a.pripona or a.ruka}.txt"
             text = f.read_text(encoding="utf-8").strip() if f.exists() else ""
             if not text:
                 continue
@@ -84,7 +96,9 @@ zapis(kniha / f"stranky-{a.nazev}.tsv", ["snimek", "soubor", "sirka_obrazku", "v
 
 
 def otisk(p):
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16]
+    """Otisk modelu; u TrOCR (složka modelu) jeho vah."""
+    p = Path(p)
+    return hashlib.sha256((p / "model.safetensors" if p.is_dir() else p).read_bytes()).hexdigest()[:16]
 
 
 def rozsahy(cisla):
@@ -123,15 +137,29 @@ else:
     prepis = list(csv.DictReader(open(ruka / "prepis.tsv", encoding="utf-8"), delimiter="\t"))
     tren = [r for r in prepis if r["ucel"] == "trenink" and r["text"].strip() and r.get("vyradit", "") != "ano"]
     strany_tren = sorted({(int(r["radek"][:4]), r["radek"][4]) for r in tren})
-    presnost = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))
-    popis = [f"doladěno na {len(tren)} řádcích (strany " + ", ".join(f"{s}{st}" for s, st in strany_tren)
-             + f"; přepis {a.prepsal}) od modelu sha256 {otisk(a.start)}, {a.epochy} epoch",
-             f"na {presnost['radku']} kontrolních řádcích přesnost znaků {cislo(presnost['presnost']['model'])} %"]
-    model_txt = (f'{a.nazev}: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této '
-                 f'knihy; soubor modelu sha256 {otisk(ruka / "model.safetensors")}')
+    presnost = json.loads((ruka / ("presnost-trocr.json" if trocr else "presnost.json")).read_text(encoding="utf-8"))
+    strany = ", ".join(f"{s}{st}" for s, st in strany_tren)
+    if trocr:
+        dol = json.loads((ruka / "trocr" / "doladeni.json").read_text(encoding="utf-8"))
+        popis = [f"doladěno na {len(tren)} řádcích (strany {strany}; {dol['trenink']} k tréninku, {dol['overeni']} "
+                 f"k výběru epochy; přepis {a.prepsal}) od modelu sha256 {otisk(a.start)}, nejlepší {dol['epocha']}. "
+                 "epocha"]
+        model_txt = (f'{a.nazev}: TrOCR {a.start_popis or Path(a.start).name} doladěný na jedné ruce této knihy; '
+                     f'soubor modelu sha256 {otisk(ruka / "trocr")}')
+    else:
+        popis = [f"doladěno na {len(tren)} řádcích (strany {strany}; přepis {a.prepsal}) od modelu sha256 "
+                 f"{otisk(a.start)}, {a.epochy} epoch"]
+        model_txt = (f'{a.nazev}: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce '
+                     f'této knihy; soubor modelu sha256 {otisk(ruka / "model.safetensors")}')
+    popis.append(f"na {presnost['radku']} kontrolních řádcích přesnost znaků {cislo(presnost['presnost']['model'])} %")
+if trocr:
+    nastroj = (f"TrOCR v knihovně transformers {a.transformers} spuštěný lokálně na procesoru, čtení "
+               + ("bez paprsků" if a.paprsky <= 1 else f"s {a.paprsky} paprsky"))
+else:
+    nastroj = f"kraken {a.kraken} spuštěný lokálně na procesoru"
 polozka = [
     f'- soubor: "ocr-{a.nazev}.tsv"',
-    f'  nastroj: "kraken {a.kraken} spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR {a.tuzka}"',
+    f'  nastroj: "{nastroj}; řádky z rozložení TužkaOCR {a.tuzka}"',
     f'  model: "{model_txt}"',
     f'  nastaveni: "{"; ".join(popis + ["úsek ruky určený podle stylu písma"])}"',
     f'  datum: "{date.today().isoformat()}"',

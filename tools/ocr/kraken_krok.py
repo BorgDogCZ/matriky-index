@@ -11,7 +11,6 @@ překladač C++: na Windows Visual Studio Build Tools (vcvars64.bat se najde př
 cti zapíše ke každému <id>.png soubor <id>.<přípona>.txt.
 """
 import argparse
-import csv
 import os
 import platform
 import shutil
@@ -20,6 +19,9 @@ import sys
 import time
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from spolecne import priprav_sadu  # noqa: E402
 
 PARAMETRY = ["--resize", "union", "-f", "path", "-p", "0.85", "--augment", "-B", "4", "--max-width", "2048",
              "-r", "1e-4", "--warmup", "20", "-q", "fixed"]
@@ -51,36 +53,6 @@ def prekladac_ok():
     if platform.system() == "Windows":
         return vcvars() is not None
     return any(shutil.which(c) for c in ("cc", "gcc", "clang"))
-
-
-def priprav_sadu(ruka):
-    """Z prepis.tsv vytvoří složky trenink/ a kontrola/ s PNG a .gt.txt; vrátí seznam tréninkových PNG."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    prace = ruka.parents[1]
-    tren, nezkontrolovane = [], 0
-    for ucel in ("trenink", "kontrola"):
-        d = ruka / ucel
-        if d.exists():
-            shutil.rmtree(d)
-        d.mkdir()
-    for r in csv.DictReader(open(ruka / "prepis.tsv", encoding="utf-8"), delimiter="\t"):
-        text = (r.get("text") or "").strip()
-        if not text or (r.get("vyradit") or "").strip().lower() in ("ano", "1", "x"):
-            continue
-        # předvyplněný návrh ze zápisu v indexu (archy.py --precteno) platí, až když ho kontrola potvrdí
-        if (r.get("poznamka") or "").startswith("návrh:"):
-            nezkontrolovane += 1
-            continue
-        rid = r["radek"]
-        png = prace / "radky" / rid[:4] / f"{rid}.png"
-        d = ruka / r["ucel"]
-        shutil.copy(png, d / png.name)
-        (d / f"{rid}.gt.txt").write_text(text, encoding="utf-8")
-        if r["ucel"] == "trenink":
-            tren.append(f"{r['ucel']}/{png.name}")
-    if nezkontrolovane:
-        print(f"vynecháno {nezkontrolovane} nezkontrolovaných návrhů ze zápisů v indexu (poznámka „návrh: …“)")
-    return tren
 
 
 def trenuj(a):

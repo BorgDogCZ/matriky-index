@@ -1,7 +1,9 @@
 ﻿# Instalace čtení knih doladěnými modely na Windows: prostředí Pythonu s krakenem a TužkouOCR, startovní model
 # a kontrola. Spouštět v PowerShellu z kořene klonu matriky-index:
 #   powershell -ExecutionPolicy Bypass -File tools\ocr\install.ps1
+# S -TrOCR přidá TrOCR pro německý kurent (transformers a startovní model, asi 1,3 GB; ocr.py dokonci --trocr).
 # Pracovní kořen je %USERPROFILE%\matriky-ocr (jinak proměnná OCR_PRACE); prostředí je v <kořen>\venv.
+param([switch]$TrOCR)
 $ErrorActionPreference = "Stop"
 $Koren = if ($env:OCR_PRACE) { $env:OCR_PRACE } else { Join-Path $env:USERPROFILE "matriky-ocr" }
 $ModelUrl = "https://zenodo.org/records/21788405/files/small.safetensors?download=1"
@@ -38,6 +40,13 @@ if ($LASTEXITCODE -ne 0) { throw "instalace balíků selhala" }
 $Model = Join-Path $Koren "modely\start.safetensors"
 if (-not (Test-Path $Model)) {
     Invoke-WebRequest -Uri $ModelUrl -OutFile $Model
+}
+
+if ($TrOCR) {
+    & $VPy -m pip install -r (Join-Path $Skripty "requirements-trocr.txt")
+    if ($LASTEXITCODE -ne 0) { throw "instalace transformers selhala" }
+    & $VPy (Join-Path $Skripty "trocr_krok.py") stahni (Join-Path $Koren "modely\trocr-kurrent")
+    if ($LASTEXITCODE -ne 0) { throw "stažení modelu TrOCR selhalo" }
 }
 
 $VsWhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"

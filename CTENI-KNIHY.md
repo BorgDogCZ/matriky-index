@@ -97,6 +97,10 @@ TužkaOCR), stáhne startovní model PP-OCRv6 (13 MB) a na konci prostředí vyz
 1,3 GB; na Windows +6,5 GB překladač); grafická karta není potřeba. Další příkazy spouštějte Pythonem z prostředí:
 `~/matriky-ocr/venv/bin/python` (Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
 
+Na německý kurent je místo PP-OCRv6 TrOCR (viz [Jaké písmo](#jaké-písmo)): `install.ps1 -TrOCR` nebo
+`install.sh --trocr` přidá do prostředí knihovnu transformers a stáhne jeho startovní model (1,3 GB; stejně velký je
+i model doladěný na ruku).
+
 ### Postup po krocích
 
 🤖 dělá počítač (skript), 🧑 dělá člověk, 💬 může místo člověka udělat Claude. `ocr.py` = `<python z prostředí>
@@ -108,7 +112,7 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení minuty až desítky minut (VČA 319 snímků za 3 min); řádky 5 min / 130 snímků na 16 jádrech, 3 h / 319 snímků na 2 jádrech |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
-| 5 | přepis do indexu, trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"`; jen uložit přepis bez tréninku: `ocr.py uloz <kniha> <ruka> --prepsal "<jméno>"` | hned na začátku přepsané řádky do `prepisy-radku.tsv` a celé zápisy ze `zapisy.tsv` do `precteno.tsv`; pak `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`, nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4; na 2 jádrech trénink 4 h (12 min na epochu) a čtení 20 000 řádků 75 min |
+| 5 | přepis do indexu, trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"`; jen uložit přepis bez tréninku: `ocr.py uloz <kniha> <ruka> --prepsal "<jméno>"` | hned na začátku přepsané řádky do `prepisy-radku.tsv` a celé zápisy ze `zapisy.tsv` do `precteno.tsv`; pak `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`, nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`). Německý kurent: totéž s `--trocr`, čtení `ocr-trocr-…tsv` | asi 1 h na 16 jádrech, 2 h na 4; na 2 jádrech trénink 4 h (12 min na epochu) a čtení 20 000 řádků 75 min. S `--trocr` na 16 jádrech trénink 15–30 min a čtení asi 0,6 s na řádek |
 | 6 | zápisy přečtené při přepisu | 🧑 💬 | Claude je vypíše do `ruce/<ruka>/zapisy.tsv` a krok 5 je převezme sám; člověk, který při přepisu přečetl celý zápis, ho může do `precteno.tsv` dopsat podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) (jeho řádky jsou v indexu i bez toho) | nové řádky `precteno.tsv` | |
 | 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
@@ -217,8 +221,8 @@ Přepsané řádky jdou do indexu samy: `ocr.py dokonci` je hned na začátku za
 na snímku, i když trénink nedoběhne nebo model nevede, aby se na nich dal kdykoli doladit nový model. Kdo přepis od
 čtenáře dostane a hned trénovat nemůže, uloží ho `ocr.py uloz`; `ocr.py archy` hotový přepis nepřepíše (s `--znovu`
 ho nechá vedle jako `prepis-<čas>.tsv`).
-Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) si nechte; hodí se jako start pro podobnou ruku a správce indexu
-o něj může požádat.
+Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB; TrOCR `ruce/<ruka>/trocr/`, 1,3 GB) si nechte; hodí se jako
+start pro podobnou ruku a správce indexu o něj může požádat.
 
 ## Jaké písmo
 
@@ -255,9 +259,9 @@ všechny pokusy jsou v `doladeni.tsv` knih):
   přepsaných řádcích 82,0 % proti 74,6 % PERO. Nejlepší byla 6. epocha, asi 7 minut na procesoru (`lr 3e-5`,
   dávka 4, lehké natočení a roztažení výřezů); model se přeučí rychle, epocha se proto vybírá podle 7 odložených
   tréninkových řádků.
-  Čte ale pomalu: na procesoru asi 2 s na řádek bez paprskového hledání (70,2 %) a 6 s s ním (72,7 %). Celá ruka
-  (9 972 řádků, `ocr-trocr-0484f35a-r4.tsv`, bez paprsků) trvala 6 hodin, kraken to zvládne za minuty. Postup zatím
-  není v `tools/ocr`. Přepis byl nejistý u 29 ze 63 řádků a šikmé
+  Spouští se `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>" --trocr`; trénink skončí sám po 5 epochách bez
+  zlepšení. Čte pomaleji než kraken: na procesoru asi 0,6 s na řádek bez paprskového hledání (70,2 %) a 1,9 s s ním
+  (`--paprsky 4`, 72,7 %), ruka s 10 000 řádky tedy trvá asi 1,5–2 h. Přepis byl nejistý u 29 ze 63 řádků a šikmé
   písmo dává do výřezu kus sousedního řádku, jiná ruka kurentu může dopadnout jinak.
 - **Jen na ruku, na kterou se ladilo.** Na ruce jiného písaře může číst hůř než PERO (Litomyšl 1314), proto se ladí
   každá ruka zvlášť a čtení se zapíše jen tam, kde model vede aspoň o 2 body (`--min-naskok`).

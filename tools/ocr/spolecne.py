@@ -41,6 +41,53 @@ def spust(cast, skript, *args, env=None, wrap=None):
         sys.exit(f"krok {skript} skončil chybou {r.returncode}")
 
 
+def priprav_sadu(ruka):
+    """Z prepis.tsv vytvoří složky trenink/ a kontrola/ s PNG a .gt.txt; vrátí seznam tréninkových PNG."""
+    import csv
+    prace = ruka.parents[1]
+    tren, nezkontrolovane = [], 0
+    for ucel in ("trenink", "kontrola"):
+        d = ruka / ucel
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir()
+    for r in csv.DictReader(open(ruka / "prepis.tsv", encoding="utf-8"), delimiter="\t"):
+        text = (r.get("text") or "").strip()
+        if not text or (r.get("vyradit") or "").strip().lower() in ("ano", "1", "x"):
+            continue
+        # předvyplněný návrh ze zápisu v indexu (archy.py --precteno) platí, až když ho kontrola potvrdí
+        if (r.get("poznamka") or "").startswith("návrh:"):
+            nezkontrolovane += 1
+            continue
+        rid = r["radek"]
+        png = prace / "radky" / rid[:4] / f"{rid}.png"
+        d = ruka / r["ucel"]
+        shutil.copy(png, d / png.name)
+        (d / f"{rid}.gt.txt").write_text(text, encoding="utf-8")
+        if r["ucel"] == "trenink":
+            tren.append(f"{r['ucel']}/{png.name}")
+    if nezkontrolovane:
+        print(f"vynecháno {nezkontrolovane} nezkontrolovaných návrhů ze zápisů v indexu (poznámka „návrh: …“)")
+    return tren
+
+
+def radky_ruky(d, ruka):
+    """Id řádků v úsecích ruky (useky.tsv), v pořadí snímků, stran a řádků."""
+    import csv
+    radky = []
+    for f in sorted((Path(d) / "radky").glob("*/radky.json")):
+        radky += json.loads(f.read_text(encoding="utf-8"))["radky"]
+    podle_id = {r["id"]: r for r in radky}
+
+    def misto(r):
+        return r["snimek"], r["strana"], r["y"]
+
+    meze = [(misto(podle_id[u["od"]]), misto(podle_id[u["do"]]))
+            for u in csv.DictReader(open(Path(d) / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == ruka]
+    return [r["id"] for r in sorted(radky, key=lambda r: (r["snimek"], r["strana"], r["y"], r["x0"]))
+            if any(od <= misto(r) <= do for od, do in meze)]
+
+
 class Stav:
     """Stav práce na knize (stav.json): co je hotové, aby šlo přerušit a pokračovat."""
 

@@ -2,6 +2,7 @@
 čtením v indexu (ocr-*.tsv, přiřazeným podle souřadnic). Zapíše presnost.json a řekne, jestli model vede.
 
     python presnost.py <pracovní složka knihy> <ruka> [--index <knihy/archiv/kniha>] [--min-naskok 2]
+    python presnost.py … --pripony trocr trocrstart --vystup presnost-trocr.json     čtení TrOCR
 
 Model vede, jen když je aspoň o --min-naskok bodů přesnější než každé jiné čtení: na 15–20 kontrolních řádcích
 (400–600 znaků) je jeden bod pár znaků a menší rozdíl je náhoda výběru řádků.
@@ -22,6 +23,9 @@ ap.add_argument("ruka")
 ap.add_argument("--index", help="složka knihy v indexu, pro porovnání s jejími strojovými čteními")
 ap.add_argument("--min-naskok", type=float, default=2.0, help="o kolik bodů musí doladěný model vést (výchozí 2)")
 ap.add_argument("--vynech", help="čtení v indexu, které se právě přepisuje (jméno bez ocr- a .tsv); s ním se nesrovnává")
+ap.add_argument("--pripony", nargs=2, default=["model", "start"], metavar=("MODEL", "START"),
+                help="přípony čtení doladěného a startovního modelu v kontrola/ (výchozí model start)")
+ap.add_argument("--vystup", default="presnost.json", help="soubor výsledku ve složce ruky (výchozí presnost.json)")
 a = ap.parse_args()
 prace = Path(a.prace)
 ruka = prace / "ruce" / a.ruka
@@ -74,8 +78,8 @@ for gt in sorted((ruka / "kontrola").glob("*.gt.txt")):
     ref = gt.read_text(encoding="utf-8").strip()
     r = radky[rid]
     texty = {
-        "model": (ruka / "kontrola" / f"{rid}.model.txt"),
-        "start": (ruka / "kontrola" / f"{rid}.start.txt"),
+        "model": (ruka / "kontrola" / f"{rid}.{a.pripony[0]}.txt"),
+        "start": (ruka / "kontrola" / f"{rid}.{a.pripony[1]}.txt"),
         "tz": prace / "radky" / f"{r['snimek']:04d}" / f"{rid}.tz.txt",
     }
     radku += 1
@@ -95,7 +99,7 @@ vysledek = {c: round(100 * (1 - chyby[c] / znaku[c]), 1) for c in cteni if znaku
 ostatni = [v for c, v in vysledek.items() if c != "model"]
 naskok = round(vysledek["model"] - max(ostatni), 1) if ostatni and "model" in vysledek else None
 vede = naskok is not None and naskok >= a.min_naskok
-(ruka / "presnost.json").write_text(json.dumps({"radku": radku, "presnost": vysledek, "naskok": naskok,
+(ruka / a.vystup).write_text(json.dumps({"radku": radku, "presnost": vysledek, "naskok": naskok,
                                                 "min_naskok": a.min_naskok, "vede": vede},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
 popis = {"model": "doladěný model", "start": "startovní model", "tz": "TužkaOCR"}

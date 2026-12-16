@@ -13,6 +13,8 @@
     python tools/ocr/ocr.py dokonci <archiv/kniha> <ruka> --bez-treninku
                                                          čtení úseků startovním modelem (ruka s doporučením
                                                          „bez tréninku“ v shoda.tsv), zápis do indexu
+    python tools/ocr/ocr.py dokonci <archiv/kniha> <ruka> --prepsal <kdo> --trocr
+                                                         totéž s TrOCR pro německý kurent místo PP-OCRv6
     python tools/ocr/ocr.py stav <archiv/kniha>
 
 Mezi bloky pracuje člověk nebo Claude: po „priprav“ zkontroluje úseky (useky.html, oprava v useky.tsv) a přepíše
@@ -20,7 +22,8 @@ Mezi bloky pracuje člověk nebo Claude: po „priprav“ zkontroluje úseky (us
 (startovní model ji čte shodně s TužkouOCR) nepřepisuje a přečte ji dokonci --bez-treninku. Pracovní složka knihy je
 ~/matriky-ocr/<archiv>/<kniha> (jinak --prace nebo OCR_PRACE); v indexu z ní končí jen ocr-<čtení>.tsv,
 stranky-<čtení>.tsv a položka v kniha.yaml. Každý blok jde přerušit a spustit znovu, hotové kroky přeskočí.
-Startovní model: --model, OCR_START_MODEL, jinak <pracovní kořen>/modely/start.safetensors.
+Startovní model: --model, OCR_START_MODEL, jinak <pracovní kořen>/modely/start.safetensors. S --trocr složka modelu
+TrOCR: --model, OCR_START_TROCR, jinak <pracovní kořen>/modely/trocr-kurrent.
 """
 import argparse
 import json
@@ -31,8 +34,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spolecne import (INDEX, OCR, Stav, bez_uspani, otisk, prace, python_pro, spust, volne_jmeno,  # noqa: E402
-                      zapis_doladeni)
+from spolecne import (INDEX, OCR, Stav, bez_uspani, otisk, prace, python_pro, radky_ruky, spust,  # noqa: E402
+                      volne_jmeno, zapis_doladeni)
 
 
 def koren(a):
@@ -44,6 +47,20 @@ def start_model(a):
     if not m.exists():
         sys.exit(f"startovní model {m} neexistuje (instalační skript ho stáhne; jinak --model <soubor.safetensors>)")
     return m
+
+
+def start_trocr(a):
+    m = Path(a.model or os.environ.get("OCR_START_TROCR") or koren(a) / "modely" / "trocr-kurrent")
+    if not (m / "config.json").exists():
+        sys.exit(f"startovní TrOCR {m} neexistuje (stáhne ho install.ps1 -TrOCR nebo install.sh --trocr; jinak "
+                 "--model <složka modelu>)")
+    return m
+
+
+def popis_trocr(m):
+    """Odkud startovní TrOCR je: zdroj.txt, který do složky modelu zapíše instalace, jinak jméno složky."""
+    z = m / "zdroj.txt"
+    return z.read_text(encoding="utf-8").strip() if z.exists() else m.name
 
 
 def verze(cast, balik):
@@ -71,6 +88,9 @@ def over(a):
         r2 = subprocess.run([python_pro("tuzka"), str(OCR / "zkouska.py"), "--tuzka"],
                             env=dict(os.environ, PYTHONUTF8="1"))
         ok &= r.returncode == 0 and r2.returncode == 0
+    mt = Path(os.environ.get("OCR_START_TROCR") or koren(a) / "modely" / "trocr-kurrent")
+    print(f"  TrOCR pro kurent (jen dokonci --trocr): transformers {verze('kraken', 'transformers') or 'CHYBÍ'}, "
+          f"model {mt if (mt / 'config.json').exists() else 'CHYBÍ'}")
     print("prostředí je připravené" if ok else "prostředí není kompletní, viz výše")
     sys.exit(0 if ok else 1)
 
@@ -143,10 +163,29 @@ def cist_a_zapsat(a, d, model, nazev, *volby):
     useky = [u for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == a.ruka]
     snimky = sorted({s for u in useky for s in range(int(u["od"][:4]), int(u["do"][:4]) + 1)})
     slozky = [d / "radky" / f"{s:04d}" for s in snimky if (d / "radky" / f"{s:04d}").exists()]
-    with bez_uspani("čtení"):
-        spust("kraken", "kraken_krok.py", "cti", model, a.ruka, *slozky, "--procesu", a.procesu)
-    spust("tuzka", "do_indexu.py", d, a.ruka, a.kniha, nazev, "--start", start_model(a),
-          "--kraken", verze("kraken", "kraken") or "?", "--tuzka", verze("tuzka", "tuzkaocr") or "?", *volby)
+    if a.trocr:
+        pripona = f"{a.ruka}.trocr"
+        seznam = d / "ruce" / a.ruka / "radky-trocr.txt"
+        seznam.write_text("\n".join(radky_ruky(d, a.ruka)) + "\n", encoding="utf-8")
+        # čtení po přerušení přeskočí hotové řádky; nové doladění ale platí pro všechny
+        stav, o = Stav(d), otisk(model / "model.safetensors")
+        if stav[f"cteni {a.ruka} trocr"] != o:
+            for s in slozky:
+                for f in s.glob(f"*.{pripona}.txt"):
+                    f.unlink()
+            stav[f"cteni {a.ruka} trocr"] = o
+        with bez_uspani("čtení"):
+            spust("kraken", "trocr_krok.py", "cti", model, pripona, *slozky, "--jen", seznam, "--paprsky", a.paprsky)
+        start = start_trocr(a)
+        volby = ("--cteci", "trocr", "--pripona", pripona, "--transformers", verze("kraken", "transformers") or "?",
+                 "--paprsky", a.paprsky, "--start-popis", popis_trocr(start), *volby)
+    else:
+        with bez_uspani("čtení"):
+            spust("kraken", "kraken_krok.py", "cti", model, a.ruka, *slozky, "--procesu", a.procesu)
+        start = start_model(a)
+        volby = ("--kraken", verze("kraken", "kraken") or "?", *volby)
+    spust("tuzka", "do_indexu.py", d, a.ruka, a.kniha, nazev, "--start", start,
+          "--tuzka", verze("tuzka", "tuzkaocr") or "?", *volby)
     subprocess.run([sys.executable, str(INDEX / "tools/kontrola.py"), "--zmeny", "HEAD"], cwd=INDEX,
                    env=dict(os.environ, PYTHONUTF8="1"))
 
@@ -157,7 +196,7 @@ def pokus(a, d, vysledek, cteni="", poznamka=""):
     from datetime import date
     ruka = d / "ruce" / a.ruka
     useky = [u for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == a.ruka]
-    pj = ruka / "presnost.json"
+    pj = ruka / ("presnost-trocr.json" if a.trocr else "presnost.json")
     p = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
     pr = p.get("presnost", {})
     jina = "; ".join(f"{k} {v}" for k, v in pr.items() if k not in ("model", "start", "tz"))
@@ -168,7 +207,8 @@ def pokus(a, d, vysledek, cteni="", poznamka=""):
         "kontrola": p.get("radku", ""), "doladeny": "" if vysledek == "bez tréninku" else pr.get("model", ""),
         "startovni": pr.get("start", ""), "tuzka": pr.get("tz", ""), "jina_cteni": jina,
         "naskok": "" if vysledek == "bez tréninku" else p.get("naskok", ""), "vysledek": vysledek, "cteni": cteni,
-        "start": otisk(start_model(a)), "prepsal": a.prepsal or "", "poznamka": poznamka})
+        "start": otisk(start_trocr(a) / "model.safetensors" if a.trocr else start_model(a)), "prepsal": a.prepsal or "",
+        "poznamka": poznamka})
 
 
 def uloz_prepis(a, d):
@@ -180,12 +220,12 @@ def uloz_prepis(a, d):
           + (f"; precteno.tsv: přidáno {zapisu[0]} zápisů ze zapisy.tsv" if zapisu[0] else ""))
 
 
-def treba_trenovat(ruka, model):
-    """Doladit znovu, jen když model chybí nebo se změnil přepis, na kterém se trénoval. Čas souboru nestačí:
-    prepis.tsv rozbalený ze zipu z issue nese místní čas čtenáře, v jiném časovém pásmu i budoucí."""
+def treba_trenovat(ruka, model, zaznam):
+    """Doladit znovu, jen když model chybí nebo se změnil přepis, na kterém se trénoval (otisk v souboru zaznam).
+    Čas souboru nestačí: prepis.tsv rozbalený ze zipu z issue nese místní čas čtenáře, v jiném časovém pásmu
+    i budoucí."""
     if not model.exists():
         return True
-    zaznam = ruka / "model.prepis"
     if zaznam.exists():
         return zaznam.read_text(encoding="utf-8").strip() != otisk(ruka / "prepis.tsv")
     return (ruka / "prepis.tsv").stat().st_mtime > model.stat().st_mtime
@@ -195,6 +235,8 @@ def dokonci(a):
     d = prace(a.kniha, koren(a))
     ruka = d / "ruce" / a.ruka
     if a.bez_treninku:
+        if a.trocr:
+            sys.exit("--trocr --bez-treninku nejde: startovní TrOCR bez doladění čte kurent hůř než PERO")
         nazev = volne_jmeno(a.kniha, a.nazev or f"pp6start-{Path(a.kniha).name[:12].lower()}-{a.ruka}")
         cist_a_zapsat(a, d, start_model(a), nazev, "--bez-treninku")
         import csv
@@ -211,33 +253,50 @@ def dokonci(a):
     if not (ruka / "prepis.tsv").exists():
         sys.exit(f"chybí {ruka / 'prepis.tsv'}; nejdřív ocr.py priprav a přepis řádků")
     uloz_prepis(a, d)
-    model = ruka / "model.safetensors"
-    start = start_model(a)
-    if treba_trenovat(ruka, model):
+    kniha12 = Path(a.kniha).name[:12].lower()
+    if a.trocr:
+        start, model = start_trocr(a), ruka / "trocr"
+        soubor, zaznam, vysledky = model / "model.safetensors", ruka / "trocr.prepis", "presnost-trocr.json"
+        krok, pripony, vychozi = "trocr_krok.py", ("trocr", "trocrstart"), f"trocr-{kniha12}-{a.ruka}"
+        cteni_volby = ["--paprsky", a.paprsky, "--znovu"]
+    else:
+        start, model = start_model(a), ruka / "model.safetensors"
+        soubor, zaznam, vysledky = model, ruka / "model.prepis", "presnost.json"
+        krok, pripony, vychozi = "kraken_krok.py", ("model", "start"), f"pp6-{kniha12}-{a.ruka}"
+        cteni_volby = ["--procesu", "1"]
+    if treba_trenovat(ruka, soubor, zaznam):
         with bez_uspani("trénink"):
-            spust("kraken", "kraken_krok.py", "trenuj", ruka, start, "--epochy", a.epochy)
-        (ruka / "model.prepis").write_text(otisk(ruka / "prepis.tsv") + "\n", encoding="utf-8")
-    spust("kraken", "kraken_krok.py", "cti", model, "model", ruka / "kontrola", "--procesu", "1")
-    spust("kraken", "kraken_krok.py", "cti", start, "start", ruka / "kontrola", "--procesu", "1")
+            spust("kraken", krok, "trenuj", ruka, start, "--epochy", a.epochy)
+        zaznam.write_text(otisk(ruka / "prepis.tsv") + "\n", encoding="utf-8")
+    spust("kraken", krok, "cti", model, pripony[0], ruka / "kontrola", *cteni_volby)
+    spust("kraken", krok, "cti", start, pripony[1], ruka / "kontrola", *cteni_volby)
     # nové doladění téže ruky (lepší model, jiné řádky) se zapíše vedle starého a musí vést i před ním
-    nazev = volne_jmeno(a.kniha, a.nazev or f"pp6-{Path(a.kniha).name[:12].lower()}-{a.ruka}")
+    nazev = volne_jmeno(a.kniha, a.nazev or vychozi)
     r = subprocess.run([python_pro("tuzka"), str(OCR / "presnost.py"), str(d), a.ruka, "--index",
-                        str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok), "--vynech", nazev],
-                       env=dict(os.environ, PYTHONUTF8="1"))
+                        str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok), "--vynech", nazev,
+                        "--pripony", *pripony, "--vystup", vysledky], env=dict(os.environ, PYTHONUTF8="1"))
+    poznamka = ""
+    if a.trocr:
+        dol = json.loads((model / "doladeni.json").read_text(encoding="utf-8"))
+        poznamka = (f"TrOCR {popis_trocr(start)}; {dol['trenink']} řádků tréninku + {dol['overeni']} k výběru "
+                    f"epochy, nejlepší {dol['epocha']}. epocha; čteno "
+                    + ("bez paprsků" if a.paprsky <= 1 else f"s {a.paprsky} paprsky"))
     if r.returncode == 3 and not a.presto:
-        pokus(a, d, "nevede")
-        p = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))["presnost"]
-        start_vede = p.get("start", 0) >= max(v for c, v in p.items() if c != "model")
+        pokus(a, d, "nevede", poznamka=poznamka)
+        p = json.loads((ruka / vysledky).read_text(encoding="utf-8"))["presnost"]
+        start_vede = not a.trocr and p.get("start", 0) >= max(v for c, v in p.items() if c != "model")
         sys.exit("model nevede (zapsáno do doladeni.tsv a prepisy-radku.tsv, commitněte je); zkuste jiné řádky "
-                 "tréninku (ocr.py archy) "
-                 "nebo ruku nechte PERO a Tužce"
+                 "tréninku (ocr.py archy), "
+                 + ("u německého kurentu --trocr, " if not a.trocr else "")
+                 + "nebo ruku nechte PERO a Tužce"
                  + (f"; startovní model tu čte nejlépe z ostatních ({p['start']} %), jeho čtení zapíše "
                     f"ocr.py dokonci {a.kniha} {a.ruka} --bez-treninku" if start_vede else ""))
     if r.returncode not in (0, 3):
         sys.exit("měření přesnosti selhalo")
     cist_a_zapsat(a, d, model, nazev, "--prepsal", a.prepsal, "--epochy", a.epochy)
-    pokus(a, d, "zapsáno" if r.returncode == 0 else "zapsáno, ač nevede (--presto)", f"ocr-{nazev}.tsv")
-    Stav(d)[f"ruka {a.ruka}"] = {"nazev": nazev, **json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))}
+    pokus(a, d, "zapsáno" if r.returncode == 0 else "zapsáno, ač nevede (--presto)", f"ocr-{nazev}.tsv", poznamka)
+    Stav(d)[f"ruka {a.ruka}" + (" trocr" if a.trocr else "")] = {
+        "nazev": nazev, **json.loads((ruka / vysledky).read_text(encoding="utf-8"))}
     print(f"\nhotovo: čtení ruky {a.ruka} je v knihy/{a.kniha}/ocr-{nazev}.tsv; zkontrolujte a pošlete pull request")
 
 
@@ -245,13 +304,14 @@ def stav(a):
     d = prace(a.kniha, koren(a))
     print(json.dumps(Stav(d).data, ensure_ascii=False, indent=1))
     for r in sorted((d / "ruce").glob("*")) if (d / "ruce").exists() else []:
-        hotovo = [n for n in ("prepis.tsv", "model.safetensors", "presnost.json") if (r / n).exists()]
+        hotovo = [n for n in ("prepis.tsv", "model.safetensors", "presnost.json", "trocr/model.safetensors",
+                              "presnost-trocr.json") if (r / n).exists()]
         print(f"ruka {r.name}: {', '.join(hotovo) or 'nic'}")
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--prace", help="pracovní kořen (výchozí ~/matriky-ocr nebo OCR_PRACE)")
-ap.add_argument("--model", help="startovní model .safetensors")
+ap.add_argument("--model", help="startovní model .safetensors (s dokonci --trocr složka modelu TrOCR)")
 sub = ap.add_subparsers(dest="prikaz", required=True)
 p = sub.add_parser("over")
 p.set_defaults(fn=over)
@@ -286,8 +346,12 @@ p.add_argument("ruka")
 p.add_argument("--prepsal", help="kdo přepsal řádky: jméno nebo model Clauda (claude-opus-5-5/xhigh)")
 p.add_argument("--bez-treninku", action="store_true",
                help="nedolaďovat: přečíst úseky ruky startovním modelem (ruka s doporučením „bez tréninku“ v shoda.tsv)")
-p.add_argument("--nazev", help="název čtení v indexu (výchozí pp6-<kniha>-<ruka>)")
-p.add_argument("--epochy", type=int, default=20)
+p.add_argument("--nazev", help="název čtení v indexu (výchozí pp6-<kniha>-<ruka>, s --trocr trocr-<kniha>-<ruka>)")
+p.add_argument("--epochy", type=int, default=20, help="nejvýš tolik epoch (TrOCR skončí po 5 epochách bez zlepšení)")
+p.add_argument("--trocr", action="store_true",
+               help="doladit TrOCR pro německý kurent místo PP-OCRv6 (čtení asi 0,6 s na řádek, viz CTENI-KNIHY.md)")
+p.add_argument("--paprsky", type=int, default=1,
+               help="jen s --trocr: paprskové hledání při čtení; 4 je o 2–3 body přesnější a 3× pomalejší")
 p.add_argument("--procesu", type=int, default=2)
 p.add_argument("--min-naskok", type=float, default=2.0,
                help="o kolik bodů přesnosti znaků musí doladěný model vést před ostatními čteními (výchozí 2)")

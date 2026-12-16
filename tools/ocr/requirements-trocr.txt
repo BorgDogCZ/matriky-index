@@ -1,0 +1,5 @@
+# TrOCR pro německý kurent (ocr.py dokonci --trocr), do prostředí s krakenem. Meze safetensors a click jsou ty,
+# které vyžaduje kraken 7.3; bez nich by je instalace transformers povýšila.
+transformers==5.12.*
+safetensors~=0.7.0
+click>=8.1,<8.3

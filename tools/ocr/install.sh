@@ -2,6 +2,7 @@
 # Instalace čtení knih doladěnými modely na macOS a Linuxu: prostředí Pythonu s krakenem a TužkouOCR, startovní
 # model a kontrola. Spouštět z kořene klonu matriky-index:  bash tools/ocr/install.sh
 # Pracovní kořen je ~/matriky-ocr (jinak proměnná OCR_PRACE); prostředí je v <kořen>/venv.
+# S --trocr přidá TrOCR pro německý kurent (transformers a startovní model, asi 1,3 GB; ocr.py dokonci --trocr).
 set -euo pipefail
 
 KOREN="${OCR_PRACE:-$HOME/matriky-ocr}"
@@ -10,6 +11,8 @@ TORCH_VERZE="2.14.*"
 TORCHVISION_VERZE="0.29.*"
 MODEL_URL="https://zenodo.org/records/21788405/files/small.safetensors?download=1"
 SKRIPTY="$(cd "$(dirname "$0")" && pwd)"
+TROCR=""
+[ "${1:-}" = "--trocr" ] && TROCR=1
 
 PY=""
 for p in python3.12 python3; do
@@ -39,6 +42,11 @@ fi
 
 if [ ! -s "$KOREN/modely/start.safetensors" ]; then
   curl -L --fail -o "$KOREN/modely/start.safetensors" "$MODEL_URL"
+fi
+
+if [ -n "$TROCR" ]; then
+  "$VPY" -m pip install -r "$SKRIPTY/requirements-trocr.txt"
+  "$VPY" "$SKRIPTY/trocr_krok.py" stahni "$KOREN/modely/trocr-kurrent"
 fi
 
 if ! command -v cc >/dev/null && ! command -v gcc >/dev/null && ! command -v clang >/dev/null; then

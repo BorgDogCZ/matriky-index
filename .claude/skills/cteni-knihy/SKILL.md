@@ -2,11 +2,12 @@
 name: cteni-knihy
 description: >-
   Přečte celou knihu matrik v české kurzívě 17.–18. století strojově, modely PP-OCRv6 doladěnými na jednotlivé ruce
-  písařů, a výsledek zapíše do indexu jako další strojové čtení (ocr-pp6-….tsv): stažení skenů, rozdělení na řádky,
+  písařů (německý kurent modelem TrOCR), a výsledek zapíše do indexu jako další strojové čtení (ocr-pp6-….tsv,
+  ocr-trocr-….tsv): stažení skenů, rozdělení na řádky,
   úseky podle písařů, přepis 50+20 řádků na ruku, trénink, kontrola přesnosti, čtení a pull request. Na začátku se
   zeptá, co chce člověk udělat nebo rozhodnout sám; zbytek udělají skripty tools/ocr a Claude. Použij, když uživatel
   chce přečíst nebo zaindexovat celou knihu, doladit čtecí model na písaře, „prožene knihu doladěným modelem“, nebo
-  zmíní tools/ocr, PP-OCRv6, kraken či TužkuOCR.
+  zmíní tools/ocr, PP-OCRv6, TrOCR, kraken či TužkuOCR.
 ---
 
 # Čtení celé knihy doladěnými modely
@@ -48,6 +49,9 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 3. Pracovní složka knihy je `~/matriky-ocr/<archiv>/<kniha>` (jinak `--prace` nebo `OCR_PRACE`); skeny, řádky a
    modely do indexu nejdou. Dvě oddělená prostředí: `OCR_PYTHON_TUZKA`, `OCR_PYTHON_KRAKEN`; startovní model jinde
    než v `~/matriky-ocr/modely/start.safetensors`: `OCR_START_MODEL`.
+4. Německý kurent potřebuje TrOCR: `over` ukáže transformers a model v `~/matriky-ocr/modely/trocr-kurrent`
+   (jinde `OCR_START_TROCR`). Chybí-li, `install.ps1 -TrOCR` nebo `install.sh --trocr` (1,3 GB) – zase jen se
+   souhlasem uživatele.
 
 ## 3. Výběr knihy
 
@@ -61,8 +65,9 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
   Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
 - Ověřeno na české kurzívě 17.–18. století a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
   než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo). Na německém
-  kurentu (Rokytnice 138-11, tabulka) doladěný model na 45 řádcích nevedl: 63,1 % proti TužkaOCR 63,8 % a PERO
-  65,8 %; kurent zatím nechte PERO. Kontrola v oddílu 7 ukáže, jestli model vede; výsledek zapiš do issue knihy.
+  kurentu (Rokytnice 138-11, tabulka) PP-OCRv6 doladěný na 45 řádcích nevedl (63,1 % proti TužkaOCR 63,8 % a PERO
+  65,8 %), TrOCR na týchž řádcích ano (70,2 %): kurent laď s `--trocr` (oddíl 7). Kontrola v oddílu 7 ukáže, jestli
+  model vede; výsledek zapiš do issue knihy.
 - Kniha, kterou index ještě nemá: založ `knihy/<archiv>/<kniha>/kniha.yaml` podle AGENTS.md („Nová kniha“).
 - Do indexu se zapisuje jen to, co dovolují pravidla AGENTS.md; skripty sami dodržují limity archivů.
 
@@ -151,6 +156,10 @@ trénink (asi 35 min, počítač nesmí usnout – skript to zařídí), přesno
 modelu, TužceOCR a čtením v indexu, čtení úseků ruky, zápis `ocr-pp6-<kniha>-<ruka>.tsv`, `stranky-…tsv`, položka
 v `kniha.yaml` a `tools/kontrola.py`.
 
+- Německý kurent: přidej `--trocr`. Ladí se TrOCR dh-unibe/trocr-kurrent (`ruce/<ruka>/trocr/`, 1,3 GB), trénink
+  skončí po 5 epochách bez zlepšení (15–30 min na 16 jádrech), čtení trvá asi 0,6 s na řádek (ruka s 10 000 řádky
+  asi 1,5–2 h) a zapíše `ocr-trocr-<kniha>-<ruka>.tsv`. Přerušené čtení pokračuje, kde skončilo. `--paprsky 4` čte
+  o 2–3 body přesněji a 3× déle. Bez doladění (`--bez-treninku`) TrOCR nejde, čte kurent hůř než PERO.
 - Model vede, když je na kontrolních řádcích aspoň o 2 body přesnosti znaků lepší než startovní model, TužkaOCR
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Každý pokus o ruku, i neúspěšný, zapíše `dokonci` jako řádek do `knihy/<archiv>/<kniha>/doladeni.tsv` (přesnost
