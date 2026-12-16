@@ -1,0 +1,26 @@
+archiv: "vca"
+kniha: "ecbb596e"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1020, 1801–1834 – Práčov Z+I-Z"
+druh: "matrika"
+farnost: "Práčov"
+roky: "1801–1834"
+obsah: "římskokatolická matrika ZEMŘELÝCH a index Z, farnost Práčov (po obcích: Práčov, Brusy, Kochánovice, Svídnice, Trpišov, Výsonín); snímek = pořadí snímku v ARON"
+snimku: 75
+url: "https://aron.vychodoceskearchivy.cz/apu/ecbb596e-ce11-4198-9fd3-d0692fd10bbc"
+poznamka: "strojové čtení PERO OCR vybraných snímků podle obecních oddílů (plné rozlišení lvl 0)"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/ecbb596e-ce11-4198-9fd3-d0692fd10bbc.json"
+import:
+  prefix: "pr1020"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "e914f092-f59c-499d-b34f-4216d29daa12"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-16"
+  export: "krouna_pracov.pagexml.zip"
+  snimky: "7–14, 24–31, 40–45, 50–55"
+  stranek: 28
+  radku: 5623
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
