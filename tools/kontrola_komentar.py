@@ -38,7 +38,7 @@ def main():
     elif souhrn:
         out += [f"**Kontrola dat** (commit {commit[:7]}): {souhrn}.", "",
                 "Opravte prosím chyby níže a pošlete změny do téže větve, kontrola proběhne znovu sama. Formát sloupců "
-                "je v README (precteno.tsv – zápisy přečtené očima)."
+                "je v docs/FORMAT.md (precteno.tsv – zápisy přečtené očima)."
                 + (" Body k posouzení opravovat nemusíte, projde je správce." if posoudit else "")]
     else:
         out.append(f"**Kontrola dat** (commit {commit[:7]}) nedoběhla, podrobnosti jsou v logu běhu.")

@@ -42,7 +42,7 @@ Knihu si vyberete sami, nejčastěji podle vesnice, odkud pochází váš rod. S
 na kterých už někdo dolaďoval, ukáže jen s `--i-zacate`.
 
 Má-li kniha už přečtené zápisy v `precteno.tsv`, ušetří část přepisu: řádky zápisů s doslovným textem (sloupec
-`text`, konce řádků `|`, viz [README](README.md#precteno-tsv--zápisy-přečtené-očima)) se v podkladech pro přepis
+`text`, konce řádků `|`, viz [docs/FORMAT.md](docs/FORMAT.md#prectenotsv--zápisy-přečtené-očima)) se v podkladech pro přepis
 předvyplní a stačí je zkontrolovat, jména ze zápisů dostane přepisující jako nápovědu.
 
 ## Cesta 1: s Claudem
@@ -113,7 +113,7 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
 | 5 | přepis do indexu, trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"`; jen uložit přepis bez tréninku: `ocr.py uloz <kniha> <ruka> --prepsal "<jméno>"` | hned na začátku přepsané řádky do `prepisy-radku.tsv` a celé zápisy ze `zapisy.tsv` do `precteno.tsv`; pak `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`, nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`). Německý kurent: totéž s `--trocr`, čtení `ocr-trocr-…tsv` | asi 1 h na 16 jádrech, 2 h na 4; na 2 jádrech trénink 4 h (12 min na epochu) a čtení 20 000 řádků 75 min. S `--trocr` na 16 jádrech trénink 15–30 min a čtení asi 0,6 s na řádek |
-| 6 | zápisy přečtené při přepisu | 🧑 💬 | Claude je vypíše do `ruce/<ruka>/zapisy.tsv` a krok 5 je převezme sám; člověk, který při přepisu přečetl celý zápis, ho může do `precteno.tsv` dopsat podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) (jeho řádky jsou v indexu i bez toho) | nové řádky `precteno.tsv` | |
+| 6 | zápisy přečtené při přepisu | 🧑 💬 | Claude je vypíše do `ruce/<ruka>/zapisy.tsv` a krok 5 je převezme sám; člověk, který při přepisu přečetl celý zápis, ho může do `precteno.tsv` dopsat podle [docs/FORMAT.md](docs/FORMAT.md#prectenotsv--zápisy-přečtené-očima) (jeho řádky jsou v indexu i bez toho) | nové řádky `precteno.tsv` | |
 | 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`. Skripty brání

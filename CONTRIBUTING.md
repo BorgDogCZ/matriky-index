@@ -23,9 +23,9 @@ pull requestu, který knihu dočte, napište `Closes #<číslo issue>`; GitHub i
 ## Co se přidává
 
 - `precteno.tsv` – zápisy přečtené očima, jeden řádek na zápis, doslovně, nejistá místa s `[?]`; formát v
-  [README](README.md#precteno-tsv--zápisy-přečtené-očima). Do `cetl` napište, kdo četl a kdy, např.
+  [docs/FORMAT.md](docs/FORMAT.md#prectenotsv--zápisy-přečtené-očima). Do `cetl` napište, kdo četl a kdy, např.
   `Jan Novák 2026-11-05`; s jazykovým modelem i jeho id a effort, např.
-  `Jan Novák + claude-opus-5-5/xhigh 2026-11-05` (viz [Kdo četl](README.md#kdo-četl)). Když můžete, přidejte
+  `Jan Novák + claude-opus-5-5/xhigh 2026-11-05` (viz [Kdo četl](docs/FORMAT.md#kdo-četl)). Když můžete, přidejte
   do sloupce `text` celý zápis doslovně s koncem každého řádku značeným `|`: pomůže doladit model na ruku písaře
   a přečíst zbytek knihy ([CTENI-KNIHY.md](CTENI-KNIHY.md)). U čtení jazykovým modelem je `text` povinný.
 - `ocr-pero.tsv`, `stranky.tsv` – strojový text z PERO; postup v [PERO.md](PERO.md). Strojový text z jiného
@@ -33,7 +33,7 @@ pull requestu, který knihu dočte, napište `Closes #<číslo issue>`; GitHub i
   něj – stávající čtení se nemaže ani nepřepisuje; nástroj, model, nastavení a snímky do `ocr` v `kniha.yaml`.
 - `opravy.tsv` – opravy strojového čtení, nástrojem `tools/opravy.py`.
 - `vyklad.tsv` – chyby písaře (špatné jméno, věk, vztah), které dokazují jiné zápisy v indexu, nástrojem
-  `tools/vyklad.py`; formát a pravidla v [README](README.md#vykladtsv--chyby-písaře).
+  `tools/vyklad.py`; formát a pravidla v [docs/FORMAT.md](docs/FORMAT.md#vykladtsv--chyby-písaře).
 - Nová kniha potřebuje `kniha.yaml` aspoň s poli `archiv`, `kniha`, `nazev`, `url` (odkaz na knihu na portálu archivu),
   ideálně i `roky`, `farnost`, `obsah`, a pokud knihu má [Mapa matrik](https://github.com/ondrnovy/mapa-matrik), i `mapa`
   (odkaz na mapu knihy, např. `https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-plzen/kozlany-22.json`).
@@ -65,13 +65,32 @@ Dál sem nepatří skeny a celé exporty z PERO (dají se kdykoli stáhnout znov
   k posouzení.
 - **Vlastní čtení zápisu, který už v indexu je, pošlete taky**, když jste ho přečetli ze snímku sami (třeba proto, že
   jde o vašeho přímého předka): i shodné čtení od jiného čtenáře je cenné, potvrzuje zápis. Index z něj pozná shodu
-  nebo rozpor (viz [README](README.md#index-matrik)). Jen kvůli ověření ale snímky znovu nestahujte.
+  nebo rozpor (viz [docs/HLEDANI.md](docs/HLEDANI.md#víc-čtení-téhož-zápisu-shoda-a-rozpor)). Jen kvůli ověření ale snímky znovu nestahujte.
 - **`PREHLED.md` neměňte.** Po sloučení ho z dat v `main` přegeneruje GitHub Action; v pull requestech by se hádal.
 - **Žijící lidé.** Matriky narozených jsou veřejné po 100 letech, oddaných a zemřelých po 75 letech (zákon o matrikách
   301/2000 Sb.); stejnou lhůtu držíme u sčítání lidu. Mladší zápisy kontrola odmítne.
 - **Ohleduplnost k archivům.** Stahujte jen, co potřebujete, a přes `tools/scan/slusne.py` (viz
-  [README](README.md#ohleduplnost-k-archivům)). Blokaci archivu neobcházejte.
+  [Ohleduplnost k archivům](#ohleduplnost-k-archivům)). Blokaci archivu neobcházejte.
 - **Každý řádek musí jít ověřit**: archiv, kniha a snímek vedou na sken. Proto se nepřidávají zápisy bez snímku.
+
+## Ohleduplnost k archivům
+
+Digitální badatelny jsou veřejná služba pro všechny badatele, ne zdroj dat pro hromadné stahování. Když po nich začne
+skeny tahat víc lidí s automatickými nástroji najednou, archiv přestane stíhat a odnesou to všichni, i ti, kdo listují
+ručně. Na přelomu října a listopadu 2026 přestala Acta Publica (MZA Brno) odpovídat řadě badatelů a některé IP adresy
+zablokovala.
+
+- Stahujte jen knihy, které opravdu potřebujete, a jen jejich potřebnou část (rejstřík, roky, obec). Celou knihu do
+  PERO teprve tehdy, když hledané jméno nejde najít jinak.
+- Každé stahování jde přes `tools/scan/slusne.py`. Výchozí limit: stránky a hledání 1 dotaz za 2 s, obrázky 5 za 1 s.
+  Přetížené archivy mají přísnější limit (`POMALE`, Acta Publica 1 snímek za 2 s). Po 429/503 je server půl hodiny
+  zablokovaný pro všechny procesy (`python -I tools/scan/slusne.py stav`). Vlastní jednorázové skripty volají
+  `slusne.urlopen()` / `slusne.get()`, ne přímo `urllib`, `requests` ani `curl`. Souběžné procesy limit nezrychlí, jen
+  se o něj dělí.
+- Když archiv odpovídá pomalu, píše o přetížení nebo vás zablokuje, dejte mu pauzu: `python -I tools/scan/slusne.py
+  zablokuj <server> <hodin>`. Blokaci neobcházejte jinou sítí ani jinou IP adresou.
+- Než knihu stáhnete, podívejte se do `knihy/`, jestli ji tu už někdo nepřečetl. Proto index existuje: jednou přečtená
+  kniha se nemusí stahovat znovu.
 
 ## Kontrola a schválení
 
@@ -94,7 +113,8 @@ Dál sem nepatří skeny a celé exporty z PERO (dají se kdykoli stáhnout znov
    rodokmen, bez účtu GitHub) mají všechny účet schránky; přispěvatele u nich rozlišuje pseudonym, který schránka
    zapíše do popisu.
    Chybné čtení není problém, pokud je označené nižší jistotou; vymyšlená data bez snímku se nepřijímají.
-3. Po sloučení se kniha sama objeví v [PREHLED.md](PREHLED.md).
+3. Po sloučení se kniha sama objeví v [PREHLED.md](PREHLED.md) a na webu. Celý průběh krok za krokem popisuje
+   [JAK-TO-FUNGUJE.md](JAK-TO-FUNGUJE.md).
 
 ## Licence
 

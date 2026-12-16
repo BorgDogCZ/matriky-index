@@ -20,14 +20,14 @@ skončilo i v původním repozitáři, ne jen v tomto klonu. Postupuj takto.
 ## Zápis
 
 - Každý zápis, který přečteš, přidej jako řádek do `knihy/<archiv>/<kniha>/precteno.tsv` – i když se netýká hledané
-  rodiny. Formát a typy (`N`, `O`, `Z`, `P`, `S`, `K`, `J`) jsou v [README](README.md#precteno-tsv--zápisy-přečtené-očima):
+  rodiny. Formát a typy (`N`, `O`, `Z`, `P`, `S`, `K`, `J`) jsou v [docs/FORMAT.md](docs/FORMAT.md#prectenotsv--zápisy-přečtené-očima):
   doslovně, nejistá místa `[?]` (v datu ne: `1757-04` bez neznámého dne, nejistotu napiš do `ostatni`), `obec` dnešním
   názvem, `jistota` vysoká/střední/nízká, `cetl` = jméno uživatele (zeptej se ho, jak chce být
   uveden) + id modelu a effort + datum, např. `Jan Novák + claude-opus-5-5/xhigh 2026-11-05`. Effort je v záznamu
   sezení Claude Code (`~/.claude/projects/<projekt>/<sezení>.jsonl`, pole `effort`); samotné „Claude“ kontrola odmítne.
 - Do sloupce `text` vždy napiš celý zápis doslovně, jak ho písař napsal: bez převodu do dnešního pravopisu, zkratky
   nerozvedené, `[?]` u nejistého, `…` u nepřečteného, konec každého řádku zápisu `|` (rozdělené slovo `Gete|nowicz`).
-  Pravidla jsou v README u `precteno.tsv`; soubor s hlavičkou bez `text` dostane `text` na konec hlavičky. Text slouží
+  Pravidla jsou v [docs/FORMAT.md](docs/FORMAT.md#prectenotsv--zápisy-přečtené-očima); soubor s hlavičkou bez `text` dostane `text` na konec hlavičky. Text slouží
   k doladění čtecího modelu na ruku písaře, proto nesmí nic opravovat ani doplňovat.
 - Nová kniha: `kniha.yaml` s poli `archiv`, `kniha`, `nazev`, `url`, `roky`, `farnost`, `obsah`; `mapa`, pokud knihu má
   Mapa matrik.
