@@ -20,3 +20,12 @@ ocr:
   stranek: 171
   radku: 30902
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-trocr-0484f35a-r4.tsv"
+  nastroj: "TrOCR v knihovně transformers 5.12.1 spuštěný lokálně na procesoru, čtení bez paprsků; řádky z rozložení TužkaOCR 1.13.1"
+  model: "trocr-0484f35a-r4: TrOCR dh-unibe/trocr-kurrent (Hugging Face, MIT; kurent 19. století) doladěný na jedné ruce této knihy; soubor modelu sha256 7a3e66f56f4c72c6"
+  nastaveni: "doladěno na 45 řádcích (strany 42L, 71L, 103R; 38 k tréninku, 7 k výběru epochy; přepis pe-pan + claude-opus-5-5/high) od modelu sha256 7752d0843f90ff19, nejlepší 6. epocha; na 18 kontrolních řádcích přesnost znaků 70,2 % (PERO 65,8 %); úsek ruky určený podle stylu písma"
+  datum: "2026-12-16"
+  snimky: "19–53, 58–64, 70–77, 81–83, 87–91, 100–116"
+  stranek: 75
+  radku: 9972
+  poznamka: "jen úseky jedné ruky (19L – 53R; 58L – 64R; 70L – 77R; 81L – 83R; 87L – 91R; 100L – 116R); souřadnice v pixelech obrázku (viz stranky-trocr-0484f35a-r4.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
