@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Přepis řádků</title>
+<title>Index matrik – pomoci číst</title>
 <style>
 :root {
   --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #5a626a; --line: #dcd8ce; --accent: #8a4b16;
@@ -756,7 +756,7 @@ async function formularZapisu(param) {
           `<option value="${k}" ${param.typ === k ? "selected" : ""}>${k} – ${v}</option>`).join("")}</select></label>
         <label>Datum<input type="text" id="z-datum" placeholder="1790-03-01" value="${esc(param.datum || "")}">
           <span class="napoveda-pole">neznámý den vynechte (1790-03), nejistý rok ~1790</span></label>
-        <label>Obec a číslo domu (dnešním názvem)<input type="text" id="z-obec" placeholder="Lhota 7"></label>
+        <label>Obec a číslo domu (dnešním názvem)<input type="text" id="z-obec" placeholder="Lhota 7" value="${esc(param.obec || "")}"></label>
       </div>
       <div class="pole" id="z-role"></div>
       <div class="pole">
@@ -954,7 +954,7 @@ async function formularProsby(param) {
 function seznamProseb() {
   const otevrene = PROSBY.filter(p => p.stav !== "uzavreno");
   const zapisUrl = p => "#zapis?" + new URLSearchParams(Object.entries({ kniha: p.kniha, url: p.url, nazev: p.kniha ? "" : p.nazev,
-    snimek: p.snimek, typ: p.typ, datum: p.datum || p.rok, prosba: p.issue }).filter(([, x]) => x));
+    snimek: p.snimek, typ: p.typ, datum: p.datum || p.rok, obec: p.obec, prosba: p.issue }).filter(([, x]) => x));
   app.innerHTML = `
     <div class="panel"><h2>Prosby o přečtení</h2>
       <p>Tyto zápisy někdo našel, ale nepřečte je. Umíte-li staré písmo, otevřete snímek v archivu, zápis přečtěte
@@ -1005,12 +1005,14 @@ function route() {
   uvod();
 }
 
+// GitHub Pages nechá prohlížeč držet soubory 10 minut; stav knih, zápisů a proseb musí být čerstvý.
+const NOVE = { cache: "no-cache" };
 (async () => {
   try {
     [KNIHY, RUCE, VYSLEDKY, CONFIG] = await Promise.all(["cteni-knihy", "cteni-ruce", "cteni-vysledky", "cteni-config"]
-      .map(n => fetch(`data/${n}.json`).then(r => r.json())));
-    ZAPISY_STAV = await fetch("data/zapisy-web.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    PROSBY = await fetch("data/prosby.json").then(r => r.ok ? r.json() : []).catch(() => []);
+      .map(n => fetch(`data/${n}.json`, NOVE).then(r => r.json())));
+    ZAPISY_STAV = await fetch("data/zapisy-web.json", NOVE).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    PROSBY = await fetch("data/prosby.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
     window.onhashchange = route;
     route();
   } catch (e) {
