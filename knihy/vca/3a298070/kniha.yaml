@@ -13,7 +13,25 @@ ocr:
   model: "pp6-3a298070-r1727: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na hlavní ruku křtů 1727–1737 této knihy; soubor modelu sha256 80d2941700d05cf2"
   nastaveni: "doladěno na 39 řádcích (strany 22L, 22R, 30R, 37L, 37R; přepis claude-opus-5-5/medium) od modelu sha256 8d5d5ae4fa30dea3 (PP-OCRv6 doladěný na jiné knize téže farnosti), 20 epoch; na 16 kontrolních řádcích (105L, 105R) přesnost znaků 87,7 %, slov 57,5 % (startovní model 79,7 %, model bez doladění na knihy farnosti 68,0 %, TužkaOCR 64,7 %)"
   datum: "2026-12-15"
-  snimky: "1–59, 100–150"
-  stranek: 110
-  radku: 10287
-  poznamka: "jen křty 1727–1731 a 1734–1737 (snímky mezi nimi nejsou stažené), hlavní ruka a bledší druhá ruka 1728–1731; kontrolní řádky jen z hlavní ruky, polovina z nich jsou opakované formule; souřadnice v pixelech obrázku (viz stranky-pp6-3a298070-r1727.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+  snimky: "1–150"
+  stranek: 150
+  radku: 14003
+  poznamka: "křty 1727–1737 (snímky 60–99 čteny 2026-12-16 týmž modelem), hlavní ruka a bledší druhá ruka 1728–1731; kontrolní řádky jen z hlavní ruky, polovina z nich jsou opakované formule; souřadnice v pixelech obrázku (viz stranky-pp6-3a298070-r1727.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-3a298070-r1742.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken)"
+  model: "pp6-3a298070-r1727: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na hlavní ruku křtů 1727–1737 této knihy; soubor modelu sha256 80d2941700d05cf2"
+  nastaveni: "model bez dalšího doladění; křty 1742–1753 píší střídavě kněží vlastní rukou (česky a latinsky); na 15 kontrolních řádcích (228R, 247L) přesnost znaků 73,8 %, slov 19,8 % (modely doladěné na jiné knihy téže farnosti 72,0 % a 71,7 %, model bez doladění na knihy farnosti 64,9 %)"
+  datum: "2026-12-16"
+  snimky: "226–304"
+  stranek: 79
+  radku: 8493
+  poznamka: "křty 1742–1753, několik rukou, kontrolní řádky jen ze dvou z nich; TužkaOCR na těchto řádcích neměřena; souřadnice v pixelech obrázku (viz stranky-pp6-3a298070-r1742.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-3a298070-z1727.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken)"
+  model: "pp6-3a298070-r1727: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na hlavní ruku křtů 1727–1737 této knihy; soubor modelu sha256 80d2941700d05cf2"
+  nastaveni: "model bez dalšího doladění; na 8 kontrolních řádcích (403L, 404R) přesnost znaků 74,9 %, slov 31,6 % (modely doladěné na jiné knihy téže farnosti 65,7 % a 68,2 %, model bez doladění na knihy farnosti 60,7 %)"
+  datum: "2026-12-16"
+  snimky: "399–449"
+  stranek: 51
+  radku: 6139
+  poznamka: "zemřelí 1727–1740 (snímek 399 P až 449); kontrolní řádky jen z let 1727–1728; TužkaOCR na těchto řádcích neměřena; souřadnice v pixelech obrázku (viz stranky-pp6-3a298070-z1727.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
