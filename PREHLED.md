@@ -2,9 +2,9 @@
 
 Stav k 16. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2501 knih** (matrika 2373, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
-- **21 030 stran** převedených strojově (PERO OCR), **4 340 601 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **151 303 zápisů přečtených očima**: narození 63216, sňatky 24952, úmrtí 56800, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1993
+- **2505 knih** (matrika 2377, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
+- **21 136 stran** převedených strojově (PERO OCR), **4 354 632 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **151 304 zápisů přečtených očima**: narození 63216, sňatky 24953, úmrtí 56800, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1993
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1110,12 +1110,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (336)
+## SOA Praha – eBadatelna (339)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
 | [Poděbrady 71 – Z 1893–1909](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10162) | matrika | 1893–1909 |  |  | 1 (Z 1) |
 | [Plazy 19, N 1880–1908](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10174) | matrika | 1880–1908 |  |  | 1 (N 1) |
+| [Nové Dvory 08 (eBadatelna 10204)](https://ebadatelna.soapraha.cz/d/10204/) | matrika | 1784–1866 | 21 | 6405 |  |
 | [Tachlovice 04 – NOZ 1719–1754](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10214) | matrika | 1719–1754 |  |  | 1 (N 1) |
 | [Tachlovice 27 (Vysoký Újezd, okr. Beroun: N 1818–1856, O 1819–1891, Z 1818–1880)](https://ebadatelna.soapraha.cz/d/10237/) | matrika | 1818–1891 |  |  | 6 (N 1 O 1 Z 4) |
 | [Tachlovice 28 (Vysoký Újezd, okr. Beroun: N 1857–1882)](https://ebadatelna.soapraha.cz/d/10238/) | matrika | 1857–1882 |  |  | 1 (N 1) |
@@ -1131,6 +1132,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Panoší Újezd 03 (Panoší Újezd, Malinová, Příčina, Lubná, Pavlíkov, Skryje aj.: N 1741–1760, Z 1748–1760)](https://ebadatelna.soapraha.cz/d/10926/) | matrika | 1741–1760 |  |  | 2 (N 2) |
 | [Panoší Újezd 08 (Malinová: N 1785–1857)](https://ebadatelna.soapraha.cz/d/10931/) | matrika | 1785–1857 |  |  | 1 (N 1) |
 | [Panoší Újezd 21 (Malinová: Z 1784–1860)](https://ebadatelna.soapraha.cz/d/10944/) | matrika | 1784–1860 |  |  | 2 (Z 2) |
+| [Pertoltice 01 (eBadatelna 10988)](https://ebadatelna.soapraha.cz/d/10988/) | matrika | 1687–1736 | 37 | 3632 |  |
 | [Pertoltice 05, N 1799–1819](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11007) | matrika | 1799–1819 |  |  | 1 (N 1) |
 | [Pertoltice 06, N 1819–1845](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11008) | matrika | 1819–1845 |  |  | 3 (N 3) |
 | [Pertoltice 13, Z 1799–1836 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11015) | matrika | 1799–1836 |  |  | 1 (Z 1) |
@@ -1321,6 +1323,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Dolní Jirčany 10 (kniha V), kniha narozených 1840–1860 s rejstříkem (Dolní a Horní Jirčany, Jesenice, Psáry, Štědřík)](https://ebadatelna.soapraha.cz/d/5148/) | matrika | 1840–1860 |  |  | 1 (N 1) |
 | [Dolní Jirčany 11, O 1789–1840](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5149) | matrika |  |  |  | 3 (O 3) |
 | [Dolní Jirčany 21 (IV/19), kniha oddaných 1870–1902 s rejstříkem (Dolní a Horní Jirčany, Jesenice, Psáry, Štědřík aj.)](https://ebadatelna.soapraha.cz/d/5159/) | matrika | 1870–1902 |  |  | 1 (O 1) |
+| [Dolní Kralovice 01 (eBadatelna 5163)](https://ebadatelna.soapraha.cz/d/5163/) | matrika | 1685–1719 | 48 | 3994 |  |
 | [Horní Mokropsy 10 – Z 1821–1853](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5495) | matrika | 1821–1853 |  |  | 2 (Z 2) |
 | [Matrika Hořovice 22 (narození 1870–1885)](https://ebadatelna.soapraha.cz/d/5576/) | matrika |  |  |  | 1 (N 1) |
 | [Hředle 01 (5751), oddaní](https://ebadatelna.soapraha.cz/d/5751/) | matrika |  |  |  | 9 (N 7 O 2) |
@@ -1865,7 +1868,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (287)
+## Moravský zemský archiv – Acta Publica (288)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1916,6 +1919,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1924 - 1949, kniha č. 5666, sv. IV, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/14346) | matrika |  |  |  | 4 (Z 4) |
 | [O Radešínská Svratka 1936–1949, kniha č. 16113 (díl IV; po obcích: Radešínská Svratka sn. 3–33, Řečice 34–58, Nová Ves 59–80)](https://www.mza.cz/actapublica/matrika/detail/14366) | matrika | 1936–1949 |  |  | 1 (O 1) |
 | [O Nové Město na Moravě 1931–1949, kniha č. 15937 (po obcích; Pohledec sn. 213–228, rejstřík sn. 229–259)](https://www.mza.cz/actapublica/matrika/detail/14443) | matrika | 1931–1949 |  |  | 1 (O 1) |
+| [Matriky, kniha č. 238 (fara Černá Hora), 1913-1949](https://www.mza.cz/actapublica/matrika/detail/14577) | matrika |  |  |  | 1 (O 1) |
 | [N Radešínská Svratka 1868–1924, kniha č. 16107 (jen obec Nová Ves u Nového Města na Moravě)](https://www.mza.cz/actapublica/matrika/detail/14603) | matrika | 1868–1924 |  |  | 3 (N 3) |
 | [N 1875 - 1924, kniha č. 5653, sv. V, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/14703) | matrika |  |  |  | 6 (N 6) |
 | [Matriky, kniha č. 673 (fara Olešnice), 1912-1949](https://www.mza.cz/actapublica/matrika/detail/14716) | matrika |  |  |  | 1 (O 1) |
