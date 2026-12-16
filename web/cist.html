@@ -211,6 +211,18 @@ function pismoKnihy(k) {
   if (k.od == null || k.od >= 1800) return `<span class="stitek">19. století: zatím nevyzkoušeno</span>`;
   return `<span class="stitek ok">písmo, které počítač čte nejlépe</span>`;
 }
+// Indexy knihy jinde (kniha.yaml `indexovano`): kde, typy, roky, celá nebo část, s odkazem.
+const odkazOk = u => /^https?:\/\//.test(String(u || ""));
+const jindeHtml = k => (k.indexovano || []).map(j => `${odkazOk(j.url) ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.kde)} ↗</a>` : esc(j.kde)}
+  ${esc([j.typ, j.roky].filter(Boolean).join(" "))}${j.rozsah === "část" ? " (část)" : ""}${j.poznamka ? ` – ${esc(j.poznamka)}` : ""}`).join("; ");
+// Co z knihy už v indexu je; kniha indexovaná jinde jde v nabídce dozadu.
+function vIndexu(k) {
+  const c = [k.signatura ? `sign. ${esc(k.signatura)}` : "", k.zapisu ? `v indexu ${num(k.zapisu)} přečtených zápisů` : "",
+    k.ocr_stran ? `strojový text ${num(k.ocr_stran)} stran` : ""].filter(Boolean);
+  return (c.length ? `<div class="small muted">${c.join(" · ")}</div>` : "")
+    + (k.indexovano ? `<div class="small">Indexováno jinde: ${jindeHtml(k)}</div>` : "");
+}
+const poradi = (a, b) => Boolean(a.indexovano) - Boolean(b.indexovano) || nazevKnihy(a).localeCompare(nazevKnihy(b), "cs");
 const spravce = id => id.startsWith("portafontium/");
 function knihaHtml(k) {
   const akce = k.precteno ? `<a href="./#kniha/${esc(k.id)}/ocr">prohlédnout přečtený text</a>`
@@ -219,7 +231,7 @@ function knihaHtml(k) {
   return `<li><b>${esc(nazevKnihy(k))}</b> ${stavKnihy(k)}<br>
     <div class="small">${pismoKnihy(k)}${spravce(k.id) && !k.precteno && !k.stav
       ? ` <span class="stitek">připraví správce, může trvat dny</span>` : ""}</div>
-    <span class="small muted">${esc(k.nazev)}</span>
+    <span class="small muted">${esc(k.nazev)}</span>${vIndexu(k)}
     ${k.obsah ? `<details class="small"><summary>co v knize je</summary>${esc(k.obsah)}</details>` : ""}
     <div class="small">${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Prohlédnout knihu v archivu ↗</a>` : ""}</div>
     <div style="margin-top:6px">${akce}</div><div class="misto-zadosti"></div></li>`;
@@ -239,7 +251,8 @@ function vybrat() {
         <li>Knihy <b>Východočeských archivů</b> se připraví samy za několik hodin. U knih z <b>Porta fontium</b> přípravu
           schvaluje správce (stahování z tohoto archivu jen s jeho souhlasem), takže to může trvat i dny.</li>
       </ul></details>
-      <input type="search" id="hledat" placeholder="Obec nebo farnost, např. Velká Jesenice" aria-label="Hledat obec nebo farnost">
+      <p class="small">Knihy, které už někdo indexoval jinde (třeba jmenný rejstřík na jiném webu), jsou v seznamu až na konci.</p>
+      <input type="search" id="hledat" placeholder="Obec, farnost nebo signatura, např. Velká Jesenice" aria-label="Hledat obec, farnost nebo signaturu">
       <label class="zaskrt small" style="margin-top:8px"><input type="checkbox" id="jenVhodne"> ukázat jen knihy, které
         počítač čte nejlépe</label>
     </div>
@@ -248,7 +261,8 @@ function vybrat() {
   const kresli = dotaz => {
     const q = norm(dotaz).trim();
     const jen = document.getElementById("jenVhodne").checked;
-    const vybrane = KNIHY.filter(k => (!jen || vhodna(k)) && (!q || norm(`${k.fara} ${k.nazev} ${k.obsah}`).includes(q)));
+    const vybrane = KNIHY.filter(k => (!jen || vhodna(k)) && (!q || norm(`${k.fara} ${k.nazev} ${k.obsah} ${k.signatura || ""}`).includes(q)))
+      .sort((a, b) => Boolean(a.indexovano) - Boolean(b.indexovano));
     if (q) {
       strom.innerHTML = vybrane.length ? `<p>Nalezeno knih: ${num(vybrane.length)}.</p><ul class="knihy">${vybrane.slice(0, 80).map(knihaHtml).join("")}</ul>`
         : `<p>Takovou obec ani farnost v nabízených knihách nenacházíme. Zkuste jiný tvar jména, nebo sousední farnost${
@@ -264,7 +278,7 @@ function vybrat() {
       .map(kr => `<details class="kraj"><summary>${esc(/ /.test(kr) ? kr : kr + " kraj")} <span class="muted small">(${num(Object.values(kraje[kr]).flat().length)})</span></summary>
         ${Object.keys(kraje[kr]).sort((a, b) => a.localeCompare(b, "cs")).map(ok => `<details class="okres"><summary>${esc(ok)}
           <span class="muted small">(${kraje[kr][ok].length})</span></summary><ul class="knihy">
-          ${kraje[kr][ok].sort((a, b) => nazevKnihy(a).localeCompare(nazevKnihy(b), "cs")).map(knihaHtml).join("")}</ul></details>`).join("")}
+          ${kraje[kr][ok].sort(poradi).map(knihaHtml).join("")}</ul></details>`).join("")}
       </details>`).join("");
   };
   let t;

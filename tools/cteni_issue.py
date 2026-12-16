@@ -1016,11 +1016,16 @@ def knihy_ke_cteni():
                         if isinstance(o, dict))
             roky = [int(r) for r in re.findall(r"(?<!\d)(1[0-9]{3})(?!\d)", str(meta.get("roky") or ""))]
             popis = f"{meta.get('nazev') or ''} {meta.get('obsah') or ''} {meta.get('poznamka') or ''}"
+            # počty stejně jako v knihy.json z tools/web.py
+            zapisu = sum(1 for r in web.read_tsv(d / "precteno.tsv") if len(r) >= 8)
+            stran = len({s[0] for s in (s for f in sorted(d.glob("stranky*.tsv")) for s in web.read_tsv(f)) if s})
             out.append({"id": f"{archiv}/{d.name}", "nazev": str(meta.get("nazev") or d.name), "fara": jmeno or "",
                         "okres": okres, "kraj": KRAJ_OKRESU.get(okres, ""), "roky": str(meta.get("roky") or ""),
                         "od": min(roky) if roky else None, "nemecky": bool(NEMECKY.search(popis)),
                         "obsah": str(meta.get("obsah") or "")[:400], "url": str(meta.get("url") or ""),
-                        "precteno": dolad})
+                        "precteno": dolad, "zapisu": zapisu, "ocr_stran": stran,
+                        **({"signatura": s} if (s := web.signatura(archiv, meta)) else {}),
+                        **({"indexovano": jinde} if (jinde := web.indexovano(meta)) else {})})
     return out
 
 

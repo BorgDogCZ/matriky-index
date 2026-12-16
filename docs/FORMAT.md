@@ -21,7 +21,8 @@ knihy/<archiv>/<kniha>/
                   volitelně mapa (odkaz na mapu knihy v Mapě matrik, github.com/ondrnovy/mapa-matrik), snimku
                   (počet snímků knihy na portálu; kontrola podle něj pozná snímek za koncem knihy), jak se
                   z čísla souboru dostat na snímek, a seznam ocr – u každého strojového čtení soubor, nástroj,
-                  dokument, model, nastavení (rozbor rozložení, jazykový model, rozlišení), datum, snímky
+                  dokument, model, nastavení (rozbor rozložení, jazykový model, rozlišení), datum, snímky;
+                  volitelně signatura a indexovano (viz Signatura a indexy jinde)
   ocr-pero.tsv    strojový text z PERO: snímek, soubor, strana (L/R), řádek, obdélník x/y/šířka/výška v pixelech
                   obrázku, jistota (0–1), text – nekontrolovaný, s chybami
   stranky.tsv     stránky čtení ocr-pero.tsv: snímek, soubor, rozměry nahraného obrázku, počet řádků
@@ -77,6 +78,39 @@ matrik, ne číslo souboru obrázku – soubory mají mezery i vložené listy, 
 z adresy ags.cuzk.gov.cz/archiv/openmap.html?typ=skicic&idrastru=<id>; čtou se v prohlížeči archivu map ČÚZK),
 `ndk` (Národní digitální knihovna, noviny; kniha = titul a ročník, snímek = strana ročníku), `zob` (fotodokumentace
 židovských hřbitovů Židovské obce Brno, cemeteries.zob.cz; kniha = hřbitov, snímek = číslo hrobu, řádek = náhrobek typu Z).
+
+## Signatura a indexy jinde
+
+Dvě volitelná pole v `kniha.yaml`, aby šlo poznat, že knihu už někdo zpracoval jinde, a nečetla se zbytečně:
+
+```yaml
+signatura: "170-2"
+indexovano:
+  - kde: pmgenealogie.cz
+    url: https://pmgenealogie.cz/Birth?Searchstring6=170-2
+    typ: N
+    roky: 1784–1798
+    rozsah: celá
+    zapsal: Jan Novák
+    datum: 2026-12-16
+    poznamka: jmenný rejstřík, ne doslovný přepis
+```
+
+| pole | obsah |
+|---|---|
+| `signatura` | signatura knihy v archivu, jak ji píše archiv. U VČA ji web odvodí z názvu knihy (`sign.: 170-2`), dokud pole chybí; ručně zapsané pole má přednost |
+| `indexovano` | seznam míst, kde je kniha indexovaná; každá položka má pole níže |
+| `kde` | název webu nebo projektu |
+| `url` | odkaz na index té knihy (`https://` nebo `http://`) |
+| `typ` | typy zápisů, které index pokrývá, jako ve sloupci `typ` (`N`, `N, O, Z`) |
+| `roky` | rok nebo rozsah let indexu (`1784–1798`) |
+| `rozsah` | `celá` (všechny zápisy těch typů a let), nebo `část` |
+| `zapsal`, `datum` | kdo položku zapsal a kdy (`2026-12-16`) |
+| `poznamka` | volitelně, nejvýš 300 znaků: jaký je to index (jmenný rejstřík, doslovný přepis, jen vybrané obce) |
+
+Web ukazuje indexy jinde u knihy a v nabídce knih ke čtení; knihy indexované jinde řadí nabídka i
+`tools/ocr/kandidati.py` na konec. Index jinde nic nezakazuje: kniha se smí číst dál, doslovný přepis s místem na
+skenu je jiná práce než jmenný rejstřík. `tools/kontrola.py` obě pole ověří.
 
 ## Přidání knihy
 

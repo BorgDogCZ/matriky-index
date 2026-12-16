@@ -8,8 +8,9 @@ uspět tam, kde starý nevedl.
     python tools/ocr/kandidati.py [--farnost <regex>] [--roky 1700-1800] [--jazyk <regex>] [--i-zacate] [--limit 20]
 
 Sloupce: kniha (<archiv>/<kniha> pro ocr.py), farnost nebo název, roky, snímků, jazyk a písmo podle popisu knihy
-(lat, něm, čes, kurent, tab = tabulka), strojová čtení v indexu, zápisy očima. Jazyk a počet snímků jsou jen
-v části knih; prázdné pole znamená „nezjištěno“, ne „není“. Kdo knihu čte, ukáže issue „Čtu: <archiv>/<kniha>“
+(lat, něm, čes, kurent, tab = tabulka), strojová čtení v indexu, zápisy očima a kde je kniha indexovaná jinde
+(`indexovano` v kniha.yaml); takové knihy jsou na konci výpisu. Jazyk a počet snímků jsou jen v části knih; prázdné
+pole znamená „nezjištěno“, ne „není“. Kdo knihu čte, ukáže issue „Čtu: <archiv>/<kniha>“
 (gh issue list --repo pe-pan/matriky-index --search "Čtu").
 """
 import argparse
@@ -98,10 +99,14 @@ for archiv in ([a.archiv] if a.archiv else ARCHIVY):
         r = roky_knihy(d)
         if od_do and (not r or r[1] < od_do[0] or r[0] > od_do[1]):
             continue
+        jinde = "; ".join(" ".join(str(j.get(k) or "") for k in ("kde", "typ", "roky")).strip()
+                          for j in (d.get("indexovano") or []) if isinstance(j, dict))
         vypis.append((f"{archiv}/{y.parent.name}", farnost[:45], f"{r[0]}–{r[1]}" if r else "", snimku(y.parent, d),
-                      ",".join(znacky), ",".join(cteni), ocima, "; ".join(pokusy)))
+                      ",".join(znacky), ",".join(cteni), ocima, "; ".join(pokusy), jinde))
 
-for kniha, farnost, roky, sn, znacky, cteni, ocima, pokusy in vypis[:a.limit]:
+vypis.sort(key=lambda v: bool(v[-1]))  # knihu indexovanou jinde čtení celé knihy potřebuje nejméně
+for kniha, farnost, roky, sn, znacky, cteni, ocima, pokusy, jinde in vypis[:a.limit]:
     print(f"{kniha:28s} {farnost:45s} {roky:9s} {str(sn or ''):>4s} sn.  {znacky:14s} {cteni or '–':10s} "
-          f"očima {ocima}" + (f"  dolaďováno: {pokusy} (doladeni.tsv)" if pokusy else ""))
+          f"očima {ocima}" + (f"  dolaďováno: {pokusy} (doladeni.tsv)" if pokusy else "")
+          + (f"  indexováno jinde: {jinde}" if jinde else ""))
 print(f"({len(vypis)} knih" + (f", vypsáno {a.limit}" if len(vypis) > a.limit else "") + ")")

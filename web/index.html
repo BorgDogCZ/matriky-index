@@ -181,6 +181,11 @@ function highlight(text, query) {
   return out + esc(text.slice(pos));
 }
 
+// Indexy knihy jinde (kniha.yaml `indexovano`): kde, typy, roky, celá nebo část, s odkazem.
+const odkazOk = u => /^https?:\/\//.test(String(u || ""));
+const jindeHtml = k => (k.indexovano || []).map(j => `${odkazOk(j.url) ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.kde)} ↗</a>` : esc(j.kde)}
+  ${esc([j.typ, j.roky].filter(Boolean).join(" "))}${j.rozsah === "část" ? " (část)" : ""}${j.poznamka ? ` – ${esc(j.poznamka)}` : ""}`).join("; ");
+
 function linkSnimek(kniha, snimek) {
   const s = String(snimek).match(/^\d+/);
   if (!kniha.url_snimku || !s) return esc(snimek);
@@ -302,7 +307,7 @@ function home(cil = app) {
         const k = KNIHY[i];
         const meta = [k.farnost && k.farnost !== k.nazev ? k.farnost : "", k.roky].filter(Boolean).join(", ");
         return `<li data-k="${i}"><a href="#kniha/${esc(k.id)}">${esc(k.nazev)}</a> ${meta ? `<span class="small muted">${esc(meta)}</span>` : ""}
-          ${k.precteno ? `<span class="badge">${num(k.precteno)} přečteno</span>` : ""}${k.ocr_stran ? `<span class="badge">OCR ${num(k.ocr_stran)} str.</span>` : ""}${k.vyklad ? `<span class="badge">výklady ${k.vyklad}</span>` : ""}${k.rozpory ? `<span class="badge rozpor">rozpory ${k.rozpory}</span>` : ""}</li>`;
+          ${k.precteno ? `<span class="badge">${num(k.precteno)} přečteno</span>` : ""}${k.ocr_stran ? `<span class="badge">OCR ${num(k.ocr_stran)} str.</span>` : ""}${k.vyklad ? `<span class="badge">výklady ${k.vyklad}</span>` : ""}${k.rozpory ? `<span class="badge rozpor">rozpory ${k.rozpory}</span>` : ""}${k.indexovano ? `<span class="badge" title="${esc((k.indexovano || []).map(j => j.kde).join(", "))}">indexováno jinde</span>` : ""}</li>`;
       }).join("");
       return `<details class="archiv"><summary>${esc(archiv)} <span class="muted small">(${idx.length})</span></summary><ul class="books">${items}</ul></details>`;
     }).join("");
@@ -319,7 +324,7 @@ function home(cil = app) {
     const m = matcher(e.target.value, false);
     document.querySelectorAll("#tree li").forEach(li => {
       const k = KNIHY[+li.dataset.k];
-      li.hidden = m ? !m(`${k.nazev} ${k.farnost} ${k.kniha} ${k.obsah}`) : false;
+      li.hidden = m ? !m(`${k.nazev} ${k.farnost} ${k.kniha} ${k.obsah} ${k.signatura || ""}`) : false;
     });
     document.querySelectorAll("#tree details").forEach(d => {
       const visible = [...d.querySelectorAll("li")].some(li => !li.hidden);
@@ -387,7 +392,8 @@ async function book(id, tab, param) {
     <div class="panel">
       <div class="small muted">${esc(k.oblast)} · ${esc(k.archiv_nazev)} · ${esc(k.druh)}</div>
       <h2 style="margin:2px 0 4px">${esc(k.nazev)}</h2>
-      <div>${[k.farnost, k.roky].filter(Boolean).map(esc).join(" · ")}</div>
+      <div>${[k.farnost, k.roky, k.signatura ? "sign. " + k.signatura : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      ${k.indexovano ? `<p class="small">Indexováno jinde: ${jindeHtml(k)}</p>` : ""}
       ${k.obsah ? `<p class="small">${esc(k.obsah)}</p>` : ""}${k.poznamka ? `<p class="small muted">${esc(k.poznamka)}</p>` : ""}
       <div class="row small">
         ${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Kniha v archivu ↗</a>` : ""}

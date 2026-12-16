@@ -75,6 +75,29 @@ def url_snimku(archiv, kniha, url):
     return ""
 
 
+# Signatura v názvu knihy VČA, jak ji píše ARON: „…, sign.: 170-2 (poř.č. …)“, „…, sign. 2278“.
+SIGNATURA_V_NAZVU = re.compile(r"sign\.?:?\s*([^,(–\"]+?)\s*(?:[,(–\"]|$)")
+POLE_INDEXOVANO = ("kde", "url", "typ", "roky", "rozsah", "poznamka")
+
+
+def signatura(archiv, meta):
+    """Signature of a book: the field in kniha.yaml, or for VČA the one in its name (books are not rewritten in bulk)."""
+    if meta.get("signatura") not in (None, ""):
+        return str(meta["signatura"]).strip()
+    if archiv == "vca" and (m := SIGNATURA_V_NAZVU.search(str(meta.get("nazev") or ""))):
+        s = m[1].strip()
+        if re.search(r"\d", s) and len(s) <= 20:
+            return s
+    return ""
+
+
+def indexovano(meta):
+    """Indexes of the book made elsewhere (kniha.yaml `indexovano`), only the fields the web shows."""
+    jinde = meta.get("indexovano")
+    return [{k: str(e[k]) for k in POLE_INDEXOVANO if e.get(k) not in (None, "")}
+            for e in (jinde if isinstance(jinde, list) else []) if isinstance(e, dict) and e.get("kde")]
+
+
 SLOUPCE_PRECTENO = ("snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz")
 SLOUPCE_VYKLADU = ("snimek", "datum", "udaj", "napsano", "spravne", "doklady", "kdo", "jistota")
 KNIHA_OBCE = ("archiv_nazev", "nazev", "farnost", "druh", "roky", "url", "url_snimku")
@@ -630,6 +653,8 @@ def main():
             "ocr_model": ", ".join(dict.fromkeys(str(o.get("model", "")) for o in ocr if isinstance(o, dict))),
             "ocr_cteni": cteni(d, ocr),
             "precteno_od": min(roky) if roky else None, "precteno_do": max(roky) if roky else None,
+            **({"signatura": s} if (s := signatura(archiv, meta)) else {}),
+            **({"indexovano": jinde} if (jinde := indexovano(meta)) else {}),
         })
 
     umisteni = Umisteni([(knihy[i]["id"], knihy[i]["archiv"], jmeno, klice) for i, *_, jmeno, klice in cteni_knih],

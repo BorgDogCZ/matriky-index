@@ -229,6 +229,7 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
             hodnota = meta.get(pole)
             if hodnota and not str(hodnota).startswith(("https://", "http://")):
                 h.chyba(rel(ky), f"{pole} „{str(hodnota)[:60]}“ musí začínat https:// nebo http://")
+        kontrola_indexovano(meta, rel(ky), h)
     for p in sorted(d.glob("*.tsv")):
         jmeno = ("ocr-pero.tsv" if p.name.startswith("ocr-") else "stranky.tsv" if p.name.startswith("stranky-")
                  else p.name)
@@ -247,6 +248,51 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
                 h.chyba(rel(ky), f"ocr: soubor {e['soubor']} v knize není")
     if archiv == "portafontium":
         kontrola_snimku_pf(d, h)
+
+
+POLE_INDEXOVANO = {"kde", "url", "typ", "roky", "rozsah", "zapsal", "datum", "poznamka"}
+ROKY_INDEXU = re.compile(r"^1[0-9]{3}(\s*[–-]\s*1[0-9]{3})?$")
+
+
+def kontrola_indexovano(meta, kde, h):
+    """Pole signatura a indexovano (kde jinde je kniha indexovaná) v kniha.yaml; formát v docs/FORMAT.md."""
+    s = meta.get("signatura")
+    if s is not None and (not isinstance(s, (str, int)) or not str(s).strip() or len(str(s)) > 40):
+        h.chyba(kde, "signatura má být krátký text, např. „170-2“")
+    jinde = meta.get("indexovano")
+    if jinde is None:
+        return
+    if not isinstance(jinde, list) or not jinde:
+        h.chyba(kde, "indexovano má být seznam položek (kde, url, typ, roky, rozsah, zapsal, datum, poznamka)")
+        return
+    for n, e in enumerate(jinde, start=1):
+        k = f"{kde}: indexovano {n}"
+        if not isinstance(e, dict):
+            h.chyba(k, "položka má být slovník polí kde, url, typ, roky, rozsah, zapsal, datum, poznamka")
+            continue
+        if navic := sorted(set(map(str, e)) - POLE_INDEXOVANO):
+            h.chyba(k, f"neznámé pole {', '.join(navic)}")
+        for pole in ("kde", "url", "typ", "roky", "rozsah", "zapsal", "datum"):
+            if e.get(pole) in (None, ""):
+                h.chyba(k, f"chybí pole {pole}")
+        if (v := e.get("kde")) and (not isinstance(v, str) or len(v) > 80):
+            h.chyba(k, "kde je název webu nebo projektu, nejvýš 80 znaků")
+        # Web vkládá url do odkazu; jiné schéma (javascript:) by spustilo kód v prohlížeči čtenáře.
+        if (v := e.get("url")) and not str(v).startswith(("https://", "http://")):
+            h.chyba(k, f"url „{str(v)[:60]}“ musí začínat https:// nebo http://")
+        if (v := e.get("typ")) and (not isinstance(v, str) or not set(re.split(r"[\s,/]+", v.strip())) <= TYPY):
+            h.chyba(k, f"typ „{v}“ – typy zápisů N, O, Z, P, S, K, J oddělené čárkou, např. „N, O“")
+        if (v := e.get("roky")) and not ROKY_INDEXU.match(str(v).strip()):
+            h.chyba(k, f"roky „{v}“ – rok nebo rozsah let, např. „1784–1798“")
+        if (v := e.get("rozsah")) and v not in ("celá", "část"):
+            h.chyba(k, f"rozsah „{v}“ – „celá“ nebo „část“")
+        if (v := e.get("datum")) and not (isinstance(v, datetime.date)
+                                          or re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v))):
+            h.chyba(k, f"datum „{v}“ – kdy byla položka zapsána, ve tvaru 2026-12-16")
+        if (v := e.get("zapsal")) is not None and (not isinstance(v, str) or len(v) > 80):
+            h.chyba(k, "zapsal je jméno, nejvýš 80 znaků")
+        if (v := e.get("poznamka")) is not None and (not isinstance(v, str) or len(v) > 300):
+            h.chyba(k, "poznamka je krátký text, nejvýš 300 znaků")
 
 
 def snimky_pf(d):
