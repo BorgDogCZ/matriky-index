@@ -1,0 +1,24 @@
+archiv: "soapraha"
+kniha: "10204"
+nazev: "Nové Dvory 08 (eBadatelna 10204)"
+druh: "matrika"
+farnost: "Nové Dvory"
+roky: "1784–1866"
+obsah: "římskokatolická matrika zemřelých, farnost Nové Dvory (Nové Dvory, Ovčáry); snímek = číslo snímku v eBadatelně"
+snimku: 123
+url: "https://ebadatelna.soapraha.cz/d/10204/"
+import:
+  prefix: "ebad10204"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "af5e24ca-2283-4880-a50b-238076da16a8"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-14"
+  export: "soapraha_davka2.pagexml.zip"
+  snimky: "7–15, 35, 50, 90, 100, 103–105, 110, 112, 114–116"
+  stranek: 21
+  radku: 6405
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

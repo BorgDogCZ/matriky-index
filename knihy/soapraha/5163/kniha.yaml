@@ -1,0 +1,23 @@
+archiv: "soapraha"
+kniha: "5163"
+nazev: "Dolní Kralovice 01 (eBadatelna 5163)"
+druh: "matrika"
+farnost: "Dolní Kralovice"
+roky: "1685–1719"
+obsah: "římskokatolická matrika, farnost Dolní Kralovice (oddíl oddaných 1695–1719 a začátek zemřelých); snímek = číslo snímku v eBadatelně"
+url: "https://ebadatelna.soapraha.cz/d/5163/"
+import:
+  prefix: "ebad5163"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "af5e24ca-2283-4880-a50b-238076da16a8"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-14"
+  export: "soapraha_davka2.pagexml.zip"
+  snimky: "177–222, 224, 226"
+  stranek: 48
+  radku: 3994
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
