@@ -75,7 +75,21 @@ mark { background: var(--mark); color: inherit; }
 .pager { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .note { font-size: 13px; color: var(--muted); }
 @media (max-width: 640px) { th, td { padding: 5px 4px; } td.osoby, td.ostatni { min-width: 160px; } }
-nav.menu { display: flex; gap: 16px; margin-top: 6px; font-size: 14px; }
+nav.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 15px; }
+.hero h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
+.hero p { margin: 0 0 12px; font-size: 17px; }
+.hero input[type=search] { font-size: 17px; padding: 9px 10px; }
+.hero button { font-size: 17px; padding: 9px 16px; }
+.dvere { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 12px 0; }
+.dvere a { display: block; padding: 14px 16px; border: 2px solid var(--accent); border-radius: 10px; text-decoration: none;
+  color: var(--text); background: var(--panel); }
+.dvere a:hover { background: var(--accent-bg); }
+.dvere a b { display: block; font-size: 18px; color: var(--accent); margin-bottom: 2px; }
+ol.kroky { margin: 0; padding-left: 22px; }
+ol.kroky li { margin: 0 0 10px; }
+.radek-vzor { margin: 6px 0; padding: 8px 10px; background: var(--accent-bg); border-radius: 6px; }
+.radek-vzor img { max-width: 100%; display: block; background: #fff; border-radius: 4px; }
+.radek-vzor code { font-size: 15px; }
 #mapa { height: min(70vh, 640px); border-radius: 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 13px; margin-top: 8px; }
 .legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
@@ -102,10 +116,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 </head>
 <body>
 <header>
-  <h1><a href="#">Index matrik</a></h1>
-  <p>Co už někdo z matrik a dalších archivních knih přečetl – přepsané zápisy, strojový text a opravy na jednom místě.</p>
-  <nav class="menu"><a href="#knihy" data-cast="cast-knihy">Knihy a hledání ↓</a>
-    <a href="cist.html">Přepsat řádky a pomoci přečíst knihu</a></nav>
+  <h1><a href="./">Index matrik</a></h1>
+  <!-- Stejné menu má cist.html. -->
+  <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="cist.html">Pomoci číst</a>
+    <a href="https://github.com/pe-pan/matriky-index/blob/main/JAK-TO-FUNGUJE.md#poslání-vlastního-čtení">Poslat čtení</a>
+    <a href="./#jak">Jak to funguje</a> <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a></nav>
 </header>
 <main id="app"><div class="panel">Načítám data…</div></main>
 <script>
@@ -215,8 +230,63 @@ function entryRows(rows, query, showBook) {
   return `<div class="tablewrap"><table>${head}${body}</table></div>`;
 }
 
-function home(cil = app) {
+// Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
+function hlava(cil) {
   const ocrStran = KNIHY.reduce((s, k) => s + k.ocr_stran, 0), ocrRadku = KNIHY.reduce((s, k) => s + k.ocr_radku, 0);
+  const gh = soubor => `${REPO}/blob/main/${soubor}`;
+  cil.innerHTML = `
+    <div class="panel hero">
+      <h2>Najděte předky i v matrikách, které počítač zatím nepřečte.</h2>
+      <p>Přepíšete doslovně pár řádků a my je uložíme i s místem na skenu. Počítač se na nich naučí ruku písaře
+        a přečte celou knihu, takže se pak dá hledat v každém zápisu.</p>
+      <form id="hledej" class="row" role="search">
+        <input type="search" id="q" placeholder="Jméno a obec, např. Novák Lhota" aria-label="Hledat jméno a obec" autocomplete="off">
+        <button>Hledat</button>
+      </form>
+      <p class="note">Hledá v ${num(PRECTENO.length)} přečtených zápisech bez ohledu na diakritiku. Strojový text celé knihy
+        prohledáte na stránce knihy.</p>
+      <div class="dvere">
+        <a href="#hledat/"><b>Hledám předka</b>Jméno v zápisech, které už někdo přečetl, a ve strojovém textu knih vaší
+          farnosti. Každý zápis vede na snímek v archivu.</a>
+        <a href="cist.html"><b>Pomůžu číst v prohlížeči</b>Přepíšete 70 řádků jednoho písaře a počítač se podle nich naučí
+          číst celou knihu. Bez instalace a bez účtu.</a>
+        <a href="${gh("CTENI-KNIHY.md")}"><b>Čtu s Claudem nebo se skripty</b>Celou knihu na svém počítači: s Claude Code,
+          nebo se skripty a modelem doladěným na ruku písaře.</a>
+        <a href="${gh("JAK-TO-FUNGUJE.md")}"><b>Jak to funguje</b>Co se stane s vaším přepisem nebo čtením, kdo ho
+          kontroluje a co je veřejné.</a>
+      </div>
+    </div>
+    <div class="panel" id="jak">
+      <h2 style="margin:0 0 8px;font-size:20px">Jak to funguje</h2>
+      <ol class="kroky">
+        <li><b>Přepíšete řádek doslova</b>, jak ho písař napsal, i se starým pravopisem a zkratkami:
+          <div class="radek-vzor"><img src="vzor/spravne.png" alt="řádek z matriky" onerror="this.remove()">
+            <code>ditie Dorotha, Bartholomiege Kossnarze, zewsy</code></div></li>
+        <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
+          v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
+        <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
+          část knihy, zatím zhruba 80–88 % znaků správně.</li>
+        <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
+          jsou veřejné pod licencí CC BY 4.0.</li>
+      </ol>
+      <p class="small">Kdo co dělá, jak dlouho to trvá a co se děje s vašimi údaji:
+        <a href="${gh("JAK-TO-FUNGUJE.md")}">Jak to funguje</a>. Otázky a nápady patří do
+        <a href="${REPO}/discussions">Diskuzí</a>.</p>
+    </div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b>${num(KNIHY.length)}</b>knih</div>
+        <div class="stat"><b>${num(PRECTENO.length)}</b>přečtených zápisů</div>
+        <div class="stat"><b>${num(ocrStran)}</b>stran strojového textu</div>
+        <div class="stat"><b>${num(ocrRadku)}</b>řádků strojového textu</div>
+      </div>
+      <p class="small" style="margin:10px 0 0">Přispět může kdokoli, i bez gitu: data, pravidla a návody jsou na
+        <a href="${REPO}">GitHubu</a>.</p>
+    </div>`;
+  document.getElementById("hledej").onsubmit = e => { e.preventDefault(); location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value); };
+}
+
+function home(cil = app) {
   const posledni = [...PRECTENO].map((r, i) => ({ r, i })).sort((a, b) => cetlDatum(b.r[8]).localeCompare(cetlDatum(a.r[8])) || b.i - a.i).slice(0, 12).map(x => x.r);
   const regions = new Map();
   KNIHY.forEach((k, i) => {
@@ -240,32 +310,11 @@ function home(cil = app) {
   }).join("");
   cil.innerHTML = `
     <div class="panel">
-      <p>Při stavbě rodokmenu se čte spousta rukou psaných zápisů a stejné knihy často luští různí lidé znovu a znovu. Tento rejstřík
-      ukládá, co už někdo přečetl: <b>zápisy přečtené očima</b> (s odkazem na knihu a snímek), <b>strojový text</b> stránek (PERO OCR,
-      nekontrolovaný, slouží k hledání) a <b>opravy a výklady</b>. Skeny tu nejsou – zůstávají v archivech.
-      Přispět může kdokoli: <a href="${REPO}">${REPO.replace("https://", "")}</a> (i formulářem bez znalosti gitu).</p>
-      <div class="stats">
-        <div class="stat"><b>${num(KNIHY.length)}</b>knih</div>
-        <div class="stat"><b>${num(PRECTENO.length)}</b>přečtených zápisů</div>
-        <div class="stat"><b>${num(ocrStran)}</b>stran strojového textu</div>
-        <div class="stat"><b>${num(ocrRadku)}</b>řádků strojového textu</div>
-      </div>
-    </div>
-    <div class="panel">
-      <form id="hledej" class="row">
-        <input type="search" id="q" placeholder="Hledat v přečtených zápisech – jméno, obec, povolání…" autocomplete="off">
-        <button>Hledat</button>
-      </form>
-      <p class="note">Hledá bez ohledu na diakritiku a velikost písmen; „přibližně“ (na stránce výsledků) toleruje odchylky v pravopisu.
-      Ve strojovém textu se hledá uvnitř knihy.</p>
-    </div>
-    <div class="panel">
       <div class="row"><h2 style="margin:0;font-size:18px">Knihy podle oblasti a archivu</h2>
         <input type="search" id="fk" placeholder="Filtrovat knihy (název, farnost)…"></div>
       <div id="tree">${tree}</div>
     </div>
     <div class="panel"><h2 style="margin:0 0 6px;font-size:18px">Naposledy přečteno</h2>${entryRows(posledni, "", true)}</div>`;
-  document.getElementById("hledej").onsubmit = e => { e.preventDefault(); location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value); };
   document.getElementById("fk").oninput = e => {
     const m = matcher(e.target.value, false);
     document.querySelectorAll("#tree li").forEach(li => {
@@ -700,8 +749,9 @@ async function misto(param) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   window.scrollTo(0, 0);
-  // Úvodní stránka: nahoře mapa, pod ní knihy a hledání; #mapa zůstává kvůli odkazům, které už na ni vedou.
-  if (h === "" || h === "knihy" || h === "mapa" || h.startsWith("mapa?")) return uvod(h.split("?")[1], h === "knihy");
+  // Úvodní stránka: úvod a hledání, knihy, mapa. #knihy, #mapa a #jak posunou stránku k části; #mapa?… nese výřez mapy,
+  // který mapa sama zapisuje do adresy, a stránku neposouvá.
+  if (["", "knihy", "mapa", "jak"].includes(h) || h.startsWith("mapa?")) return uvod(h.split("?")[1], h);
   if (h.startsWith("misto/")) return misto(h.slice(6));
   if (h.startsWith("kniha/")) {
     // ?cteni=<soubor> vybere strojové čtení, např. doladěný model ze stránky výsledku přepisu (cist.html)
@@ -719,20 +769,15 @@ function route() {
   uvod();
 }
 
-async function uvod(param, naKnihy) {
-  app.innerHTML = `<section id="cast-mapa"></section><section id="cast-knihy"></section>`;
+async function uvod(param, cast) {
+  app.innerHTML = `<section id="cast-uvod"></section><section id="cast-knihy"></section><section id="cast-mapa"></section>`;
+  hlava(document.getElementById("cast-uvod"));
   home(document.getElementById("cast-knihy"));
+  const posun = () => document.getElementById({ knihy: "cast-knihy", jak: "jak", mapa: "cast-mapa" }[cast])?.scrollIntoView();
+  posun();
   await mapa(param, document.getElementById("cast-mapa"));
-  if (naKnihy) document.getElementById("cast-knihy")?.scrollIntoView();
+  if (cast === "mapa") posun();
 }
-
-// Menu na úvodní stránce jen posune stránku k části, aby se mapa nenačítala znovu; jinde vede na úvodní stránku.
-document.querySelectorAll("nav.menu a[data-cast]").forEach(a => a.addEventListener("click", e => {
-  const cast = document.getElementById(a.dataset.cast);
-  if (!cast) return;
-  e.preventDefault();
-  cast.scrollIntoView({ behavior: "smooth" });
-}));
 
 (async () => {
   try {
