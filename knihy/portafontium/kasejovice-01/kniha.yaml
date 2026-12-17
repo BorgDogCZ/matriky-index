@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "kasejovice-01"
+nazev: "Kasejovice 01"
+druh: "matrika"
+farnost: "Kasejovice (Kasejovice, Řesanice, Maňovice, Oselce, Kotouň, Lnáře, Hradiště, Chlumek, Polánka, Újezd a další vsi okolních far)"
+roky: "1646–1658"
+obsah: "N po letech, bez rejstříku: 1646 (snímky 5–19 L, 25 R–32 L), vložený svazek 1624–1625 (19 R–25 L, str. 29–40), 1647 (32 R–46 L, do 30. 8.), 1649 (46 R–61, od 7. 3.), 1650 (62–82 L), 1651 (82 R–106), 1652 (107–126 L, do 25. 8.), 1654–1658 jen fary Těnovice a Číčov, od 5. 12. 1657 Žinkovy (126 R–150 L; 1654 od 31. 5., 1656 do 18. 6., 1657 od 6. 5., 1658 do 10. 2.); chybí IX. 1647 – II. 1649 a IX. 1652 – V. 1654; snímky 1–4 a 151 desky; snímek s = str. 2(s−5) vlevo"
+url: "https://www.portafontium.eu/register/soap-pn/kasejovice-01"
+snimku: 151
+poznamka: "mapováno po dvojstranách ve výřezu 3000 px (claude-opus-5-5/medium 2026-12-17); v precteno.tsv řádek J za každý snímek a celé zápisy Panošků"
