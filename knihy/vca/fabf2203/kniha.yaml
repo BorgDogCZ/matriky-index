@@ -1,0 +1,23 @@
+archiv: "vca"
+kniha: "fabf2203"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1299 (poř.č. 6455), 1728-1734"
+druh: "matrika"
+farnost: "Litomyšl"
+roky: "1728–1734"
+obsah: "římskokatolická matrika NAROZENÝCH (kniha G), farnost Litomyšl (Benátky, Člupek, Kornice, Kozlov, Lány, Litomyšl, Nedošín, Němčice, Osík, Pazucha, …); 206 snímků; snímek = pořadí snímku v ARON"
+url: "https://aron.vychodoceskearchivy.cz/apu/fabf2203-328d-482f-a534-1fb43cdac32a"
+import:
+  prefix: "n1299"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "2dda3136-21c8-4270-9a58-1bc20a0d7cec"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "vca-litomysl-n-1299.pagexml.zip"
+  snimky: "1–206"
+  stranek: 206
+  radku: 43810
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

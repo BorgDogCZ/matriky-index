@@ -7,3 +7,18 @@ roky: "1695–1726"
 obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nové Město nad Metují (Dolsko, Domkov, Doubravice, Krčín, Lhota, Nahořany, Nové Město nad Metují, Peklo, Provodov, Přibyslav, Spy, Starkoč, Šeřeč, Šonov u Nového Města nad Metují, Vrchoviny) + filiální obvod Bohuslavice (Bohuslavice …; kniha má 466 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/ec736184-8cef-40ab-bb4c-98875a95b734"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "r1143"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "61f5fd28-fcd2-4b52-8ca4-b19847bdcf8c"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "vca-nmnm-114-3-sn148-220.pagexml.zip"
+  snimky: "148–220"
+  stranek: 73
+  radku: 9526
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

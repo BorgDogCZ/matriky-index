@@ -21,3 +21,14 @@ ocr:
   stranek: 107
   radku: 24603
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "a2e12b89-8505-4147-941f-7e43cb9fe5b7"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "vca-litomysl-n-1298-sn121-248.pagexml.zip"
+  snimky: "121–248"
+  stranek: 128
+  radku: 28212
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

@@ -6,3 +6,18 @@ obsah: "N 1696–8.1717 (kniha E), O 9.1691–1724, Litomyšl a okolí; O: sn. 6
 snimku: 554
 url: "https://aron.vychodoceskearchivy.cz/apu/8a2cf893-61ed-4544-a827-37ff39f7c73b"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "n1297"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "bae6e397-f130-43a5-aa92-72941e2ef966"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "vca-litomysl-n-1297-sn471-554.pagexml.zip"
+  snimky: "471–554"
+  stranek: 84
+  radku: 13099
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
