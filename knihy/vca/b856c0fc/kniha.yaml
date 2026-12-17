@@ -6,3 +6,18 @@ obsah: "N Litomyšl a okolí 7.1661–1695, tabulka (křtil, den, dítě, otec, 
 snimku: 310
 url: "https://aron.vychodoceskearchivy.cz/apu/b856c0fc-2326-4cd3-9867-220154c7c4b2"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "lit1296"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "124a9b5c-62c2-4609-8c39-4c1ee9ef0201"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-litomysl-1296.pagexml.zip"
+  snimky: "1–310"
+  stranek: 310
+  radku: 77659
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
