@@ -42,3 +42,14 @@ ocr:
   stranek: 164
   radku: 18943
   poznamka: "jen úseky jedné ruky (78L – 99R; 100L – 124L; 124L – 150L; 150L – 177R; 219R – 228R; 228R – 255L; 287L – 301L; 301L – 313L); souřadnice v pixelech obrázku (viz stranky-pp6-8df4dc98-r1745.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "2d67feda-7644-48e6-ba38-5d20503a89b4"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "nh-117-1.pagexml.zip"
+  snimky: "1–319"
+  stranek: 319
+  radku: 39437
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
