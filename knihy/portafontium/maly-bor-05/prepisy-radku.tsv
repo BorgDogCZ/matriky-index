@@ -35,20 +35,20 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 16	maly-bor-05_0160-n	R	1520	1397	766	69	2400	1800	Thoma Basse, Mre: Magdalena utroq Subdito	jistá	trenink	mb05-1748	claude-opus-5-5/medium 2026-12-17	
 16	maly-bor-05_0160-n	R	1518	1435	724	81	2400	1800	Dominio Horažd: Lev: Jacobo Straka	jistá	trenink	mb05-1748	claude-opus-5-5/medium 2026-12-17	
 16	maly-bor-05_0160-n	R	1520	1476	748	78	2400	1800	Pago Pazejowo. Test: Simone Fligek, et	jistá	trenink	mb05-1748	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	347	143	793	84	2400	1800	Matre: Maria utroq Subdito Dominio Horazdowicensi	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	352	392	765	87	2400	1800	Horazdowicensi Lev: Barbara Kratzowa Test: Anna	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	352	737	783	92	2400	1800	Rosalia utroq Subdito Dominio Horazdowicensi Lev: Georgio	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	352	774	750	93	2400	1800	Rzezek Test: Martino Kreyczy Rosalia Musilowa omnes	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	360	914	764	88	2400	1800	Baptisatus est infans Barbara Patre: Adalberto Matre:	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	363	947	742	97	2400	1800	Magdalena utroq Subdito Dominio Horazdowicensi Lev:	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	367	1127	783	88	2400	1800	Matre: Barbara utroq Subdito Dominio Horazdowicensi	jistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	363	1160	793	96	2400	1800	Lev: Georgio Rzezek Test: Mathia Musil Anna Lasttal	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	370	1202	785	93	2400	1800	kowa ex Wilesslik omnes. ab Adalberto Joanne Banitz Cap:	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	374	1251	771	88	2400	1800	Baptisatus est infans Barbara Patre: Georgio Lisetzky Matre:	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	370	1287	773	88	2400	1800	Theresia utroq Subdito Communitati Horazdowicensi Lev: Maria Kuhl	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	337	192	758	62	2400	1800	Lev: Helena Kalistanowa ex Pago Heira Test:	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	349	229	790	67	2400	1800	Maria Kubazkowa ex Pago Hilsik Francisco Rosak	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
-12	maly-bor-05_0120-n	L	367	1081	817	99	2400	1800	Baptisatus est infans Martinus Patre: Simone Fligek Matre	nejistá	kontrola	mb05-1746	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	347	143	793	84	2400	1800	Matre: Maria utroq Subdito Dominio Horazdowicensi	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	352	392	765	87	2400	1800	Horazdowicensi Lev: Barbara Kratzowa Test: Anna	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	352	737	783	92	2400	1800	Rosalia utroq Subdito Dominio Horazdowicensi Lev: Georgio	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	352	774	750	93	2400	1800	Rzezek Test: Martino Kreyczy Rosalia Musilowa omnes	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	360	914	764	88	2400	1800	Baptisatus est infans Barbara Patre: Adalberto Matre:	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	363	947	742	97	2400	1800	Magdalena utroq Subdito Dominio Horazdowicensi Lev:	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	367	1127	783	88	2400	1800	Matre: Barbara utroq Subdito Dominio Horazdowicensi	jistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	363	1160	793	96	2400	1800	Lev: Georgio Rzezek Test: Mathia Musil Anna Lasttal	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	370	1202	785	93	2400	1800	kowa ex Wilesslik omnes. ab Adalberto Joanne Banitz Cap:	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	374	1251	771	88	2400	1800	Baptisatus est infans Barbara Patre: Georgio Lisetzky Matre:	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	370	1287	773	88	2400	1800	Theresia utroq Subdito Communitati Horazdowicensi Lev: Maria Kuhl	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	337	192	758	62	2400	1800	Lev: Helena Kalistanowa ex Pago Heira Test:	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	349	229	790	67	2400	1800	Maria Kubazkowa ex Pago Hilsik Francisco Rosak	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
+12	maly-bor-05_0120-n	L	367	1081	817	99	2400	1800	Baptisatus est infans Martinus Patre: Simone Fligek Matre	nejistá	kontrola	mb04-1744	claude-opus-5-5/medium 2026-12-17	
 24	maly-bor-05_0240-n	L	336	240	794	95	2400	1800	Mesta, Mre: Magdalena, utroq Subdito Dominio	nejistá	kontrola	mb05-1748	claude-opus-5-5/medium 2026-12-17	
 24	maly-bor-05_0240-n	L	309	277	818	109	2400	1800	Horaždiowitz: Lev: Wenceslaus Hopalrzky	nejistá	kontrola	mb05-1748	claude-opus-5-5/medium 2026-12-17	
 24	maly-bor-05_0240-n	L	333	514	772	81	2400	1800	Mre: Dorothea utroq Subdito Dnio Horaždiowitz: Lev:	jistá	kontrola	mb05-1748	claude-opus-5-5/medium 2026-12-17	
