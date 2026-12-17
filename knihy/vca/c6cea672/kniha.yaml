@@ -32,3 +32,12 @@ ocr:
   stranek: 128
   radku: 28212
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-c6cea672-r1723.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken, max_endpoints 3000); řádek = řádek textu v buňce tabulky nebo několik buněk jednoho řádku zápisu; skeny 2400 px (tytéž jako pro PERO)"
+  model: "pp6-litomysl-r1723: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na ruce Litomyšl N 1723–1734; soubor modelu sha256 adb6c265888eb800"
+  nastaveni: "doladěno na 40 řádcích (sign. 1299 sn. 65, 66, 81; přepis claude-opus-5-5/medium) a 100 řádcích z nich slepených po 3, od modelu sha256 49b02256e6ea11f0, vybrána epocha 1 (trénink ukončen po 3 epochách); na 16 kontrolních řádcích (1299 sn. 137, 177; 1298 sn. 201) přesnost znaků 73,6 %, slov 29,8 % (startovní model 62,7 %, model bez doladění 60,6 %); na kontrolních řádcích této knihy 76,2 % (PERO asi 55 %)"
+  datum: "2026-12-17"
+  snimky: "121–248"
+  stranek: 128
+  radku: 20028
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-pp6-c6cea672-r1723.tsv); příjmení otce stojí v buňce na druhém řádku a model ho čte hůř než křestní jména; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
