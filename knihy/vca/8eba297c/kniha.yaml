@@ -1,0 +1,26 @@
+archiv: "vca"
+kniha: "8eba297c"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 252, 1797–1833 – Krouna Z"
+druh: "matrika"
+farnost: "Krouna"
+roky: "1797–1833"
+obsah: "římskokatolická matrika ZEMŘELÝCH, farnost Krouna (po obcích: Krouna, Oldřiš, Humperky, Otradov, Česká Rybná, vojenští a dodatky); snímek = pořadí snímku v ARON"
+snimku: 134
+url: "https://aron.vychodoceskearchivy.cz/apu/8eba297c-8c82-4383-989a-5653d8367663"
+poznamka: "strojové čtení PERO OCR vybraných snímků podle obecních oddílů (plné rozlišení lvl 0)"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/8eba297c-8c82-4383-989a-5653d8367663.json"
+import:
+  prefix: "kr252"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "e914f092-f59c-499d-b34f-4216d29daa12"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-16"
+  export: "krouna_pracov.pagexml.zip"
+  snimky: "4–49, 63–69, 72–76, 78–93, 97–125, 131–133"
+  stranek: 106
+  radku: 18697
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
