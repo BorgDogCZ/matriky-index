@@ -6,3 +6,17 @@ roky: "1690–1739"
 obsah: "N 1690–1739 (0040–4130); začátky ročníků 1690 0040, 1695 0300, 1700 0570, 1706 0890"
 url: "https://www.portafontium.eu/register/soap-pn/kasejovice-04"
 poznamka: "zápisy přečtené očima: N 0040–0890 (1. 1. 1690 – 31. 12. 1705); snímek 0390 v řadě chybí, text plyne 0380–0400; prosvítání rubu 0300–0350, 0400–0430"
+import:
+  prefix: "kasejovice-04"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "960d2621-a68f-4a52-a890-7bf462d6c00e"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "pf-kasejovice-04.pagexml.zip"
+  snimky: "1–412"
+  stranek: 412
+  radku: 38033
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

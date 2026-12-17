@@ -8,3 +8,17 @@ obsah: "N po letech, bez rejstříku: 1646 (snímky 5–19 L, 25 R–32 L), vlo�
 url: "https://www.portafontium.eu/register/soap-pn/kasejovice-01"
 snimku: 151
 poznamka: "mapováno po dvojstranách ve výřezu 3000 px (claude-opus-5-5/medium 2026-12-17); v precteno.tsv řádek J za každý snímek a celé zápisy Panošků"
+import:
+  prefix: "kasejovice-01"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "fe1212c0-4132-48fb-bdf2-ba084b7575ae"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "pf-kasejovice-01.pagexml.zip"
+  snimky: "1–151"
+  stranek: 151
+  radku: 9961
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
