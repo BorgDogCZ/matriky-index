@@ -6,3 +6,18 @@ obsah: "N Litomyšl a okolí 1622–6.1661, tabulka (den, dítě, otec, matka, m
 snimku: 450
 url: "https://aron.vychodoceskearchivy.cz/apu/3add3a6b-1699-48a0-8b7e-c644cb3919db"
 poznamka: "X 1657 – VI 1661 (sn. 415–450) prohlédnuto celé ve sloupcích dítě, otec, matka, místo; vypsány jen vybrané zápisy"
+import:
+  prefix: "lit1295"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "817159b1-f42e-4aff-92a5-1e207b65c29c"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-17"
+  export: "vca-litomysl-1295.pagexml.zip"
+  snimky: "1–450"
+  stranek: 450
+  radku: 83746
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
