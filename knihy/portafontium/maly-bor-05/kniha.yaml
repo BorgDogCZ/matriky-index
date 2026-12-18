@@ -18,15 +18,6 @@ ocr:
   stranek: 174
   radku: 26479
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
-- soubor: "ocr-pp6-mb05-l1745.tsv"
-  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken)"
-  model: "pp6-mb45: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na latinské ruce křtů Malý Bor 04–05; soubor modelu sha256 fbc2e71adef3fe5b"
-  nastaveni: "doladěno na 80 řádcích tří latinských rukou (Malý Bor 05 strana 16L–R, Malý Bor 04 strany 40L–R a 62L–R; přepis claude-opus-5-5/medium) od modelu sha256 eeecb984a882702d (PP-OCRv6 doladěný na 36 řádcích Malý Bor 05 strana 16), 20 epoch; na kontrolních řádcích přesnost znaků 85,4 % (15 řádků 24L–R, ruka 1748; startovní model 82,3 %, model bez doladění 75,0 %, PERO 67,7 %) a 84,4 % (14 řádků 12L–R, ruka 1746–47; startovní model 76,0 %, model bez doladění 75,4 %, PERO 65,9 %)"
-  datum: "2026-12-18"
-  snimky: "3–99"
-  stranek: 97
-  radku: 11019
-  poznamka: "křty 1745–1763; ruce po roce 1752 kontrolními řádky neměřeny; souřadnice v pixelech obrázku (viz stranky-pp6-mb05-l1745.tsv), rámeček řádku z rozložení; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
 - soubor: "ocr-pp6-mb45-n.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken); skeny 2400 px"
   model: "pp6-mb45: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na latinské ruce křtů Malý Bor 04–05; soubor modelu sha256 fbc2e71adef3fe5b"
