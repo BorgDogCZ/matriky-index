@@ -6,3 +6,18 @@ farnost: "Damníkov"
 roky: "1754–1784"
 obsah: "snímek = pořadí snímku v ARON; zatím jen jednotlivé zápisy a přehledy stran"
 url: "https://aron.vychodoceskearchivy.cz/apu/3eb630e7-3c31-4a9d-b42a-5c7328f88dbb"
+import:
+  prefix: "dam1084"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "a0ca721d-b9e7-418f-9cbf-cb70759c7d27"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-damnikov-1084.pagexml.zip"
+  snimky: "1–219"
+  stranek: 219
+  radku: 64231
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
