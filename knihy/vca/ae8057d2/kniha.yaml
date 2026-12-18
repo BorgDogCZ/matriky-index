@@ -7,3 +7,18 @@ obsah: "185 snímků; štítek „farnost N 1753–1785, O 1753–1784, Z 1753�
 snimku: 185
 url: "https://aron.vychodoceskearchivy.cz/apu/ae8057d2-4543-4429-836f-2da5eee0f922"
 poznamka: "jen jednotlivé stránky"
+import:
+  prefix: "vu1712"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-kurrent.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "301aec30-22ed-4adf-aba1-81af40700619"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-velky-uhrinov-171-2.pagexml.zip"
+  snimky: "1–185"
+  stranek: 185
+  radku: 34708
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-kurrent.tsv); text je strojový, nekontrolovaný"
