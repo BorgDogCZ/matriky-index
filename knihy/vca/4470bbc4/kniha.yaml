@@ -16,3 +16,12 @@ ocr:
   stranek: 19
   radku: 1423
   poznamka: "jen úseky jedné ruky (66L – 84L); souřadnice v pixelech obrázku (viz stranky-pp6-4470bbc4-r1713.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-4470bbc4-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-4470bbc4-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 27bd3dabf09c40eb"
+  nastaveni: "doladěno na 43 řádcích (strany 18L, 21L, 23R; přepis Petr Panuška + claude-opus-5-5/high 2026-12-18) od modelu sha256 3108259779f5abfe, 20 epoch; na 14 kontrolních řádcích přesnost znaků 84,7 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-18"
+  snimky: "16–25"
+  stranek: 10
+  radku: 870
+  poznamka: "jen úseky jedné ruky (16L – 25R); souřadnice v pixelech obrázku (viz stranky-pp6-4470bbc4-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
