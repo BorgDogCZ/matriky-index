@@ -4,7 +4,7 @@ Stav k 18. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2556 knih** (matrika 2421, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **24 746 stran** převedených strojově (PERO OCR), **5 100 568 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **157 704 zápisů přečtených očima**: narození 64911, sňatky 26824, úmrtí 57755, převody gruntů 163, soupisy 5765, katastrální mapy 40, jiné 2246
+- **157 707 zápisů přečtených očima**: narození 64914, sňatky 26824, úmrtí 57755, převody gruntů 163, soupisy 5765, katastrální mapy 40, jiné 2246
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1052,7 +1052,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [inv. č. 390 (Habry, N 1790–1839)](https://zayt.org/collections/jewish-registers-1784-1949/n-390) | matrika |  |  |  | 40 (J 1 N 39) |
 | [Holice, židovská matrika N 1839–1872 (NA HBMa inv. 448)](https://zayt.org/collections/jewish-registers-1784-1949/n-448) | matrika | 1839–1872 |  |  | 7 (N 7) |
 | [Kolín, židovská matrika N 1788–1821 (NA inv. 821)](https://zayt.org/collections/jewish-registers-1784-1949/n-821) | matrika | 1788–1821 | 34 | 7894 | 3 (N 3) |
-| [Kolín, židovská matrika N 1822–1839 (NA inv. 822)](https://zayt.org/collections/jewish-registers-1784-1949/n-822) | matrika | 1822–1839 | 22 | 6199 | 6 (N 6) |
+| [Kolín, židovská matrika N 1822–1839 (NA inv. 822)](https://zayt.org/collections/jewish-registers-1784-1949/n-822) | matrika | 1822–1839 | 22 | 6199 | 9 (N 9) |
 | [Kolín, židovská matrika N 1842–1864 (NA HBMa inv. 824)](https://zayt.org/collections/jewish-registers-1784-1949/n-824) | matrika | 1842–1864 |  |  | 2 (J 2) |
 | [Kostelec nad Černými lesy, židovská matrika N 1841–1859 (NA HBMa inv. 872)](https://zayt.org/collections/jewish-registers-1784-1949/n-872) | matrika | 1841–1859 | 84 | 19100 | 38 (J 5 N 33) |
 | [Zdebuzeves (Stebusowes), židovská kontrolní matrika NOZ (N 1840–1867, O 1845–1849, Z 1841–1857; NA inv. 1031)](https://zayt.org/collections/jewish-control-registers-1780-1911/noz-1031) | matrika | 1840–1867 |  |  | 29 (J 2 N 15 O 4 Z 8) |
