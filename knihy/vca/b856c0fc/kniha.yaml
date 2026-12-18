@@ -21,3 +21,12 @@ ocr:
   stranek: 310
   radku: 77659
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-b856c0fc-r1661.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (max_endpoints 3000); skeny 2400 px (tytéž jako pro PERO)"
+  model: "pp6-litomysl-lit5: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na ruce Litomyšl 1296 (1661–1695); soubor modelu sha256 ab9ec82be59fad8b"
+  nastaveni: "doladěno od modelu LIT4 na 50 řádcích (sn. 100–170; přepis claude-fable-5-2, většina s jedním nejistým slovem), 20 epoch; na 20 kontrolních řádcích (sn. 180, 200, 220) přesnost znaků 75,6 %, slov 18,8 % (LIT4 72,8 / 11,7, LD 67,7 / 7,8); PERO na řádcích neměřeno spolehlivě"
+  datum: "2026-12-18"
+  snimky: "100–220"
+  stranek: 121
+  radku: 20587
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-pp6-b856c0fc-r1661.tsv); přesnost nízká (slova pod 20 %), hodí se k hledání jmen, ne ke čtení; hranice písařů v rozsahu nezjištěny; text je strojový, nekontrolovaný"

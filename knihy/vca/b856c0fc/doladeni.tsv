@@ -1,0 +1,2 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-18	r1661	100–220	50	20	75.6	72.8			2.8	zapsáno	ocr-pp6-b856c0fc-r1661.tsv	LIT4 (kraken-pp-LIT4)	claude-fable-5-2	přesnost znaků v %, slov 18.8; startovní = LIT4 bez doladění 72.8 / 11.7; LD 67.7; PERO párování nespolehlivé, neměřeno; kontrolní řádky z jiných stran než trénink; jistých jen 3 řádky z 20
