@@ -6,3 +6,18 @@ obsah: "N, Litomyšl a okolí (Benátky, Člupek, Kornice, Kozlov, Lány …); s
 snimku: 448
 url: "https://aron.vychodoceskearchivy.cz/apu/0042c435-fb11-4c74-88c1-b3cf903e16a9"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "lit1300"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "3ff3c604-30d8-4156-9865-217d5d151ae2"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-litomysl-1300.pagexml.zip"
+  snimky: "1–448"
+  stranek: 448
+  radku: 123184
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
