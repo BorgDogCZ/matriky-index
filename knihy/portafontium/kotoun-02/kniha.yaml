@@ -20,3 +20,12 @@ ocr:
   stranek: 187
   radku: 14876
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-kotoun-02-n.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (max_endpoints 3000); skeny 2400 px"
+  model: "pp6-kotoun-02: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na ruce Kotouň 02 N 1713–1734; soubor modelu sha256 62adb29f1df2220f"
+  nastaveni: "doladěno od modelu LIT4 na 64 řádcích (sn. 62, 68, 74, 122, 128; přepis claude-fable-5-2, většina s jedním nejistým slovem), 20 epoch; na 26 kontrolních řádcích (sn. 78, 134, 140) přesnost znaků 86,2 %, slov 45,6 % (LIT4 70,1 / 5,3, LD 65,3 / 6,3); PERO neměřeno"
+  datum: "2026-12-19"
+  snimky: "58–80, 120–143"
+  stranek: 47
+  radku: 3475
+  poznamka: "N 1713–1725 (sn. 58–80) a N 1726–1734 (sn. 120–143); souřadnice v pixelech obrázku 2400 px (viz stranky-pp6-kotoun-02-n.tsv); hranice písařů nezjištěny, měřeno na sn. 78, 134, 140; text je strojový, nekontrolovaný"
