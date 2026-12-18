@@ -21,3 +21,14 @@ ocr:
   stranek: 121
   radku: 31359
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "7797151e-6a1e-44f3-a329-939d23798027"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-chocen-2095-cela.pagexml.zip"
+  snimky: "1–585"
+  stranek: 585
+  radku: 162963
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
