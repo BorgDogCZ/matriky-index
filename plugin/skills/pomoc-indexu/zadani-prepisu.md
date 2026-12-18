@@ -1,9 +1,14 @@
 # Zadání pro agenta, který přepisuje řádky jedné ruky
 
-Šablona pro krok 6 skillu. Claude doplní místa v `<…>` a pošle text jednomu agentovi (model opus, effort high).
-`<PRACE>` je pracovní složka knihy (`~/matriky-ocr/<archiv>/<kniha>`) jako absolutní cesta, `<RUCE>` je
-`<PRACE>/ruce/<ruka>`. Popis knihy a ruky vezmi z `kniha.yaml` a z kontroly hranic (kdo píše, od kdy, jaké formule,
-souvislý text nebo tabulka); agentovi ušetří hádání.
+Šablona pro krok 6 skillu `cteni-knihy` a pro skill `pomoc-indexu`. Claude doplní místa v `<…>` a pošle text
+jednomu agentovi (model opus, effort high, nebo model, který zvolil uživatel). `<PRACE>` je pracovní složka knihy
+(`~/matriky-ocr/<archiv>/<kniha>`) jako absolutní cesta, `<RUCE>` je `<PRACE>/ruce/<ruka>`. Popis knihy a ruky vezmi
+z `kniha.yaml` (v pomoc-indexu z `data/cteni-knihy.json` na webu indexu) a z kontroly hranic (kdo píše, od kdy, jaké
+formule, souvislý text nebo tabulka); agentovi ušetří hádání.
+
+Lehký režim (pomoc-indexu, podklady z formuláře na webu přes `formular.py stahni`): `skeny/` mají jen zmenšené
+strany formuláře, `roky.tsv` chybí a celé zápisy se nevypisují. Ze zadání proto vynech odrážku o `roky.tsv`,
+odstavec „Celé zápisy“ i jeho počet v závěrečné odpovědi a u souborů napiš, že celá strana je zmenšená (poloha řádku na ní: `ram` × `meritko` z `<RUCE>/formular.json`).
 
 ---
 

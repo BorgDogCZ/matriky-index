@@ -8,7 +8,7 @@ Co ještě nefunguje, je označené *připravujeme*.
 Kdo v textu vystupuje:
 
 - **čtenář** – kdokoli, kdo čte nebo přepisuje; účet na GitHubu nepotřebuje;
-- **správce** – správce repozitáře; slučuje příspěvky a spouští učení modelů;
+- **správce** – správce repozitáře; slučuje příspěvky;
 - **prostředník** – malý program u Cloudflare, přes který web posílá formuláře na GitHub (statická stránka sama
   nic zapsat nemůže); jen on zná e-maily čtenářů;
 - **bot** – účet `matriky-index-prepis[bot]`, jehož jménem prostředník zakládá issue a píše komentáře;
@@ -58,7 +58,7 @@ naučí jeho ruku a přečte zbytek knihy. Funguje to u knih z Porta fontium (SO
 | oznámení | prostředník | minuty | nechali-li jste e-mail, přijde zpráva, že je kniha připravená |
 | přepis | čtenář | 1–2 h na ruku | přepíšete 50 řádků na trénink a 20 na kontrolu přímo na stránce; rozpracovaný přepis si pamatuje váš prohlížeč |
 | převzetí | prostředník, workflow | minuty | přepis přijde do issue jako komentář bota; workflow ho ověří a přepsané řádky zapíše do `prepisy-radku.tsv` knihy v pull requestu |
-| učení a čtení | správce, workflow | 1–3 h na ruku, správce ho spouští ručně | model se doladí na každou přepsanou ruku, změří se na kontrolních řádcích a přečte její úseky knihy; výsledek, i „model nevede“, jde do pull requestu |
+| učení a čtení | workflow | 1–3 h na ruku, spustí se samo po převzetí přepisu | model se doladí na každou přepsanou ruku, změří se na kontrolních řádcích a přečte její úseky knihy; výsledek, i „model nevede“, jde do pull requestu |
 | sloučení | správce | dny | po kontrole dat pull request sloučí; issue se zavře |
 | výsledek | workflow, prostředník | minuty | na webu je stránka výsledku (rámeček „Moje knihy“) a strojový text celé knihy; nechali-li jste e-mail, přijde zpráva |
 
@@ -104,7 +104,7 @@ je.
 | prosba | žadatel | | na webu u řádku strojového textu knihy „požádat o přečtení“ (přenese knihu, snímek, stranu a místo řádku), nebo [formulář prosby](https://pe-pan.github.io/matriky-index/cist.html#prosba): kniha z indexu nebo odkaz na portál archivu, snímek, strana, kolikátý zápis shora nebo datum, typ a rok (povinný kvůli lhůtám), co jste už přečetli, krátká poznámka; e-mail nepovinně |
 | zveřejnění | prostředník, bot | sekundy | ověří, že odesílá člověk, tvar a lhůty, a založí issue „Prosba: <archiv>/<kniha> sn. <snímek>“ se štítkem `prosba`; nejvýš 20 proseb denně za celý web |
 | seznam proseb | workflow | při nejbližší aktualizaci webu | prosba se objeví v [seznamu proseb](https://pe-pan.github.io/matriky-index/cist.html#prosby) s odkazem přímo na snímek, kde to archiv dovolí, jinak na knihu |
-| čtení | čtenář | | otevře snímek v archivu, zápis přečte a pošle ho tlačítkem „Přečíst“, tedy formulářem zápisu s číslem prosby; dál jako [vlastní čtení](#poslání-vlastního-čtení) |
+| čtení | čtenář | | otevře snímek v archivu, zápis přečte a pošle ho tlačítkem „Přečíst“, tedy formulářem zápisu s číslem prosby, nebo pull requestem s řádkem `<!-- prosba: <číslo> -->` v popisu (skill `pomoc-indexu`); dál jako [vlastní čtení](#poslání-vlastního-čtení) |
 | oznámení | workflow, prostředník | minuty po sloučení | do prosby přibude komentář a štítek `přečteno`; nechal-li žadatel e-mail, přijde mu zpráva s odkazem na knihu v indexu |
 | uzavření | správce | | prosba zůstává otevřená pro druhé čtení, které by první potvrdilo; zavírá ji správce |
 

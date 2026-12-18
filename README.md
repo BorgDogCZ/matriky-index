@@ -15,6 +15,10 @@ kterých se model naučí číst celou knihu. Nic se neinstaluje a účet nepot�
   formulář „Nové čtení“ v [Issues](../../issues/new/choose), úprava `precteno.tsv` v prohlížeči, nebo bez účtu
   [formulář na webu](https://pe-pan.github.io/matriky-index/cist.html#zapis).
 - **Čtení celé knihy** s Claudem, se skripty nebo jen přepisem řádků: [CTENI-KNIHY.md](CTENI-KNIHY.md).
+- **Plugin pro Claude Code** se skilly `do-indexu` (zápisy přečtené při práci na rodokmenu se skillem
+  [rodokmen](https://github.com/sarsonj/rodokmen-skill) do indexu) a `pomoc-indexu` (zbylé tokeny na prosby
+  o přečtení a přepis řádků písaře, bez instalace): v Claude Code `/plugin marketplace add pe-pan/matriky-index`,
+  pak `/plugin install matriky-index@matriky-index`. Skilly jsou v [plugin/skills/](plugin/skills/).
 - **Otázky a nápady:** [Diskuze](../../discussions).
 
 ## Dokumenty

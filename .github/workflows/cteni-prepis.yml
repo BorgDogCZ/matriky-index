@@ -2,7 +2,8 @@
 # (cist.html) přes prostředníka jako komentář bota s blokem ```tsv, nebo od čtenáře s účtem jako příloha prepis.tsv
 # (nebo zip s ním). Workflow přílohu stáhne z GitHubu, ověří ji jako data proti kostře přípravy (id řádků, účel,
 # sloupce) a přepsané řádky hned zapíše do prepisy-radku.tsv knihy na větvi cteni-<issue> s pull requestem, i když
-# trénink ještě neproběhl. Odpoví komentářem; špatnou přílohu popíše a nic nezapíše.
+# trénink ještě neproběhl, a spustí trénink (cteni-trenink.yml s číslem issue). Odpoví komentářem; špatnou přílohu
+# popíše a nic nezapíše.
 #
 # Komentář i příloha jsou nedůvěryhodné: čte je jen tools/cteni_issue.py (python -I) ze souboru události, nic z nich
 # nejde do příkazů ani se nespouští. Komentář bez přílohy .tsv, .txt nebo .zip workflow přeskočí; komentář s přílohou
@@ -82,7 +83,8 @@ jobs:
             fi
             python -I tools/cteni_issue.py pr "$TMP/stav.json" "$TMP" --issue "$ISSUE" --repo "$REPO"
             cteni_pr
-            printf '\nŘádky jsou v pull requestu #%s; správce ho může sloučit hned. Trénink spustí štítkem `trénovat`.\n' \
+            gh workflow run cteni-trenink.yml --repo "$REPO" --ref main -f issue="$ISSUE"
+            printf '\nŘádky jsou v pull requestu #%s; správce ho může sloučit hned. Trénink se spustil sám (asi 1–3 h na ruku); výsledek přijde sem.\n' \
               "$(cat "$TMP/pr.txt")" >> "$TMP/prepis/komentar.md"
             cteni_stav_uloz
             if [ "$(hodnota hleda)" = 0 ]; then cteni_bez_stitku "hledá čtenáře"; fi

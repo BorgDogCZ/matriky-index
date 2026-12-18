@@ -15,7 +15,7 @@ description: >-
 Skripty jsou v `tools/ocr/` (přehled: `python tools/ocr/ocr.py --help`); návod pro lidi a role (čtenář, Claude,
 počítač, správce) je v [CTENI-KNIHY.md](../../../CTENI-KNIHY.md) – když člověk chce dělat jen část, pošli ho tam.
 Knihu z Porta fontium nebo VČA, ve které chce člověk jen přepsat řádky v prohlížeči, umí celou GitHub (cesta 3:
-stránka https://pe-pan.github.io/matriky-index/cist.html, trénink spouští správce štítkem `trénovat`); pak nic
+stránka https://pe-pan.github.io/matriky-index/cist.html, trénink se spustí sám po převzetí přepisu); pak nic
 nespouštěj, jen ho tam pošli. Skill je spouští a dělá mezi nimi to, co
 stroj sám neudělá: kontrolu hranic písařů a přepis řádků, pokud si je nevzal člověk. Pravidla indexu
 z [AGENTS.md](../../../AGENTS.md) platí i tady (pole `cetl`, věkové hranice, pull request jen se souhlasem).
@@ -136,7 +136,7 @@ Pravidla přepisu (stejná pro člověka i Clauda):
   Řádek s jedním sporným písmenem do tréninku smí.
 
 Claude: jeden pomocný agent (model opus, effort high), jen místní soubory, nejvýš 30 otevřených obrázků, žádní
-další agenti; zadání podle [zadani-prepisu.md](zadani-prepisu.md). Agent si smí zvětšit výřez z celého snímku
+další agenti; zadání podle [zadani-prepisu.md](../../../plugin/skills/pomoc-indexu/zadani-prepisu.md). Agent si smí zvětšit výřez z celého snímku
 (`skeny/`), řádky v `radky/` mají jen 80 px. Effort xhigh se nevyplatí: na 20 kontrolních řádcích Deštného (r4) se
 přepisy s high a xhigh shodly na 95 % znaků a každý se spletl v jiných jménech. Cenu dělá hlavně počet kroků agenta
 (každý znovu čte celý jeho kontext), proto zadání chce obrázky po několika v jednom kroku a rok a měsíc stran

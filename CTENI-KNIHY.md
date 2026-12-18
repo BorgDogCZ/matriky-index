@@ -152,10 +152,14 @@ indexu. Stačí prohlížeč; nic se neinstaluje, účet nepotřebujete a váš 
    pravidel níže. U každého řádku je výřez, tlačítko „Celá strana“ ukáže stranu, ze které řádek je. Rozpracovaný
    přepis si stránka pamatuje v prohlížeči, takže můžete pokračovat jindy.
 3. **Odeslat:** napíšete jméno, jak chcete být uvedeni v indexu, a přepis odešlete. Index ho do pár minut převezme
-   a správce pak spustí učení a čtení zbytku knihy.
+   a hned spustí učení a čtení zbytku knihy.
 4. **Výsledek:** v rámečku „Moje knihy“ na stránce (a e-mailem, pokud jste ho nechali) se dozvíte, jak počítač po
    učení čte: kolik znaků kontrolních řádků přečte správně, srovnání vašeho a jeho čtení a odkaz na celý strojově
    přečtený text knihy, ve kterém jde hledat jména.
+
+Přepsat řádky může i Claude: skill `pomoc-indexu` z pluginu indexu (viz [README](README.md)) stáhne podklady
+písaře z webu, přepíše je pomocným agentem a přepis pošle do issue knihy, nebo ho na stránce tlačítkem „Načíst
+přepis ze souboru“ nahrajete, projdete a odešlete sami.
 
 Kdo má účet na GitHubu, může místo formuláře na webu stáhnout `prepis.html` z komentáře v issue knihy „Čtu:
 <archiv>/<kniha>“, uložit přepis tlačítkem „Uložit prepis.tsv“ a soubor přetáhnout do nového komentáře v témže issue
@@ -196,11 +200,12 @@ formulářem „Čtu knihu“. U knih z Porta fontium a VČA udělá všechno kr
 | příprava | čtenář na webu (VČA, nejvýš 3 knihy denně) nebo správce | „Chci číst tuto knihu“ na webu, nebo štítek `připravit` na issue | GitHub stáhne skeny (přes `tools/scan/slusne.py`; při 403, 429 nebo 503 skončí a napíše to do issue), spustí `ocr.py priprav`, do issue napíše tabulku rukou a na web dá formuláře rukou, které hledají čtenáře; přidá štítek `hledá čtenáře`. Na 300 snímků asi 1–2 h. Knihy z Porta fontium připravuje vždy správce |
 | kontrola hranic | správce | `useky.html` z komentáře | je na hranici úseků opravdu jiná ruka? Opravu hranic workflow zatím neumí (viz níže) |
 | přepis | čtenář | „Odeslat“ ve formuláři na webu, nebo `prepis.tsv` do komentáře | z webu přijde přepis jako komentář bota s blokem ```` ```tsv ````; GitHub ho zkontroluje (jen jako data: sloupce, id řádků z přípravy, účel) a přepsané řádky hned zapíše do `prepisy-radku.tsv` v pull requestu z větve `cteni-<issue>`; odpoví komentářem |
-| trénink | správce | štítek `trénovat` | pro každou ruku s přepisem `ocr.py dokonci` (asi 1–3 h na ruku), ruce „bez tréninku“ přečte startovní model; výsledek, i „model nevede“, přidá do pull requestu a napíše do issue. Až má výsledek každá ruka k doladění, dostane pull request `Closes #<issue>` |
+| trénink | GitHub | sám po převzetí přepisu; znovu štítkem `trénovat` | pro každou ruku s přepisem `ocr.py dokonci` (asi 1–3 h na ruku), ruce „bez tréninku“ přečte startovní model; výsledek, i „model nevede“, přidá do pull requestu a napíše do issue. Až má výsledek každá ruka k doladění, dostane pull request `Closes #<issue>` |
 | sloučení | správce | pull request | kontrola dat je v komentáři pull requestu jako u ostatních; přepis jde sloučit i před tréninkem. Po sloučení dostanou čtenáři e-mail (nechali-li ho) a na webu je stránka výsledku |
 
 Štítky `připravit` a `trénovat` smí dávat jen člověk s právem zápisu (a `připravit` bot prostředníka); workflow je
-po doběhnutí sundá, takže jdou dát znovu (`trénovat` jen tehdy, když trénink neběží). Oba kroky jdou spustit i ručně
+po doběhnutí sundá, takže jdou dát znovu. Trénink, který přijde během jiného tréninku téže knihy, počká, až ten
+doběhne. Oba kroky jdou spustit i ručně
 v Actions s číslem issue. Formulář na webu odesílá přes prostředníka u Cloudflare, protože statická stránka sama do
 repozitáře psát nemůže; jeho nastavení je v [tools/cteni_relay/README.md](tools/cteni_relay/README.md). E-mail
 čtenáře zůstává jen u prostředníka a po odeslání zprávy se smaže.

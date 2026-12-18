@@ -1,0 +1,14 @@
+{
+  "name": "matriky-index",
+  "owner": {
+    "name": "Petr Panuška"
+  },
+  "description": "Skilly indexu přečtených matrik (pe-pan/matriky-index).",
+  "plugins": [
+    {
+      "name": "matriky-index",
+      "source": "./plugin",
+      "description": "Přečtené zápisy z rodokmenu do indexu matrik a pomoc indexu zbylými tokeny (prosby o přečtení, přepis řádků pro doladění modelu)."
+    }
+  ]
+}

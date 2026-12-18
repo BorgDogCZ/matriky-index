@@ -1,12 +1,15 @@
-# Cesta 3 v CTENI-KNIHY.md, krok 4: správce dá issue „Čtu: <archiv>/<kniha>“ štítek „trénovat“ (nebo spustí workflow
-# ručně s číslem issue). Pro každou ruku s převzatým přepisem spustí ocr.py dokonci (trénink 20 epoch, kontrola
-# přesnosti, čtení úseků, zápis do indexu); ruce s doporučením „bez tréninku“ přečte startovním modelem. Výsledek, i
-# „model nevede“ (jen řádek v doladeni.tsv), jde na větev cteni-<issue> do pull requestu; když má výsledek každá
-# ruka k doladění, dostane pull request „Closes #<issue>“.
+# Cesta 3 v CTENI-KNIHY.md, krok 4: spouští ho cteni-prepis.yml sám, když převezme přepis ruky (workflow_dispatch
+# s číslem issue), nebo správce štítkem „trénovat“ na issue „Čtu: <archiv>/<kniha>“ či ručně. Pro každou ruku
+# s převzatým přepisem spustí ocr.py dokonci (trénink 20 epoch, kontrola přesnosti, čtení úseků, zápis do indexu);
+# ruce s doporučením „bez tréninku“ přečte startovním modelem. Výsledek, i „model nevede“ (jen řádek v
+# doladeni.tsv), jde na větev cteni-<issue> do pull requestu; když má výsledek každá ruka k doladění, dostane pull
+# request „Closes #<issue>“.
 #
 # Ruce běží po jedné (každá ve vlastním jobu s limitem 6 h), aby se jejich zápisy do kniha.yaml a doladeni.tsv
-# nepřekrývaly; štítek proto znovu nedávejte, dokud trénink běží. Pracovní složka je artefakt prace-<issue> z přípravy (90 dní); přepis se stáhne znovu z přílohy, kterou
-# převzal cteni-prepis.yml, a ověří se podle otisku uloženého ve stavu.
+# nepřekrývaly. Běhy téhož issue jdou za sebou (concurrency celého workflow), takže další přepis nebo štítek během
+# tréninku počká a jeho plán uvidí, co předchozí běh už natrénoval. Pracovní složka je artefakt prace-<issue>
+# z přípravy (90 dní); přepis se stáhne znovu z přílohy, kterou převzal cteni-prepis.yml, a ověří se podle otisku
+# uloženého ve stavu.
 name: Čtení knihy – trénink
 on:
   issues:
@@ -22,6 +25,9 @@ permissions:
   issues: write
   pull-requests: write
   actions: write
+concurrency:
+  group: cteni-trenink-${{ github.event.issue.number || inputs.issue }}-${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'trénovat' }}
+  cancel-in-progress: false
 env:
   REPO: ${{ github.repository }}
   ISSUE: ${{ github.event.issue.number || inputs.issue }}
@@ -32,9 +38,6 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.label.name == 'trénovat' && github.event.issue.state == 'open' && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
-    concurrency:
-      group: cteni-trenink-${{ github.event.issue.number || inputs.issue }}
-      cancel-in-progress: false
     outputs:
       plan: ${{ steps.plan.outputs.plan }}
       pocet: ${{ steps.plan.outputs.pocet }}
@@ -56,7 +59,8 @@ jobs:
           ODKAZ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           . tools/cteni_gh.sh
-          if ! cteni_opravneni "$KDO"; then
+          # workflow_dispatch smí spustit jen kdo má právo zápisu (nebo cteni-prepis.yml); štítek i triage
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && ! cteni_opravneni "$KDO"; then
             echo "štítek trénovat dal uživatel bez práva zápisu, nic se nedělá"
             cteni_bez_stitku trénovat
             exit 1

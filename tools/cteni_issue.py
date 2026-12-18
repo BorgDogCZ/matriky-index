@@ -504,8 +504,8 @@ def cmd_priprava(a):
     if malo:
         t += [f"Ruce {', '.join(malo)} mají málo řádků na doladění; zůstanou PERO a TužceOCR.", ""]
     t += [f"- {u}" for u in upozorneni] + ([""] if upozorneni else [])
-    t.append("**Správce:** zkontrolujte prosím hranice písařů v `useky.html`. Až bude přepis v issue, dejte štítek "
-             "`trénovat`" + (" (ruce bez přepisu přečte i bez něj)." if bez else "."))
+    t.append("**Správce:** zkontrolujte prosím hranice písařů v `useky.html`. Trénink se spustí sám, jakmile index "
+             "převezme přepis ruky; ručně ho spustí štítek `trénovat`" + (" (ruce bez přepisu přečte i bez něj)." if bez else "."))
     pis(out / "komentar.md", "\n".join(t) + "\n")
     vystup(hleda="1" if hleda else "0")
     return 0

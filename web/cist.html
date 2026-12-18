@@ -482,6 +482,8 @@ async function prepis(id, ruka) {
       <div id="ts" style="margin:10px 0"></div>
       <button id="poslat">Odeslat přepis</button>
       <button class="ghost" id="soubor">Uložit přepis do souboru</button>
+      <button class="ghost" id="nacist">Načíst přepis ze souboru</button>
+      <input type="file" id="nacistSoubor" accept=".tsv,.txt" hidden>
       <div id="vysledek" aria-live="polite"></div></div>`;
 
   const radky = [...app.querySelectorAll(".radek")];
@@ -566,6 +568,31 @@ async function prepis(id, ruka) {
     return out;
   };
   const vysl = document.getElementById("vysledek");
+  // prepis.tsv uložený dřív, nebo přepis Clauda (skill pomoc-indexu) k projití a odeslání; řádky se párují podle id
+  document.getElementById("nacist").onclick = () => document.getElementById("nacistSoubor").click();
+  document.getElementById("nacistSoubor").onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const [hlava, ...zbytek] = (await f.text()).replace(/\r/g, "").split("\n").filter(Boolean).map(r => r.split("\t"));
+    const sl = n => hlava.indexOf(n);
+    const podleId = new Map(zbytek.map(r => [r[sl("radek")], r]));
+    let n = 0;
+    for (const el of radky) {
+      const x = F.radky[+el.dataset.i], r = podleId.get(x.id);
+      if (sl("radek") < 0 || sl("text") < 0 || !r) continue;
+      const pozn = r[sl("poznamka")] || "", navrh = pozn.startsWith("návrh:");
+      el.querySelector(".t").value = r[sl("text")] || "";
+      el.querySelector(".n").checked = r[sl("jistota")] === "nejistá";
+      el.querySelector(".v").checked = r[sl("vyradit")] === "ano";
+      el.querySelector(".p").value = navrh ? "" : pozn;
+      if (el.querySelector(".k")) el.querySelector(".k").checked = !navrh;
+      if (cisty(r[sl("text")])) n++;
+    }
+    e.target.value = "";
+    uloz();
+    vysl.innerHTML = n ? `<div class="zprava">Načteno ${n} přepsaných řádků ze souboru. Projděte je prosím s obrázky a pak přepis odešlete.</div>`
+      : `<div class="zprava chyba">V souboru není žádný přepsaný řádek tohoto písaře (sloupce radek a text, id jako 0018L_01).</div>`;
+  };
   document.getElementById("soubor").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([tsv()], { type: "text/tab-separated-values" }));
@@ -635,7 +662,7 @@ async function vysledek(id, ruka) {
   const p = v.presnost || {};
   let text;
   if (!hotovo) text = `<p>Děkujeme! Váš přepis (${num(v.trenink)} řádků na učení, ${num(v.kontrola)} kontrolních) je v indexu.
-    Teď čeká, až správce spustí učení počítače; to trvá jednu až tři hodiny. Pak se tu ukáže, jak počítač čte.</p>`;
+    Počítač se z něj teď učí; to trvá jednu až tři hodiny. Pak se tu ukáže, jak čte.</p>`;
   else if (v.stav === "nevede") text = `<p>Děkujeme! Počítač se z vašeho přepisu učil, ale tohoto písaře čte pořád hůř
     nebo stejně jako jiné nástroje, proto jeho čtení do indexu nedáváme. Váš přepis v indexu zůstává a poslouží, až bude
     lepší výchozí model.</p>`;

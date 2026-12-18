@@ -1,13 +1,15 @@
-# Prosba o přečtení (JAK-TO-FUNGUJE.md): správce sloučil pull request se zápisem k prosbě (větev cteni-issue-<n>
-# z formuláře zápisu na webu, popis s <!-- prosba: N --> z tools/z_issue.py). Workflow napíše do prosby komentář,
-# dá jí štítek „přečteno“ a řekne prostředníkovi (tools/cteni_relay), ať pošle žadateli e-mail, pokud ho nechal.
-# Prosba zůstává otevřená pro další čtení; zavírá ji správce.
+# Prosba o přečtení (JAK-TO-FUNGUJE.md): správce sloučil pull request se zápisem k prosbě, jehož popis má řádek
+# <!-- prosba: N --> – z formuláře zápisu na webu (větev cteni-issue-<n>, tools/z_issue.py), nebo pull request
+# z forku (skill pomoc-indexu, ruční čtení). Workflow napíše do prosby komentář, dá jí štítek „přečteno“ a řekne
+# prostředníkovi (tools/cteni_relay), ať pošle žadateli e-mail, pokud ho nechal. Prosba zůstává otevřená pro další
+# čtení; zavírá ji správce.
 #
-# Popis pull requestu čte jen tools/cteni_issue.py (python -I) ze souboru události; do příkazů jde jen číslo prosby,
-# ověřené jako číslice a jako issue se štítkem „prosba“.
+# pull_request_target, aby token směl psát do issue i u pull requestu z forku. Kód pull requestu se nikdy
+# nestahuje (checkout main) a popis čte jen tools/cteni_issue.py (python -I) ze souboru události; do příkazů jde jen
+# číslo prosby, ověřené jako číslice a jako issue se štítkem „prosba“.
 name: Prosba – přečteno
 on:
-  pull_request:
+  pull_request_target:
     types: [closed]
 permissions:
   contents: read
@@ -15,8 +17,7 @@ permissions:
 jobs:
   prosba:
     if: >-
-      github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'cteni-issue-') &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event.pull_request.merged && contains(github.event.pull_request.body, '<!-- prosba: ')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,0 +1,400 @@
+"""Zápisy přečtené při práci na rodokmenu (skill rodokmen, sarsonj/rodokmen-skill) do indexu matrik.
+
+    python -I z_rodokmenu.py modely <projekt>                     kterými modely a efforty se v projektu četlo
+    python -I z_rodokmenu.py navrh <projekt> --jmeno "Jan Novák" --model claude-opus-5-5/high
+                                                                  pracovni/do-indexu/zapisy.jsonl k doplnění
+    python -I z_rodokmenu.py zapis <projekt> --index <klon indexu>   doplněné zápisy do precteno.tsv v klonu
+    python -I z_rodokmenu.py formular <projekt>                   totéž jako text do formuláře „Nové čtení“
+
+Z projektu čte jen data/zaznamy.json (svazek, snímek, druh, datum, cetl), data/svazky.json (odkaz na knihu) a z
+data/prepisy.json doslovný přepis `orig`. Nikdy nečte osoby.py, překlad `cs` ani `shrnuti`: to jsou závěry a
+výklady rodokmenu a do veřejného indexu nepatří. Zápisy mladší než 100 let (narození) nebo 75 let (sňatky, úmrtí)
+vynechá. Pole obec, osoby, ostatni a jistota doplní Claude jen z doslovného textu (SKILL.md, krok 3).
+Stav (co už odešlo) je v <projekt>/pracovni/do-indexu/odeslano.json. Stačí standardní knihovna Pythonu.
+"""
+import argparse
+import collections
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.request
+from pathlib import Path
+
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")   # konzole Windows neumí češtinu v cp1252
+
+WEB = os.environ.get("MATRIKY_WEB", "https://pe-pan.github.io/matriky-index").rstrip("/")
+HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
+LHUTA = {"N": 100, "O": 75, "Z": 75}   # jako tools/kontrola.py indexu (rok zápisu proti letošku)
+JISTOTA = ("vysoká", "střední", "nízká")
+MODEL = re.compile(r"^[a-z][a-z0-9.-]+/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d+)$")
+
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+# Stejné vzory jako PORTALY v tools/z_issue.py indexu: (archiv, vzor odkazu, složka z id, kanonická url).
+PORTALY = [
+    ("soapraha", re.compile(r"ebadatelna\.soapraha\.cz/(?:d/|pages/MatrikaPage/matrikaId/)(\d+)"),
+     lambda i: i, "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/{}"),
+    ("mza", re.compile(r"mza\.cz/actapublica/matrika/detail/(\d+)"),
+     lambda i: i, "https://www.mza.cz/actapublica/matrika/detail/{}"),
+    ("familysearch", re.compile(r"familysearch\.org/(?:[a-z]{2}/)?search/film/(\d{6,9})"),
+     lambda i: i.zfill(9), "https://www.familysearch.org/search/film/{}"),
+    ("portafontium", re.compile(r"portafontium\.eu/register/(soap-pn/[a-z0-9]+(?:-[a-z0-9]+)*)(?=[/?#]|$)"),
+     lambda i: i.split("/")[1], "https://www.portafontium.eu/register/{}"),
+    ("soatrebon", re.compile(r"digi\.ceskearchivy\.cz/(\d+)(?=[/?#]|$)"),
+     lambda i: i, "https://digi.ceskearchivy.cz/{}"),
+    ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/apu/({UUID})", re.I),
+     lambda i: i[:8].lower(), "https://aron.vychodoceskearchivy.cz/apu/{}"),
+    ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/)({UUID})", re.I),
+     lambda i: i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
+    ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
+     lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
+]
+MESICE = {m: i for i, ms in enumerate(
+    [("ledna", "leden", "januar", "jan"), ("února", "unora", "únor", "februar", "feb"), ("března", "brezna", "březen", "marz", "mar"),
+     ("dubna", "duben", "april", "apr"), ("května", "kvetna", "květen", "mai", "may"), ("června", "cervna", "červen", "juni", "jun"),
+     ("července", "cervence", "červenec", "juli", "jul"), ("srpna", "srpen", "august", "aug"),
+     ("září", "zari", "september", "sep"), ("října", "rijna", "říjen", "oktober", "okt", "oct"),
+     ("listopadu", "listopad", "november", "nov"), ("prosince", "prosinec", "dezember", "dec")], 1) for m in ms}
+
+
+def id_z_odkazu(text):
+    for archiv, vzor, slozka, url in PORTALY:
+        if m := vzor.search(text or ""):
+            ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
+            return archiv, ident, slozka(m[1]), url.format(ident)
+    return None
+
+
+def stahni_json(cesta):
+    req = urllib.request.Request(f"{WEB}/{cesta}", headers={"User-Agent": "matriky-index z_rodokmenu.py"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def knihy_indexu(klon=None):
+    """{(archiv, id na portálu): složka} knih indexu: z klonu (kniha.yaml), jinak z data/knihy.json webu."""
+    znamo = {}
+    if klon:
+        for ky in Path(klon, "knihy").glob("*/*/kniha.yaml"):
+            m = re.search(r"(?m)^url:\s*['\"]?(\S+?)['\"]?\s*$", ky.read_text(encoding="utf-8"))
+            if m and (z := id_z_odkazu(m[1])) and z[0] == ky.parent.parent.name:
+                znamo.setdefault((z[0], z[1]), ky.parent.name)
+        return znamo
+    for k in stahni_json("data/knihy.json"):
+        if (z := id_z_odkazu(k.get("url"))) and z[0] == k.get("archiv"):
+            znamo.setdefault((z[0], z[1]), k.get("kniha"))
+    return znamo
+
+
+def nacti(projekt, jmeno, vychozi):
+    p = Path(projekt, "data", jmeno)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else vychozi
+
+
+def text_z_orig(orig):
+    """Doslovný přepis rodokmenu (`orig`) na sloupec text indexu: bez názvů sloupců [Datum], nejisté (?) → [?],
+    nečitelné […] → …, každý řádek přepisu (u tabulky buňka) končí |."""
+    radky = []
+    for r in (orig or "").replace("\r", "").split("\n"):
+        r = re.sub(r"\[(?:…|\.\.\.)\]", "…", r)
+        r = re.sub(r"^\s*\[[^\]?…]{1,60}\]\s*:?\s*", "", r)   # [Otec] na začátku řádku je název sloupce
+        r = re.sub(r"\s*\(\?\)", "[?]", r)
+        r = " ".join(r.replace("|", "/").replace("\t", " ").split())
+        if r:
+            radky.append(r)
+    return "|".join(radky)
+
+
+def datum_iso(text):
+    t = (text or "").lower()
+    if m := re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(1\d{3})", t):
+        d, mes, rok = int(m[1]), int(m[2]), m[3]
+        return f"{rok}-{mes:02d}-{d:02d}" if 1 <= mes <= 12 and 1 <= d <= 31 else rok
+    if m := re.search(r"(?:(\d{1,2})\.\s*)?([a-záčďéěíňóřšťúůýž]+)\s+(1\d{3})", t):
+        if m[2] in MESICE:
+            return f"{m[3]}-{MESICE[m[2]]:02d}" + (f"-{int(m[1]):02d}" if m[1] and 1 <= int(m[1]) <= 31 else "")
+    roky = re.findall(r"(?<!\d)(1\d{3})(?!\d)", t)
+    return ("~" if "~" in t or "kolem" in t else "") + roky[-1] if roky else ""
+
+
+def snimek_a_poznamka(snimek):
+    s = str(snimek or "").strip()
+    m = re.match(r"^0*(\d+)\s*([LR])?(?![A-Za-z0-9])\s*[,;]?\s*(.*)$", s)
+    if not m:
+        return "", s
+    return m[1] + (m[2] or ""), m[3].strip(" ()")
+
+
+def ctenar(cetl):
+    """Čtenář jako ho bere index: jméno před „ + “ (bez jména model), bez data a poznámek v závorce. Řádek téhož
+    zápisu od téhož čtenáře je pro index duplicita (i z tools/sdileni.py skillu rodokmen)."""
+    s = re.sub(r"\([^)]*\)|\d{4}-\d{2}-\d{2}|,?\s*ověřil.*$", " ", cetl or "")
+    return " ".join((s.split(" + ")[0] if " + " in s else s).lower().split())
+
+
+def data_cteni(projekt):
+    """{klíč zápisu: datum, kdy přibyl do zaznamy.json} podle historie gitu projektu (je-li v gitu)."""
+    try:
+        log = subprocess.run(["git", "-C", str(projekt), "log", "--reverse", "-p", "--format=@@%ad", "--date=short",
+                              "--", "data/zaznamy.json"], capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    data, den = {}, None
+    for r in log.splitlines():
+        if r.startswith("@@"):
+            den = r[2:].strip()
+        elif r.startswith("+") and den:
+            for k in re.findall(r'"klic"\s*:\s*"([^"]+)"', r):
+                data.setdefault(k, den)
+    return data
+
+
+def stav_cesta(projekt):
+    return Path(projekt, "pracovni", "do-indexu")
+
+
+def odeslano(projekt):
+    p = stav_cesta(projekt) / "odeslano.json"
+    return set(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else set()
+
+
+def cmd_modely(a):
+    """Model a effort z historie sezení Claude Code ve složce projektu (~/.claude/projects/<cesta>/*.jsonl)."""
+    slozka = re.sub(r"[^A-Za-z0-9]", "-", str(Path(a.projekt).resolve()))
+    koren = Path.home() / ".claude" / "projects"
+    kandidati = [d for d in koren.glob("*") if d.name.lower() == slozka.lower() or d.name.lower().startswith(slozka.lower() + "-")]
+    pocty, dny = collections.Counter(), collections.defaultdict(set)
+    for d in kandidati:
+        for f in d.rglob("*.jsonl"):
+            effort = ""
+            for r in f.open(encoding="utf-8", errors="replace"):
+                if m := re.search(r'"effort"\s*:\s*"(\w+)"', r):
+                    effort = m[1]
+                if '"type":"assistant"' in r.replace(" ", "") and (m := re.search(r'"model"\s*:\s*"(claude-[a-z0-9.-]+)"', r)):
+                    k = re.sub(r"-20\d{6}$", "", m[1]) + "/" + (effort or "?")
+                    pocty[k] += 1
+                    if t := re.search(r'"timestamp"\s*:\s*"(\d{4}-\d{2}-\d{2})', r):
+                        dny[k].add(t[1])
+    if not pocty:
+        print(f"V {koren} jsem k projektu nenašel záznamy sezení; zeptej se uživatele, kterým modelem a effortem četl.")
+        return 0
+    print("Odpovědi modelů v sezeních projektu (model/effort: počet, dny):")
+    for k, n in pocty.most_common():
+        print(f"  {k}: {n}, {min(dny[k], default='?')} – {max(dny[k], default='?')}")
+    print("Effort „?“ = v záznamu sezení chybí. Čtecí pomocníci (subagenti) mají vlastní soubory ve složce subagents/.")
+    return 0
+
+
+def cmd_navrh(a):
+    if not MODEL.match(a.model):
+        sys.exit("--model jako id/effort, např. claude-opus-5-5/high (index chce vědět, čím se četlo)")
+    zaznamy, svazky, prepisy = nacti(a.projekt, "zaznamy.json", []), nacti(a.projekt, "svazky.json", {}), \
+        nacti(a.projekt, "prepisy.json", {})
+    znamo, hotove, kdy = knihy_indexu(a.index), odeslano(a.projekt), data_cteni(a.projekt)
+    letos = datetime.date.today().year
+    cesta = stav_cesta(a.projekt) / "zapisy.jsonl"
+    rozpracovane = {}
+    if cesta.exists():
+        rozpracovane = {d["klic"]: d for d in (json.loads(r) for r in cesta.read_text(encoding="utf-8").splitlines() if r.strip())}
+    vynechane, vystup, nove_knihy = collections.Counter(), [], {}
+    for z in zaznamy:
+        klic = z.get("klic")
+        if not klic or klic in hotove:
+            vynechane["už odeslané" if klic in hotove else "bez klíče"] += 1
+            continue
+        if klic in rozpracovane:
+            vystup.append(rozpracovane[klic])
+            continue
+        typ = z.get("druh")
+        if typ not in LHUTA:
+            vynechane[f"druh {typ or '?'} (index z rodokmenu bere N, O, Z)"] += 1
+            continue
+        orig = (prepisy.get(klic) or {}).get("orig")
+        if not orig:
+            vynechane["bez doslovného přepisu (orig)"] += 1
+            continue
+        sv = svazky.get(z.get("svazek")) or {}
+        odkaz = id_z_odkazu(sv.get("url"))
+        if not odkaz:
+            vynechane["kniha z archivu, který index nerozpozná"] += 1
+            continue
+        archiv, ident, slozka, url = odkaz
+        kniha = znamo.get((archiv, ident), slozka)
+        datum = datum_iso(z.get("datum"))
+        rok = int(re.findall(r"1\d{3}", datum)[-1]) if datum else None
+        if rok is None or rok > letos - LHUTA[typ]:
+            vynechane["mladší než lhůta nebo bez roku" if rok else "datum bez roku"] += 1
+            continue
+        snimek, pozn = snimek_a_poznamka(z.get("snimek"))
+        if not snimek:
+            vynechane["bez čísla snímku"] += 1
+            continue
+        if (archiv, ident) not in znamo:
+            nove_knihy[f"{archiv}/{kniha}"] = {"archiv": archiv, "kniha": kniha, "url": url,
+                                               "nazev": " ".join(str(sv.get("svazek") or "").split())[:200],
+                                               "roky": sv.get("roky") or {}}
+        den = kdy.get(klic)
+        vlastni = str(z.get("cetl") or "").strip()   # model/effort a datum, zapsané při čtení (rodokmen ≥ s polem cetl)
+        if re.match(r"^[a-z][a-z0-9.-]+/\w+ \d{4}-\d{2}-\d{2}$", vlastni):
+            cetl = f"{a.jmeno + ' + ' if a.jmeno else ''}{vlastni}"
+        else:
+            cetl = f"{a.jmeno + ' + ' if a.jmeno else ''}{a.model} " + (
+                den if den else f"{datetime.date.today().isoformat()} (z rodokmenu, datum čtení neznámé)")
+        vystup.append({"klic": klic, "archiv": archiv, "kniha": kniha, "snimek": snimek, "datum": datum, "typ": typ,
+                       "obec": "", "osoby": "", "ostatni": pozn, "jistota": "", "cetl": cetl, "text": text_z_orig(orig),
+                       "_orig": orig})
+    cesta.parent.mkdir(parents=True, exist_ok=True)
+    cesta.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in vystup), encoding="utf-8")
+    (cesta.parent / "nove_knihy.json").write_text(json.dumps(nove_knihy, ensure_ascii=False, indent=1), encoding="utf-8")
+    chybi = sum(1 for d in vystup if not (d.get("osoby") and d.get("jistota")))
+    print(f"{cesta}: {len(vystup)} zápisů, z toho {chybi} k doplnění (obec, osoby, ostatni, jistota jen z textu)")
+    for duvod, n in vynechane.most_common():
+        print(f"  vynecháno {n}: {duvod}")
+    if nove_knihy:
+        print(f"  nové knihy v indexu ({len(nove_knihy)}): {', '.join(sorted(nove_knihy))} (nove_knihy.json)")
+    return 0
+
+
+def pripravene(projekt):
+    cesta = stav_cesta(projekt) / "zapisy.jsonl"
+    if not cesta.exists():
+        sys.exit("nejdřív z_rodokmenu.py navrh")
+    zapisy = [json.loads(r) for r in cesta.read_text(encoding="utf-8").splitlines() if r.strip()]
+    hotove, chyby = [], []
+    for d in zapisy:
+        if not (d.get("osoby") and d.get("jistota")):
+            continue   # nedoplněné zůstanou v souboru na příště
+        if d["jistota"].split(" ")[0] not in JISTOTA:
+            chyby.append(f"{d['klic']}: jistota {d['jistota']!r}")
+        elif "|" in "".join(d.get(k, "") for k in ("obec", "osoby", "ostatni")):
+            chyby.append(f"{d['klic']}: znak | patří jen do textu")
+        else:
+            hotove.append(d)
+    for c in chyby:
+        print("chyba:", c)
+    return zapisy, hotove
+
+
+def radek(d):
+    return "\t".join(" ".join(str(d.get(s) or "").split()) for s in HLAVICKA)
+
+
+def cmd_zapis(a):
+    _, hotove = pripravene(a.projekt)
+    klon = Path(a.index)
+    if not (klon / "tools" / "kontrola.py").exists():
+        sys.exit(f"{klon} není klon indexu matrik")
+    nove_knihy = json.loads((stav_cesta(a.projekt) / "nove_knihy.json").read_text(encoding="utf-8"))
+    pridano, stejne, knihy = [], 0, set()
+    for d in hotove:
+        slozka = klon / "knihy" / d["archiv"] / d["kniha"]
+        ky = slozka / "kniha.yaml"
+        if not ky.exists():
+            k = nove_knihy.get(f"{d['archiv']}/{d['kniha']}")
+            if not k:
+                print(f"{d['klic']}: kniha {d['archiv']}/{d['kniha']} v klonu není a navrh ji nezná; spusť navrh znovu s --index")
+                continue
+            slozka.mkdir(parents=True, exist_ok=True)
+            roky = sorted(set(re.findall(r"1\d{3}", " ".join(map(str, (k.get("roky") or {}).values())) or k["nazev"])))
+            pole = {"archiv": k["archiv"], "kniha": k["kniha"], "nazev": k["nazev"] or k["kniha"],
+                    "roky": f"{roky[0]}–{roky[-1]}" if len(roky) > 1 else (roky[0] if roky else ""), "url": k["url"],
+                    "obsah": "snímek = číslo snímku na portálu",
+                    "poznamka": "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"}
+            ky.write_text("".join(f"{p}: {json.dumps(h, ensure_ascii=False)}\n" for p, h in pole.items() if h),
+                          encoding="utf-8")
+        tsv = slozka / "precteno.tsv"
+        with open(tsv, encoding="utf-8", newline="") if tsv.exists() else open(os.devnull, encoding="utf-8") as f:
+            obsah = f.read()
+        radky = obsah.splitlines()
+        if any(r.split("\t")[:3] == [d["snimek"], d["datum"], d["typ"]] and len(r.split("\t")) > 7
+               and ctenar(r.split("\t")[7]) == ctenar(d["cetl"]) for r in radky[1:]):
+            stejne += 1
+            pridano.append(d["klic"])   # už v indexu od téhož čtenáře: odeslané
+            continue
+        # existující řádky zůstanou znak po znaku stejné; jen hlavičce bez sloupce text se text připíše
+        if not obsah:
+            obsah = "\t".join(HLAVICKA) + "\n"
+        elif radky[0].rstrip("\r").split("\t")[-1] == "odkaz":
+            konec = len(radky[0].rstrip("\r"))
+            obsah = obsah[:konec] + "\ttext" + obsah[konec:]
+        konec_radku = "\r\n" if "\r\n" in obsah else "\n"
+        if not obsah.endswith("\n"):
+            obsah += konec_radku
+        with open(tsv, "w", encoding="utf-8", newline="") as f:
+            f.write(obsah + radek(d) + konec_radku)
+        pridano.append(d["klic"])
+        knihy.add(f"{d['archiv']}/{d['kniha']}")
+    (stav_cesta(a.projekt) / "k_odeslani.json").write_text(json.dumps(pridano, ensure_ascii=False), encoding="utf-8")
+    print(f"Do klonu {klon}: {len(pridano) - stejne} nových řádků v {len(knihy)} knihách ({', '.join(sorted(knihy))}); "
+          f"{stejne} už v indexu od téhož čtenáře. Dál: python tools/kontrola.py --zmeny upstream/main, commit, pull "
+          f"request; po odeslání z_rodokmenu.py hotovo {a.projekt}")
+    return 0
+
+
+def cmd_hotovo(a):
+    k = stav_cesta(a.projekt) / "k_odeslani.json"
+    if not k.exists():
+        sys.exit("není co označit (nejdřív zapis nebo formular)")
+    hotove = odeslano(a.projekt) | set(json.loads(k.read_text(encoding="utf-8")))
+    (stav_cesta(a.projekt) / "odeslano.json").write_text(json.dumps(sorted(hotove), ensure_ascii=False), encoding="utf-8")
+    zapisy = stav_cesta(a.projekt) / "zapisy.jsonl"
+    zbyle = [r for r in zapisy.read_text(encoding="utf-8").splitlines() if r.strip() and json.loads(r)["klic"] not in hotove]
+    zapisy.write_text("".join(r + "\n" for r in zbyle), encoding="utf-8")
+    k.unlink()
+    print(f"Odesláno celkem {len(hotove)} zápisů; v zapisy.jsonl zůstává {len(zbyle)} nedoplněných.")
+    return 0
+
+
+def cmd_formular(a):
+    _, hotove = pripravene(a.projekt)
+    nove_knihy = json.loads((stav_cesta(a.projekt) / "nove_knihy.json").read_text(encoding="utf-8"))
+    po_knihach = collections.defaultdict(list)
+    for d in hotove:
+        po_knihach[f"{d['archiv']}/{d['kniha']}"].append(d)
+    cetl = {d["cetl"] for d in hotove}
+    if len(cetl) > 1:
+        print(f"pozor: formulář má jedno pole „Kdo a čím četl“, zápisy mají {len(cetl)} různých; pošli je po skupinách")
+    casti = []
+    for k, zapisy in sorted(po_knihach.items()):
+        n = nove_knihy.get(k)
+        casti.append(f"{n['url']} {n['nazev']}" if n else k)
+        casti += ["\t".join(" ".join(str(d.get(s) or "").split())
+                            for s in ("snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "text"))
+                  for d in zapisy]
+    cil = stav_cesta(a.projekt) / "nove_cteni.txt"
+    cil.write_text("\n".join(casti) + "\n", encoding="utf-8")
+    (stav_cesta(a.projekt) / "k_odeslani.json").write_text(json.dumps([d["klic"] for d in hotove]), encoding="utf-8")
+    print(f"{cil}: {len(hotove)} zápisů z {len(po_knihach)} knih pro pole „Knihy a zápisy“; „Kdo a čím četl“: "
+          f"{'; '.join(sorted(cetl))}\nFormulář: https://github.com/pe-pan/matriky-index/issues/new?template=nove-cteni.yml "
+          f"(po odeslání z_rodokmenu.py hotovo)")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="prikaz", required=True)
+    for jmeno, f in (("modely", cmd_modely), ("navrh", cmd_navrh), ("zapis", cmd_zapis), ("formular", cmd_formular),
+                     ("hotovo", cmd_hotovo)):
+        p = sub.add_parser(jmeno)
+        p.add_argument("projekt", help="složka projektu rodokmenu (ta s data/zaznamy.json)")
+        p.set_defaults(f=f)
+        if jmeno == "navrh":
+            p.add_argument("--jmeno", default="", help="jak uvést čtenáře v cetl; prázdné = jen model a datum")
+            p.add_argument("--model", required=True, help="čím se četlo: id modelu/effort, např. claude-opus-5-5/high")
+            p.add_argument("--index", help="klon indexu (jinak se knihy hledají v data/knihy.json na webu)")
+        if jmeno == "zapis":
+            p.add_argument("--index", required=True, help="klon (fork) indexu matrik")
+    a = ap.parse_args()
+    if not Path(a.projekt, "data").is_dir():
+        sys.exit(f"{a.projekt}: chybí složka data/ projektu rodokmenu")
+    return a.f(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

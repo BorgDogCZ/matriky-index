@@ -109,5 +109,5 @@ Bez tohoto kroku se e-maily neposílají; formulář se na ně ptá dál a adres
    V repozitáři vznikne issue „Čtu: vca/…“ od bota se štítkem `připravit` a spustí se příprava.
 2. Po přípravě je kniha v kroku 2; přepis odeslaný z formuláře se objeví jako komentář bota a do pár minut ho
    převezme `cteni-prepis.yml` (pull request z větve `cteni-<issue>`).
-3. Správce dá štítek `trénovat`; po sloučení pull requestu přijde čtenáři e-mail (je-li nastavený) a na webu je
+3. Trénink se spustí sám (štítkem `trénovat` znovu); po sloučení pull requestu přijde čtenáři e-mail (je-li nastavený) a na webu je
    stránka výsledku (`cist.html#vysledek/<archiv>/<kniha>/<ruka>`).
