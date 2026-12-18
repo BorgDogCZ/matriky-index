@@ -37,9 +37,10 @@ def bez_data(kdo):
     return " ".join(c for c in kdo.split() if not (len(c) == 10 and c[4] == "-" and c[:4].isdigit()))
 
 
-def zapis(kniha, radky):
+def zapis(kniha, radky, misto=None):
     """Zapíše řádky (seznamy podle HLAVICKA) do prepisy-radku.tsv knihy; vrací (přidáno nebo opraveno, beze změny).
-    Řádek téže ruky na téže poloze od téhož přepisujícího nahradí dřívější text."""
+    Řádek téže ruky na téže poloze od téhož přepisujícího nahradí dřívější text; s misto (dřívější jméno téhož
+    přepisujícího, bez data) nahradí i jeho řádek."""
     p = INDEX / "knihy" / kniha / SOUBOR
     stare = []
     if p.exists():
@@ -50,6 +51,13 @@ def zapis(kniha, radky):
     for r in radky:
         r = [str(c) for c in r]
         i = podle_polohy.get((poloha(r), bez_data(r[13])))
+        if i is None and misto:
+            i = podle_polohy.pop((poloha(r), bez_data(misto)), None)
+            if i is not None:
+                stare[i] = r
+                podle_polohy[(poloha(r), bez_data(r[13]))] = i
+                zmeneno += 1
+                continue
         if i is None:
             stare.append(r)
             podle_polohy[(poloha(r), bez_data(r[13]))] = len(stare) - 1
@@ -144,10 +152,11 @@ def s_datem(prepsal, prepis):
     return f"{prepsal} {date.fromtimestamp(Path(prepis).stat().st_mtime).isoformat()}"
 
 
-def uloz(prace, ruka, kniha, prepsal):
-    """Řádky i zápisy přepisu ruky do indexu; vrací ((řádky přidané, beze změny), (zápisy přidané, už byly))."""
+def uloz(prace, ruka, kniha, prepsal, misto=None):
+    """Řádky i zápisy přepisu ruky do indexu; vrací ((řádky přidané, beze změny), (zápisy přidané, už byly)).
+    misto: dřívější jméno přepisujícího u téhož přepisu (oprava jména), jeho řádky se nahradí."""
     kdo = s_datem(prepsal, Path(prace) / "ruce" / ruka / "prepis.tsv")
-    return zapis(kniha, z_prace(prace, ruka, kniha, kdo)), zapisy_do_precteno(prace, ruka, kniha, kdo)
+    return zapis(kniha, z_prace(prace, ruka, kniha, kdo), misto), zapisy_do_precteno(prace, ruka, kniha, kdo)
 
 
 if __name__ == "__main__":

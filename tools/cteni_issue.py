@@ -727,11 +727,13 @@ def cmd_prepis(a):
                     continue
                 info = stav.setdefault("ruce", {}).setdefault(ruka, {})
                 # tentýž přepis znovu jen tehdy, když se změnilo jméno přepisujícího (oprava řádku Jméno)
-                if (info.get("prepis") or {}).get("sha256") == sha and info["prepis"].get("prepsal") == jmeno:
+                drive = info.get("prepis") or {}
+                if drive.get("sha256") == sha and drive.get("prepsal") == jmeno:
                     continue
+                misto = drive.get("prepsal") if drive.get("sha256") == sha else None
                 zapis_prepis(prace, ruka, zaznamy)
                 from prepisy import uloz
-                (radku, stejnych), _ = uloz(prace, ruka, kniha, prepsal)
+                (radku, stejnych), _ = uloz(prace, ruka, kniha, prepsal, misto)
                 info["prepis"] = {"url": url, "sha256": sha, "soubor": jm, "prepsal": jmeno,
                                   "zdroj": "komentar" if isinstance(zdroj, bytes) else "priloha",
                                   "datum": datum, "komentar": komentar.get("id"), "autor": login, **pocty}

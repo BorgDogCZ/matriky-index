@@ -457,5 +457,19 @@ finally:
     else:
         print(f"nechávám {kniha_dir} a {tmp}")
 
+# oprava jména přepisujícího u téhož přepisu nahradí jeho řádky v prepisy-radku.tsv, čtení jiného zůstane vedle
+sys.path.insert(0, str(INDEX / "tools" / "ocr"))
+import prepisy  # noqa: E402
+with tempfile.TemporaryDirectory() as _t:
+    _puvodni, prepisy.INDEX = prepisy.INDEX, Path(_t)
+    (prepisy.INDEX / "knihy" / "x" / "y").mkdir(parents=True)
+    _r = lambda kdo, t: [1, "f", "L", 10, 20, 300, 40, 1000, 800, t, "jistá", "trenink", "r1", kdo, ""]
+    prepisy.zapis("x/y", [_r("Jan claude-opus- - high 2026-12-18", "a")])
+    prepisy.zapis("x/y", [_r("Jan + claude-opus-5-5/high 2026-12-18", "a")], misto="Jan claude-opus- - high")
+    prepisy.zapis("x/y", [_r("Eva 2026-12-19", "b")])
+    _prepsal = [r.split("\t")[13] for r in (prepisy.INDEX / "knihy" / "x" / "y" / prepisy.SOUBOR).read_text(encoding="utf-8").splitlines()[1:]]
+    prepisy.INDEX = _puvodni
+over(_prepsal == ["Jan + claude-opus-5-5/high 2026-12-18", "Eva 2026-12-19"], "oprava jména přepisujícího nahradí jeho řádky")
+
 print(f"\n{'všechno prošlo' if not chyby else f'{len(chyby)} chyb'}")
 sys.exit(1 if chyby else 0)
