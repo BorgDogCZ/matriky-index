@@ -269,6 +269,8 @@ try:
     vlozeny = prepis_soubor(tmp / "vlozeny" / "prepis.tsv", sablona, lambda r: r[0].__setitem__(2, "Pokrztien w Lhotie"))
     telo_bota = (f"{ci.VLOZENY_ZNACKA}\nPřepis ruky **r1** z formuláře na webu indexu.\nJméno: Eva Malá\n\n```tsv\n"
                  + vlozeny.read_text(encoding="utf-8").rstrip("\n") + "\n```\n")
+    over((ci.prepis_v_textu(telo_bota.replace("\n", "\r\n")) or b"").replace(b"\r\n", b"\n") == ci.prepis_v_textu(telo_bota),
+         "blok ```tsv v komentáři s konci řádků CRLF (komentář z prohlížeče nebo gh)")
     kb = tmp / "komentar-bota.json"
     kb.write_text(json.dumps({"id": 77, "body": telo_bota, "user": {"login": "matriky-prepis[bot]", "type": "Bot"},
                               "updated_at": "2026-12-12T09:00:00Z"}), encoding="utf-8")

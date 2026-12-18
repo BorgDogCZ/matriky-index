@@ -668,7 +668,8 @@ def jmeno_z_komentare(telo, login):
 
 
 VLOZENY_ZNACKA = "<!-- cteni-prepis-web -->"
-VLOZENY = re.compile(r"^```tsv[ \t]*\r?\n(.*?)\r?\n```[ \t]*$", re.S | re.M)
+# GitHub ukládá komentáře psané v prohlížeči nebo přes API s konci řádků CRLF
+VLOZENY = re.compile(r"^```tsv[ \t]*\r?\n(.*?)\r?\n```[ \t]*\r?$", re.S | re.M)
 
 
 def prepis_v_textu(telo):

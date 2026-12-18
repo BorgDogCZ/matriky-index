@@ -195,7 +195,7 @@ def cmd_komentar(a):
     telo = (f"Přepis řádků ruky {a.ruka} (skill pomoc-indexu).\n\nJméno: {jmeno}\n\n```tsv\n"
             + text.rstrip("\n") + "\n```\n")
     cil = p.with_name("komentar.md")
-    cil.write_text(telo, encoding="utf-8")
+    cil.write_text(telo, encoding="utf-8", newline="\n")
     form = json.loads((p.parent / "formular.json").read_text(encoding="utf-8"))
     print(f"{cil} ({len(telo.encode('utf-8')) // 1024} kB) do issue #{form['issue']}:\n"
           f"  gh issue comment {form['issue']} --repo pe-pan/matriky-index --body-file \"{cil}\"")
