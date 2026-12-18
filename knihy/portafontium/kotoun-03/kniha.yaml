@@ -5,3 +5,17 @@ farnost: "Kotouň"
 obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
 url: "https://www.portafontium.eu/register/soap-pn/kotoun-03"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "kotoun-03"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f4dbe2cf-1458-44a0-b21e-261f990099a3"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "pf-kotoun-03.pagexml.zip"
+  snimky: "1–234"
+  stranek: 234
+  radku: 26828
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
