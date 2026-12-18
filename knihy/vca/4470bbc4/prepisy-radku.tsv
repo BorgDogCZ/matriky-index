@@ -126,3 +126,60 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 22	4470bbc4_0022	L	365	543	749	78	2400	1690	Pokrzt Jirzik O. Daniel Rychert M. Magdalena	nejistá	kontrola	r1	Petr Panuška claude-opus- - high 2026-12-18	Rychert nejisté; nahoře useknutý spodek nadpisu Septembr, nepřepsán
 22	4470bbc4_0022	L	365	660	562	60	2400	1690	Waczlaw Merwart tiz z Rychnowka.	jistá	kontrola	r1	Petr Panuška claude-opus- - high 2026-12-18	
 22	4470bbc4_0022	L	370	685	729	77	2400	1690	Pokrzt Waczlaw O. Jan Matka Dorota	jistá	kontrola	r1	Petr Panuška claude-opus- - high 2026-12-18	mezera za Jan
+18	4470bbc4_0018	L	374	103	716	74	2400	1690	Pokrzt gest Marya O. Jirzik Sedla, M. Anna, P.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Sedla: první písmeno S (stejný tvar jako v Slawitina)
+18	4470bbc4_0018	L	374	150	735	75	2400	1690	Zuzana Hrnkowa Te Mikulass Ssubert Dorota Slawi	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Hrnkowa nejisté (H/Z, n/y); konec Slawi s nadepsaným dovětkem nečitelný
+18	4470bbc4_0018	L	365	195	754	78	2400	1690	kowa wssyczky ze Slawitina.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Slawitina: i/e za w sporné
+18	4470bbc4_0018	L	365	305	758	78	2400	1690	na Zikilka z Dolska a Jakub Kausek, Anna Franzo	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Zikilka přepsané/přetažené, nejisté; na nebo noc; Kausek nebo Kaussek
+18	4470bbc4_0018	L	365	356	384	54	2400	1690	wa Oba ze Slawitina.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+18	4470bbc4_0018	L	360	391	768	64	2400	1690	Pokrzt gest Mandalena O. Mikulass Kubiczek M. alzbita	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Kubiczek: K/L/R a z/cz nejisté
+18	4470bbc4_0018	L	365	430	739	73	2400	1690	P. Dorota Machauska Te Katerzyna Sstastrowa Matig	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Sstastrowa nejisté
+18	4470bbc4_0018	L	365	474	408	57	2400	1690	Ungurowa wssyczky z Rohenicz.	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	první písmeno Ungurowa nejisté (U/K/R); Rohenicz: h/s
+18	4470bbc4_0018	L	365	512	739	58	2400	1690	Pokrzt Waczlaw O. Jirzik Hrnausskeg M. Katerzyna	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	příjmení za Jirzik nejasné
+18	4470bbc4_0018	L	365	559	749	60	2400	1690	P. Waczlaw Nowak z Daubrawicze Te Katerzyna Dusskowa	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Dusskowa: ss/st, k/t nejisté
+18	4470bbc4_0018	L	365	596	739	71	2400	1690	tiz z Daubrawicze Tobiass Merwart z Rychnauka.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Rychnauka: R a K mají v této ruce podobný tvar
+18	4470bbc4_0018	L	370	648	744	72	2400	1690	Pokrzt gest alzbita O. Mikulass Wondraczek M. alz	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+18	4470bbc4_0018	L	365	696	749	73	2400	1690	bita P. alzbita Wylymczowa Te Salomena Bastkowa	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Bastkowa nebo Basskowa
+18	4470bbc4_0018	L	360	744	677	77	2400	1690	Jirzik Merwart wssyczky ze Sestowicz.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Sestowicz: první písmena Ses/Wes sporná
+18	4470bbc4_0018	L	365	848	734	75	2400	1690	Pokrzt gest Pawel O. Jan Janků M. Magdalena P.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	nad řádkem useknutý spodek nadpisu Septemb, nepřepsán
+21	4470bbc4_0021	L	365	105	754	66	2400	1690	Pokrzt gest Jirzik O. Jan Kunaut M. Katerzyna P. Jirzik	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Kunaut nejisté; začátek Katerzyna zakaňkaný
+21	4470bbc4_0021	L	370	146	753	69	2400	1690	Kolarz ze Zwole Jan Polak z Rych. Dorota Janska ze Zwole	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Janska: J/F nejisté
+21	4470bbc4_0021	L	365	302	744	63	2400	1690	Sstiffanowa z Dolska Te Anna Subrtka a Jan Kausek	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Subrtka a Kausek nejisté
+21	4470bbc4_0021	L	370	387	734	68	2400	1690	Pokrzt Waczlaw O. Jirzik Rozum M. Katerzina	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Rozum nebo Kozum (R/K)
+21	4470bbc4_0021	L	365	437	739	56	2400	1690	P. Jan Basselt Te Jirzik Sstytal Anna Slanaczka	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Basselt, Sstytal, Slanaczka nejisté
+21	4470bbc4_0021	L	370	504	705	61	2400	1690	Pokrzt Dorota O. Jirzik Matausstek M. Katerzina	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Matausstek nejisté
+21	4470bbc4_0021	L	365	552	739	56	2400	1690	P. Katerzina Fiksowa Te Anna Merwartka tiz ze	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Fiksowa nejisté
+21	4470bbc4_0021	L	365	592	485	54	2400	1690	Sestowicz Jirzik Fixa z Rychnauka	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Fixa nejisté
+21	4470bbc4_0021	L	365	630	734	60	2400	1690	Pokrzt Thresia O. Jirzik Jezek M. Anna P. Kat	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Thresia nebo Theresia; Jezek: J sporné
+21	4470bbc4_0021	L	365	670	682	67	2400	1690	zina Trnauska ze Zwole Te Katerzina Dusskowa z	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Dusskowa: ss/st, k/t nejisté
+21	4470bbc4_0021	L	360	713	730	57	2400	1690	Daubrawicze Magdalena Rychtka z Rychnauka	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Rychtka nejisté
+21	4470bbc4_0021	L	365	758	701	67	2400	1690	Pokrzt Anna O. Jan Merwart M. Magdalena	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+21	4470bbc4_0021	L	250	798	830	74	2400	1690	ze Sestowicz P. alzbita Wylymczowa Te Girzik Kugal Anna	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	ze Sestowicz stěsnané; Kugal nejisté
+21	4470bbc4_0021	L	360	839	499	61	2400	1690	Basskowa wssyczky ze Sestowicz.	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Basskowa nebo Bastkowa
+21	4470bbc4_0021	L	360	953	754	72	2400	1690	P. Jirzik Bastr Te Jan Kasstek tiz z Rostok Katerzyna	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Bastr, Kasstek, Rostok nejisté
+23	4470bbc4_0023	R	1455	152	427	75	2400	1690	Anno Domini 1706.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	nula v letopočtu zakaňkaná
+23	4470bbc4_0023	R	1320	264	711	77	2400	1690	P. Katerzyna Holubka S: Jirzik Bortlyk a	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Bortlyk: o/a
+23	4470bbc4_0023	R	1320	314	706	79	2400	1690	Salomena Manzel: Jirzika Starsseho Bortlyka	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Starsseho nejisté
+23	4470bbc4_0023	R	1320	429	730	74	2400	1690	P. Jirzik Sendrlarz S: Matieg Matelka Mynarz	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Sendrlarz nejisté
+23	4470bbc4_0023	R	1316	476	633	69	2400	1690	Sstoc Katerzina Trnauska z Rychnauka	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	první slovo nejasné
+23	4470bbc4_0023	R	1205	550	859	97	2400	1690	ze Slawitina P. Katerzina Nowotna S: Katerzina Merwartka	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	ze Slawitina drobně na začátku řádku
+23	4470bbc4_0023	R	1311	603	629	82	2400	1690	a Jirzik Mazek wssyczkni ze Slawitina.	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Mazek nejisté
+23	4470bbc4_0023	R	1316	654	710	80	2400	1690	Pokrzt Dorota O. Jirzik Jezek M. Anna P.	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Jezek: J sporné
+23	4470bbc4_0023	R	1316	712	715	74	2400	1690	Anna Manzel: Jirzika Rychtra z Rych. S:	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Rychtra: R/K
+23	4470bbc4_0023	R	1311	771	739	63	2400	1690	Magdalena Manzel: Waczlawa Hoffmana a	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+23	4470bbc4_0023	R	1325	821	485	55	2400	1690	Jan Hawel Tydra ze Zwole.	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Hawel a Tydra nejisté
+23	4470bbc4_0023	R	1316	905	729	52	2400	1690	P. Dorota, Manzel: Jana Dusska, S: Waczlaw	jistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Dusska nebo Duska
+23	4470bbc4_0023	R	1306	942	725	54	2400	1690	Kawalirz z Rostok, Anna Manzel: Jana Klyz,	nejistá	trenink	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Klyz u pravého okraje nejisté
+19	4470bbc4_0019	R	1311	200	729	82	2400	1690	P. Ludmila Hyka Te Girzik Wertlarz tiz z Rychnau	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Hyka a Wertlarz nejisté; konec u okraje
+19	4470bbc4_0019	R	1316	238	374	57	2400	1690	Magdalena Hoffmanka ze	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	výřez končí za ze
+19	4470bbc4_0019	R	1316	273	724	62	2400	1690	Pokrzt Jan O. Jan Jansky M. Dorota P. Jan Merwart	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Jansky nejisté
+19	4470bbc4_0019	R	1316	311	715	72	2400	1690	a Dorota Sedlina tiz z Rych. Fryderych Dusska Wassatu z	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	první znak a?; Sedlina a Wassatu nejisté
+19	4470bbc4_0019	R	1316	434	729	66	2400	1690	Jan Hoffman Te Girzik Sram tiz z Gesenicz Justina Dorzba	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Sram a Dorzba nejisté
+19	4470bbc4_0019	R	1320	541	725	51	2400	1690	P. Alzbita Wylymczowa Sestowicz Waczlaw Nowak	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+19	4470bbc4_0019	R	1320	573	658	53	2400	1690	z Daubrawicz Anna Hoffmanka z Gesenicze	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+22	4470bbc4_0022	L	360	108	749	62	2400	1690	Pokrzt Matig O. Waczlaw Wylymecz M. alzbita P. Jan	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+22	4470bbc4_0022	L	360	276	739	69	2400	1690	Kratinka Te Magdalena Jakowa Syn Jan Janků ze	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Kratinka a Syn nejisté
+22	4470bbc4_0022	L	360	348	763	79	2400	1690	Pokrzt Jan O. Matig Kuzka M. Magdalena P. Martin	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Kuzka: z nebo cz
+22	4470bbc4_0022	L	365	397	754	68	2400	1690	Kunstuk Te Matig Kuzek Anna Kunstuczka wssyczky	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Kunstuk nejisté; wssyczky u okraje
+22	4470bbc4_0022	L	365	543	749	78	2400	1690	Pokrzt Jirzik O. Daniel Rychert M. Magdalena	nejistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	Rychert nejisté; nahoře useknutý spodek nadpisu Septembr, nepřepsán
+22	4470bbc4_0022	L	365	660	562	60	2400	1690	Waczlaw Merwart tiz z Rychnowka.	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	
+22	4470bbc4_0022	L	370	685	729	77	2400	1690	Pokrzt Waczlaw O. Jan Matka Dorota	jistá	kontrola	r1	Petr Panuška + claude-opus-5-5/high 2026-12-18	mezera za Jan
