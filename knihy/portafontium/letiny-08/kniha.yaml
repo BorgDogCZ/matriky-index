@@ -5,3 +5,17 @@ farnost: "Letiny"
 obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
 url: "https://www.portafontium.eu/register/soap-pn/letiny-08"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "letiny-08"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "0a800121-8b96-42e2-93b3-ab1e7779fd1a"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "pf-letiny-08.pagexml.zip"
+  snimky: "1–267"
+  stranek: 267
+  radku: 29685
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
