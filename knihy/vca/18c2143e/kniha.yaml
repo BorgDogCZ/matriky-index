@@ -8,3 +8,18 @@ obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, římsko
 snimku: 368
 url: "https://aron.vychodoceskearchivy.cz/apu/18c2143e-deb3-42ce-8c93-918c0ba4599d"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "boh81"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "54474426-7e29-4a40-93ac-b03bde3295f1"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-bohuslavice-8-1.pagexml.zip"
+  snimky: "1–368"
+  stranek: 368
+  radku: 75583
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
