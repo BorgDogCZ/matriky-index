@@ -271,6 +271,8 @@ try:
                  + vlozeny.read_text(encoding="utf-8").rstrip("\n") + "\n```\n")
     over((ci.prepis_v_textu(telo_bota.replace("\n", "\r\n")) or b"").replace(b"\r\n", b"\n") == ci.prepis_v_textu(telo_bota),
          "blok ```tsv v komentáři s konci řádků CRLF (komentář z prohlížeče nebo gh)")
+    over(ci.jmeno_z_komentare("x\r\nJméno: Jan Novák + claude-opus-5-5/high\r\n", "") == "Jan Novák + claude-opus-5-5/high"
+         , "jméno přepisujícího i s modelem a effortem")
     kb = tmp / "komentar-bota.json"
     kb.write_text(json.dumps({"id": 77, "body": telo_bota, "user": {"login": "matriky-prepis[bot]", "type": "Bot"},
                               "updated_at": "2026-12-12T09:00:00Z"}), encoding="utf-8")
@@ -352,7 +354,7 @@ try:
          "web: stránka, podklady, vzory a prázdná adresa prostředníka")
 
     # jméno z komentáře
-    over(ci.jmeno_z_komentare("Jméno: <b>Eva</b> @admin #3", "x") == "b Eva b admin", "jméno očištěné na písmena")
+    over(ci.jmeno_z_komentare("Jméno: <b>Eva</b> @admin #3", "x") == "b Eva /b admin 3", "jméno bez značek @, #, <, >")
     over(ci.jmeno_z_komentare("bez jména", "ctenar-1") == "ctenar-1", "bez jména: účet na GitHubu")
     over(ci.md("@kdo #12 `x` <img>") == "@​kdo #​12 x img", "text do komentáře bez označení a HTML")
 

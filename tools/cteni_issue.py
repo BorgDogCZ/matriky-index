@@ -659,8 +659,9 @@ def jmeno_z_komentare(telo, login):
     m = re.search(r"(?im)^[ \t>*_-]*(?:jméno|jmeno|přepsal[a]?|prepsal[a]?)[ \t*_]*:[ \t]*(.+)$", telo or "")
     if m:
         jm = unicodedata.normalize("NFC", m.group(1))
-        jm = "".join(c if (c.isalpha() or c in " .'’-") else " " for c in jm)
-        jm = " ".join(jm.split())[:60].strip(" .-'’")
+        # jméno smí nést i model a effort jako cetl: „Jan Novák + claude-opus-5-5/high“
+        jm = "".join(c if (c.isalnum() or c in " .'’-+/_") else " " for c in jm)
+        jm = " ".join(jm.split())[:80].strip(" .-'’+/_")
         if sum(c.isalpha() for c in jm) >= 2:
             return jm
     login = login or ""
@@ -725,7 +726,8 @@ def cmd_prepis(a):
                                   + (f"\n- … a dalších {len(chyby) - 15} chyb" if len(chyby) > 15 else ""))
                     continue
                 info = stav.setdefault("ruce", {}).setdefault(ruka, {})
-                if (info.get("prepis") or {}).get("sha256") == sha:
+                # tentýž přepis znovu jen tehdy, když se změnilo jméno přepisujícího (oprava řádku Jméno)
+                if (info.get("prepis") or {}).get("sha256") == sha and info["prepis"].get("prepsal") == jmeno:
                     continue
                 zapis_prepis(prace, ruka, zaznamy)
                 from prepisy import uloz
