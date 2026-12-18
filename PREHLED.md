@@ -1,10 +1,10 @@
 # Přehled indexu
 
-Stav k 17. 12. 2026 (generuje `python tools/prehled.py`).
+Stav k 18. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2553 knih** (matrika 2418, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **2556 knih** (matrika 2421, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **21 950 stran** převedených strojově (PERO OCR), **4 503 342 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **157 679 zápisů přečtených očima**: narození 64903, sňatky 26808, úmrtí 57754, převody gruntů 163, soupisy 5765, katastrální mapy 40, jiné 2246
+- **157 695 zápisů přečtených očima**: narození 64903, sňatky 26823, úmrtí 57755, převody gruntů 163, soupisy 5765, katastrální mapy 40, jiné 2246
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1882,7 +1882,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (296)
+## Moravský zemský archiv – Acta Publica (298)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2017,6 +2017,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, kniha č. 670 (fara Olešnice), 1790-1844](https://www.mza.cz/actapublica/matrika/detail/3513) | matrika |  |  |  | 6 (O 6) |
 | [Matriky, kniha č. 671 (fara Olešnice), 1845-1912](https://www.mza.cz/actapublica/matrika/detail/3515) | matrika |  |  |  | 4 (O 4) |
 | [Matriky, kniha č. 677 (fara Olešnice), 1831-1880](https://www.mza.cz/actapublica/matrika/detail/3519) | matrika |  |  |  | 1 (Z 1) |
+| [Matrika zemřelých Sebranice 772](https://www.mza.cz/actapublica/matrika/detail/3600) | matrika | 1784–1835 |  |  |  |
 | [Dubňany O 1856–1910, kniha č. 5292 (detail/382, 271 sn.)](https://www.mza.cz/actapublica/matrika/detail/382) | matrika | 1856–1910 |  |  | 2 (O 2) |
 | [N Malenovice 1784–1873, kniha 4121 (fara Malenovice), rejstřík na konci](https://www.mza.cz/actapublica/matrika/detail/3948) | matrika | 1784–1873 |  |  | 1 (N 1) |
 | [N Tečovice 1784–1884, kniha 4129 (fara Malenovice), s rejstříkem](https://www.mza.cz/actapublica/matrika/detail/3952) | matrika | 1784–1884 |  |  | 2 (N 2) |
@@ -2113,6 +2114,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Jámy 1871–1897, kniha č. 15665 (po obcích; Slavkovice snímky 41–55)](https://www.mza.cz/actapublica/matrika/detail/5722) | matrika | 1871–1897 |  |  | 1 (O 1) |
 | [Z Jámy 1784–1836, kniha č. 15668 (po obcích)](https://www.mza.cz/actapublica/matrika/detail/5723) | matrika | 1784–1836 |  |  | 1 (Z 1) |
 | [Z Jámy 1836–1870, kniha č. 15669 (Slavkovice sn. 58–91, str. n = sn. 58 + n/2)](https://www.mza.cz/actapublica/matrika/detail/5724) | matrika | 1836–1870 |  |  | 2 (Z 2) |
+| [Matrika zemřelých č. 773](https://www.mza.cz/actapublica/matrika/detail/58) | matrika | 1836–1913 |  |  | 1 (Z 1) |
 | [Křižanov, kn. 15709, N 1667–1694](https://www.mza.cz/actapublica/matrika/detail/6473) | matrika | 1667–1694 |  |  | 1 (N 1) |
 | [Křižanov, kn. 15710, N 1696–1734](https://www.mza.cz/actapublica/matrika/detail/6474) | matrika | 1696–1734 |  |  | 3 (N 3) |
 | [Křižanov, kn. 15711, N 1735–1754 (rejstřík kn. 15734)](https://www.mza.cz/actapublica/matrika/detail/6475) | matrika | 1735–1754 |  |  | 4 (N 4) |
@@ -2335,10 +2337,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr Svatobořice 1787–1789 (MZA D 6, sign. 1899, sada B1872)](https://www.familysearch.org/search/film/105754610) | matrika |  |  |  | 6 (K 6) |
 | [Josefský katastr Vacenovice 1787–1789 (MZA D 6, sada B1877, panství Milotice)](https://www.familysearch.org/search/film/105754625) | matrika |  |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (243)
+## Zemský archiv v Opavě (244)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
+| [O, I-O Klimkovice 1784–1858, inv. č. 283, sign. Bi VI 7](https://digi.archives.cz/da/permalink?xid=be83ac36-f13c-102f-8255-0050568c0263) | matrika | 1784–1858 |  |  | 15 (O 15) |
 | [N Březová, Gručovice, Jančí, Jelenice, Leskovec, Lesní Albrechtice, Větřkovice 1865–1903, inv. č. 642, sign. Hr II 12](https://digi.archives.cz/da/permalink/be84625c-f13c-102f-8255-0050568c0263) | matrika | 1865–1903 |  |  | 5 (N 5) |
 | [Z Bílová, Bystřička, Hošťálková, Jablůnka, Kateřinice, Lázy, Loučka, Mikulůvka, Oznice, Podhradní Lhota, Podolí, Police, Pržno, Rajnochovice, Ratiboř, Vsetín 1782–1870, inv. č. 3731, sign. ČV IX 4](https://digi.archives.cz/da/permalink/be8ab328-f13c-102f-8255-0050568c0263) | matrika | 1782–1870 |  |  | 4 (Z 4) |
 | [sign. VB IX 4, inv. č. 8237 (N Bělidla, Chválkovice, Pavlovičky, Tyneček 1863–1886)](https://digi.archives.cz/da/permalink?xid=be926b90-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
