@@ -7,3 +7,18 @@ roky: "1703–1746"
 obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Bílý Újezd (Bílý Újezd, Brocná, Bucký mlýn, Hroška, Chábory, Lhota u Dobrušky, Masty, Netřeba, Ostrov, Podbřezí, Polom, Roudné, Skalka, Víska, Vitenžovský mlýn) + filiální obvod Černíkovice (Byzhradec, Černíkovice, Domašín …; kniha má 312 snímků; stavba (stránkování průběžné, s. 1 = sn. 6 L): N 1703–1739 do asi sn. 165 (s. 320), O 1705 sn. 174 L (s. 338) – 1745, Z sn. 225 (1711/12, s. 440) – 268 L (IV 1745), N od sn. 268 P („Continuatio Baptisatorum“, VI 1740[?]), N 1745 sn. 285, pokračování V 1745–1746: O sn. 295 (s. 580), N sn. 297–303, Z sn. 304 P (s. 599) – 306 (X 1746); Z 1720 sn. 236, 1722 sn. 240, 1731 sn. 255, 1736 sn. 259–260, 1741 sn. 264; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/002dab6e-b678-4d6c-951d-88b48a88a844"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "bu61"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "18f298c7-41eb-4fb6-ac27-199f316c6c0d"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-bilyujezd-6-1.pagexml.zip"
+  snimky: "1–312"
+  stranek: 312
+  radku: 41970
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
