@@ -6,3 +6,18 @@ farnost: "Lanškroun"
 roky: "1712–1734"
 obsah: "N farnosti Lanškroun 1712–1734 po oddílech obcí, každý s vlastním rejstříkem; snímek = pořadí snímku v ARON (396); oddíl Thomigsdorff und Türpes (Damníkov a Trpík) 1712–1734 sn. 306R–339 (s. 439–511; sn. 306 = s. 439 I 1712, 320 = 466/467, 325 = 476/477 XII 1723 – IV 1724, 331 = 488/489 1726, 335 = 494/495 1728/1729, 336 = 496/497 1729, 340 = 504/505 1731/1732, 339 = 510/511 1734), jeho rejstřík sn. 344R–355 (F 345L–347L, H 347R–348L, J 348R, K 348R); jiné oddíly sn. 6–300 a 356–396 nezmapovány (sn. 120, 180, 395 rejstříky, sn. 370 = s. 509/510 jiný oddíl 1724); zatím jen jednotlivé zápisy a rejstříky"
 url: "https://aron.vychodoceskearchivy.cz/apu/8f456f42-d730-421b-b998-bb852003c3e9"
+import:
+  prefix: "lan1129"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "8b9b5184-bd18-4478-9057-8c33f9b7a2bc"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-lanskroun-1129.pagexml.zip"
+  snimky: "1–396"
+  stranek: 396
+  radku: 55741
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
