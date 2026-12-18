@@ -7,7 +7,7 @@ snimku: 554
 url: "https://aron.vychodoceskearchivy.cz/apu/8a2cf893-61ed-4544-a827-37ff39f7c73b"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
 import:
-  prefix: "n1297"
+  prefix: ""
   delitel: 1
 ocr:
 - soubor: "ocr-pero.tsv"
@@ -21,3 +21,14 @@ ocr:
   stranek: 84
   radku: 13099
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "b7c86f04-a4a2-48c0-abd2-9153d4386892"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-18"
+  export: "vca-litomysl-1297.pagexml.zip"
+  snimky: "1–470"
+  stranek: 470
+  radku: 67097
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
