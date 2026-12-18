@@ -53,3 +53,12 @@ ocr:
   stranek: 319
   radku: 39437
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-8df4dc98-r1721.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-8df4dc98-r1721: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 4f3c52fc614affd4"
+  nastaveni: "doladěno na 42 řádcích (strany 7L, 10L, 16L; přepis claude-fable-5-2/high 2026-12-19) od modelu sha256 22eb0023b2c861ab, 20 epoch; na 15 kontrolních řádcích přesnost znaků 87,8 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-18"
+  snimky: "6–68"
+  stranek: 63
+  radku: 5978
+  poznamka: "jen úseky jedné ruky (6R – 16L; 16L – 39R; 39R – 58L; 58L – 68L); souřadnice v pixelech obrázku (viz stranky-pp6-8df4dc98-r1721.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

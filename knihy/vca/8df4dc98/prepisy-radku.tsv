@@ -137,3 +137,60 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 224	nh1171_0224	R	1390	421	452	45	2400	1953	n. et Catharina filia Jois Raubal. Co	jistá	kontrola	r1745	claude-fable-5-2/high 2026-12-18	Fable vyřadil; dva řádky ve výřezu (nahoře čitelný předchozí); výřez začíná i končí uprostřed slova, p za Co useknuté
 224	nh1171_0224	R	1395	447	813	50	2400	1953	Qvod nullo Impedimento Sint innodatj: TT: Parany: et Joes Raubal.	jistá	kontrola	r1745	claude-fable-5-2/high 2026-12-18	Fable vyřadil; dva řádky ve výřezu: nahoře čitelný celý předchozí řádek
 224	nh1171_0224	R	1506	546	399	70	2400	1953	Annus. 1748us.	nejistá	kontrola	r1745	claude-fable-5-2/high 2026-12-18	ozdobné tiskací písmo a zdobené číslice; drobné us. za rokem nejisté
+7	nh1171_0007	L	361	125	524	67	2400	1953	Baptizati Annô „ 1721.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	znak „ před letopočtem přepsán jako „
+7	nh1171_0007	L	101	171	991	78	2400	1953	Snieznâ. Die„ 4. Junij baptisata Anna Maria filia Joannis Wanieczek	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	dvojitá čárka za Die přepsána „; koncové -us/-is/-es/-ns psáno smyčkou pod řádek, přepsáno plně
+7	nh1171_0007	L	265	207	822	75	2400	1953	ex Matre Rosina. Levans fuit Maria Martinkowa Hradekiô	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	260	245	818	66	2400	1953	Testes Susanna Hanliana Sedlonioviô et Georg Miller Blaskoviô.	nejistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	Blaskoviô: písmena po Blas vypadají jako ni (Blasniovio), čteno k podle Blažkova; Hanliana nejisté (nl/nk); za Georg klička
+7	nh1171_0007	L	135	288	962	76	2400	1953	Wanaukâ. d„ 18. dito baptisatus Joannes filius Georgij Ptaczek ex Matre	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	přes řádek obtisk inkoustu (kaňka přes dito a Ptaczek), text čitelný
+7	nh1171_0007	L	279	324	818	69	2400	1953	Rosina. Levans Mathias Bartoss; testes Andreas Linhart et Rosina	nejistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	obtisk inkoustu přes Levans Mathias Bartoss; Mathias pod kaňkou nejisté
+7	nh1171_0007	L	115	401	982	88	2400	1953	Snieznâ d„ 25. baptisatus Franciscus Xav. filius Andreæ Cžtwrteczka ex Matre	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	příjmení: háček nad z a skupina twr sporné (též Cztworteczka)
+7	nh1171_0007	L	245	448	857	69	2400	1953	Mariâ. Levans Franciscus Dax, testes Wenceslaus Mach, et Justina	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	sporné znaménko nad a v Mariâ (může být jen tečka i)
+7	nh1171_0007	L	250	486	630	70	2400	1953	Uxor Martini Nowotny omnes ex Sniezna.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	130	524	981	80	2400	1953	Ex Rzy d„ 29. dito baptisatus Wenceslaus filius Pauli Werner ex Matre Maria	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	265	560	837	72	2400	1953	Levans Joannes Wondru ex Rzy. Testes Henricus Boss Snieznâ, et	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	250	597	621	69	2400	1953	Dorothea Uxor Wenceslai Dinter Hradekiô.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	135	640	976	74	2400	1953	Hradekiô. d„ 1. Julij baptisata Elisabetha filia Martini Czerny ex Matre	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	260	680	842	72	2400	1953	Susanna. Levans Anna Maria Frintowa. Testes Dorothea Uxor	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+7	nh1171_0007	L	265	718	769	63	2400	1953	Jois Pržibyl et Martinus Lepssi, omnes Hradekenses.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	háček v Pržibyl sporný (znaménko nad rz); Lepssi = později Lepsch
+7	nh1171_0007	L	385	755	736	65	2400	1953	Baptisans horum à supra omnium Samuel Hein=schmidb	nejistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	konec jména: b se zkracovací kličkou (Heinschmidbersky), nebo dt; dvojitý spojovník přepsán =
+10	nh1171_0010	L	135	177	947	92	2400	1953	Liphiniô d„ 1. Martij baptisata Justina p. f. Nicolai Zehly ex M. Dorothea;	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	koncové znaménko sporné (; nebo .)
+10	nh1171_0010	L	260	218	837	78	2400	1953	Levans Justina filia Georgij Frantz: Testes Rosina uxor Mathiæ Suchanek	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	265	259	586	70	2400	1953	et Laurentius Walassek omnes Liphinienses.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	koncové znaménko sporné (. nebo :)
+10	nh1171_0010	L	135	324	947	67	2400	1953	Slawonioviô d„ 22. dito baptisatus Georgius p. f. Georgij Drassner ex M. Rosina.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	265	358	832	61	2400	1953	Levans Joes Obst Bohdassiniô. Testes Marcus Pržibyl Slawoniovio, et Doroth	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	Doroth se zkracovací kličkou; znaménko nad koncovým o u Slawoniovio není vidět
+10	nh1171_0010	L	265	387	755	61	2400	1953	Uxor Jois Kegwal etiam Slawonioviô. baptisans Curatus loci	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	144	419	953	73	2400	1953	Hradekiô d„ 23. dito baptisatus Joannes Augustinus p. f. Joannis Czerny ex M. Maria.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	274	454	818	66	2400	1953	Levans Guilielmus Dobiass Hradekiô. Testes Marcus Falta Janoviô et Rosina	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	279	483	779	66	2400	1953	Uxor Henrici Pržibyl Hradekiô. baptisans Curatus loci.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	135	512	938	75	2400	1953	Slawonioviô d„ 28. dito baptisata Rosina p. f. Henrici Obst ex Matre Maria. Levans	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+10	nh1171_0010	L	284	546	822	65	2400	1953	Dorothea uxor Jois Kegwal Slawonioviô. Testes Rosina uxor Georgij Früm	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	pod koncem řádku vepsáno Bohdass:, ve výřezu jen jeho horní okraj
+10	nh1171_0010	L	284	583	731	57	2400	1953	et Daniel Matiegu Slawoniovio. baptisans Curatus loci.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+16	nh1171_0016	L	587	187	370	67	2400	1953	Annô „ 1723.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	za letopočtem drobná nadepsaná klička (snad tio), nepřepsána
+16	nh1171_0016	L	159	223	928	74	2400	1953	Sendraziô die„ 23. Augusti rebaptisata sub conditione Justina p. f. Wilhelmi sskoda	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	sskoda psáno dvěma dlouhými s
+16	nh1171_0016	L	293	263	785	61	2400	1953	ex M. Anna. Levans fuit Anna vidua post p. d. Joem Zehle sendražensis	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	sporné koncové písmeno v Zehle (e nebo y); sendražensis začíná dlouhým s
+16	nh1171_0016	L	149	351	933	64	2400	1953	Snieznâ die eodem baptisatus Christophorus p. f. Joannis Kraus ex M. Maria.	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	sporné počáteční písmeno příjmení (K nebo P)
+16	nh1171_0016	L	289	386	793	57	2400	1953	L. Joannes Wanieczek. T. Wenceslaus Hegslar ambo Sniežnenses, et	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	koncovka -es v Sniežnenses jen kličkou za dlouhým s
+16	nh1171_0016	L	298	421	789	56	2400	1953	Antonius Fusl Kelnoviô. Item Maria uxor Wenc. Mach et Maria	nejistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	Fusl (Fuss?) a Kelnoviô (Kaunovio?) nejisté
+16	nh1171_0016	L	303	454	799	56	2400	1953	Uxor Michaëlis Hoffman snežnensis. baptisans Curatus loci in Hradek	nejistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	Hoffman nebo Hostman/Hortman; koncovka snežnensis jen kličkou; Hradek se zkracovací kličkou; dvě tečky nad ae v Michaëlis
+16	nh1171_0016	L	173	488	929	70	2400	1953	Hradekio d„ 26. dito baptisatus Bartholomæus p. f. Joannis Waniczura ex M. Dorothea	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	æ v Bartholomæus sporné (může být e)
+16	nh1171_0016	L	293	518	799	64	2400	1953	L. Joannes Czerny. T. Joes Pržibyl, Joannes Schwortz, Magdalena	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	
+16	nh1171_0016	L	293	546	780	65	2400	1953	Uxor Adami Martinek oes Hradekenses et Maria uxor Danielis	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	koncovka -es v Hradekenses jen kličkou za dlouhým s
+16	nh1171_0016	L	293	580	688	64	2400	1953	Marwan ex Rzy. baptisans Curatus loci:	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	koncové znaménko sporné (: nebo ;)
+16	nh1171_0016	L	173	613	909	75	2400	1953	Blasskovio die„ 1ma Septembris baptisatus Wenceslaus p. f. Martini Suchanek	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	ma nadepsáno
+16	nh1171_0016	L	159	1156	933	57	2400	1953	Hradekio die„ 18. dito baptisata est Anna p. f. Joannis Raubal ex M. Maria	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	druhá číslice dne psána jako 8 s ocáskem (ne 9)
+16	nh1171_0016	L	303	1191	794	50	2400	1953	L. Maria uxor Adamj Martinek: T. Rosina uxor Martini Lepsch	jistá	trenink	r1721	claude-fable-5-2/high 2026-12-19	znaménko za Martinek sporné (: nebo .)
+28	nh1171_0028	L	149	191	948	57	2400	1953	Mezlessio d„ 6. Decembris Wenceslaus p. f. Wenceslai sskoda ex M. Anna. L. D. Wencesl	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	Wencesl se zkracovací kličkou
+28	nh1171_0028	L	293	225	775	60	2400	1953	Wentzlik Neostadio. T. Zacharias p. f. Jois Wondržegz ex Rzy, et Dorothea	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	
+28	nh1171_0028	L	303	260	760	54	2400	1953	Uxor Georgij Obst Hradekio. Baptisans Curatus Hradekensis.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	
+28	nh1171_0028	L	154	292	938	66	2400	1953	Hradekio d„ 15. Wenceslaus p. f. Jois Bielobradek ex M. Elisabeth. L. Martinus Womaczka.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	
+28	nh1171_0028	L	308	323	741	48	2400	1953	T. Joes Mach et Maria uxor Henrici Marwan omnes Hradekenses.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	koncovky omnes a Hradekenses jen kličkou
+28	nh1171_0028	L	149	356	929	54	2400	1953	Slawoňovio d„ 26. Susanna p. f. Henrici Obst ex M. Maria. L. Rosina uxor Georgij	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	nad n v Slawoňovio vlnka, přepsáno ň (může být Slawoniovio)
+28	nh1171_0028	L	356	385	726	54	2400	1953	Früm Bohdassinio. T. susanna uxor Danielis Matiegu, et Joannes Kegwal Slawonio	nejistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	konec řádku zkrácen (Slawonio s kličkou, snad Slawoniv.); Matiegu nebo Mategu
+46	nh1171_0046	R	1270	168	967	83	2400	1953	Bohdassinio d„ 27. Julij Joes Jacobus p. f. Caroli Bielobradek ex M. Maria. L. Mathias	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	Mathias na konci drobně a stěsnaně
+46	nh1171_0046	R	1400	214	832	59	2400	1953	Wondržegz. T. Georgius Kregczi et Rosina Uxor Jois Schwortz oes Bohdass	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	Bohdass se zkracovací kličkou
+46	nh1171_0046	R	1260	255	977	56	2400	1953	Slawoňow d„ 30. Anna fil Georgij Kasnar ex M. Elisabeth. L. Maria uxor Jacobi	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	nad n v Slawoňow vlnka; fil se zkracovací kličkou
+46	nh1171_0046	R	1405	292	837	51	2400	1953	Lichey Slawoňow. T. Wenc. Waniek Wanauka et Rosina uxor Jois Petru Hradek	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	sporné koncové písmeno zkráceného Hradek
+46	nh1171_0046	R	1260	321	967	61	2400	1953	Sniežna d„ 1. Augusti Anna Maria fil Jois Karnik ex M. Dorothea. L. Maria Ux. Wenc.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	znaménko za Wenc sporné (. nebo :)
+46	nh1171_0046	R	1328	356	899	73	2400	1953	Mach. T. Maria uxor Henrici Janku snežnensis, et samuel Dintar Bistrio.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	samuel psáno s dlouhým s a zčásti přes něj tah L z řádku nad; koncovka snežnensis jen kličkou
+46	nh1171_0046	R	1275	461	957	55	2400	1953	Ex Rzy d„ 11. Veronica fil Marci Lepsch ex M. Rosina. L. Veronica uxor Jois Wondru,	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	
+46	nh1171_0046	R	1390	496	751	53	2400	1953	ex Rzy. T. Joes Mach Hradekiô, et Anna fil Henrici Boss ex Tis.	jistá	kontrola	r1721	claude-fable-5-2/high 2026-12-19	
