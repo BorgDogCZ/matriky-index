@@ -18,12 +18,12 @@ ocr:
   stranek: 174
   radku: 26479
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
-- soubor: "ocr-pp6-mb05-n.tsv"
+- soubor: "ocr-pp6-mb45-n.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken); skeny 2400 px"
-  model: "pp6-mb05: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na ruce Malý Bor 05 N 1746–1748; soubor modelu sha256 eeecb984a882702d"
-  nastaveni: "doladěno na 36 řádcích (sn. 16; přepis claude-opus-5-5/medium), 20 epoch, vybrána epocha 7; na 29 kontrolních řádcích (sn. 12 a 24) přesnost znaků 76,0 % a 82,3 %, slov 17,0 % a 23,2 % (PERO 65,9 % a 67,7 %, model bez doladění 75,4 % a 75,0 %)"
+  model: "pp6-mb45: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na latinské ruce křtů Malý Bor 04–05; soubor modelu sha256 fbc2e71adef3fe5b"
+  nastaveni: "doladěno na 80 řádcích tří latinských rukou (Malý Bor 04 strany 40L–R a 62L–R, Malý Bor 05 strana 16L–R) od modelu sha256 eeecb984a882702d, 20 epoch; na 14 kontrolních řádcích Malý Bor 05 snímku 12 přesnost znaků 84,4 %, slov 37,0 % (PERO 65,9 %, model bez doladění 75,4 %)"
   datum: "2026-12-18"
   snimky: "3–99"
   stranek: 97
-  radku: 11074
-  poznamka: "souřadnice v pixelech obrázku 2400 × 1800 (viz stranky-pp6-mb05-n.tsv), ne v pixelech PERO; měřeny jen ruce sn. 12 a 24, hranice rukou v rozsahu nezjištěny; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+  radku: 11019
+  poznamka: "souřadnice v pixelech obrázku 2400 × 1800 (viz stranky-pp6-mb45-n.tsv), ne v pixelech PERO; měřena ruka snímku 12 (1746–47), hranice rukou v rozsahu nezjištěny; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

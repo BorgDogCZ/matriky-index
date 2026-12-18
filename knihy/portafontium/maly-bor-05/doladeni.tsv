@@ -1,2 +1,2 @@
 datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
-2026-12-17	mb05-1748	3–99 (N 1745–1763)	36	15	82.3	75.0		PERO 67.7	7.3	zapsáno	ocr-pp6-mb05-n.tsv	PP-OCRv6 small	claude-opus-5-5/medium	druhá kontrola ruky 1746–47 (sn. 12, 14 ř.): 76.0 proti 75.4 bez doladění a PERO 65.9; přesnost znaků v %; ostatní ruce v rozsahu neměřeny
+2026-12-18	mb45-n1746	3–99 (N 1745–1763)	80	14	84.4	76.0		PERO 65.9	8.4	zapsáno	ocr-pp6-mb45-n.tsv	eeecb984a882702d	claude-opus-5-5/medium	model společný s MB 04 (trénink MB04 sn. 40, 62 a MB05 sn. 16); kontrola MB05 snímek 12; přesnost znaků v %; startovní = model MB05, bez doladění 75.4; ostatní ruce v rozsahu neměřeny
