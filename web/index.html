@@ -356,7 +356,8 @@ function hlava(cil) {
               (dítě, otec, kmotr…) a doslovný text zápisu. Co nepřečtete jistě, označte <code>[?]</code>. Uveďte, kdo četl,
               a četl-li jazykový model, i který a s jakým effortem.</li>
             <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, text po řádcích a pošlete je v dávce.
-              Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku „Moje zápisy“.</li>
+              Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku „Moje zápisy“ na stránce
+              <a href="cist.html">Pomoci číst</a>.</li>
             <li><b>Formulář „Nové čtení“ v Issues</b> je pro ty, kdo mají účet na GitHubu a nepoužívají git: odkaz
               na knihu a pod ním zápisy zkopírované z tabulky, třeba z Excelu. Pull request z něj vznikne sám.</li>
             <li><b>Pull request</b> je pro ty, kdo mají git nebo AI agenta (Claude Code, Codex…): nové řádky do
@@ -369,7 +370,7 @@ function hlava(cil) {
             <li><b>Veřejné</b> jsou zápisy, jméno, kterým jste podepsali čtení, a účet na GitHubu, pokud jste ho použili.</li>
           </ul></details></div>
         <div class="cesta"><h3>Přepíšu řádky písaře v prohlížeči</h3>
-          <p>Bez instalace a bez účtu. Zhruba hodina práce pro jednoho písaře.</p>
+          <p>Bez instalace a bez účtu. Hodina až dvě práce pro jednoho písaře.</p>
           <ol class="kroky">
             <li>Vyberete <a href="cist.html#vybrat">knihu</a> a písaře, jehož řádky čekají na přepis.</li>
             <li>Přepíšete 70 řádků doslova (<a href="#radky">ukázka</a>).</li>
@@ -378,16 +379,19 @@ function hlava(cil) {
           </ol>
           <a class="tlacitko" href="cist.html">Vybrat knihu</a>
           <details class="vic"><summary>Podrobně</summary><ul>
-            <li><b>Které knihy:</b> matriky z Porta fontium (SOA Plzeň) a z Východočeských archivů. Kniha jiného archivu jde formulářem <a href="${REPO}/issues/new?template=prepisu-radky.yml">„Přepíšu řádky“</a>
-              na GitHubu.</li>
+            <li><b>Které knihy:</b> matriky z Porta fontium (SOA Plzeň) a z Východočeských archivů. Kniha jiného archivu
+              jde formulářem <a href="${REPO}/issues/new?template=prepisu-radky.yml">„Přepíšu řádky“</a> na GitHubu.
+              Na webu se ladí PP-OCRv6, který čte česky psané ruce 17.–18. století (kurent i latinka) a latinu; německý
+              kurent 19. století čte lépe TrOCR, ten se zatím ladí jen se skripty. Přepis se hodí i jemu.</li>
             <li><b>Příprava:</b> po kliknutí na „Chci číst tuto knihu“ GitHub stáhne skeny z archivu, najde na nich řádky
-              a rozdělí knihu podle písařů; trvá to několik hodin. Necháte-li e-mail, přijde zpráva, až bude kniha
+              a rozdělí knihu podle písařů; trvá to několik hodin, u Porta fontium přípravu spouští správce, takže i několik dní.
+              Necháte-li e-mail, přijde zpráva, až bude kniha
               připravená.</li>
             <li><b>Přepis:</b> u každého řádku je výřez ze skenu; 50 řádků slouží k učení, 20 ke kontrole. Rozpracovaný
               přepis si pamatuje váš prohlížeč, takže můžete pokračovat jindy.</li>
-            <li><b>Učení a čtení:</b> model se doladí na ruku písaře, na kontrolních řádcích se změří, kolik znaků čte
-              správně, a přečte písařovy strany knihy (1–3 hodiny). Výsledek uvidíte v rámečku „Moje knihy“, s e-mailem
-              i ve zprávě.</li>
+            <li><b>Učení a čtení:</b> model PP-OCRv6 se doladí na ruku písaře, na kontrolních řádcích se změří, kolik znaků čte
+              správně, a přečte písařovy strany knihy (1–3 hodiny). Výsledek uvidíte v rámečku „Moje knihy“ na stránce
+              <a href="cist.html">Pomoci číst</a>, s e-mailem i ve zprávě.</li>
             <li>Přepsané řádky zůstanou v indexu, i když doladěný model nečte lépe než ostatní: dá se na nich kdykoli
               učit jiný model. Přepsat je může i Claude (skill <code>pomoc-indexu</code>).</li>
             <li><b>Veřejné</b> je váš přepis, jméno, které uvedete, a výsledek učení; e-mail ne.</li>
@@ -395,15 +399,17 @@ function hlava(cil) {
         <div class="cesta"><h3>Přečtu celou knihu s Claudem nebo se skripty</h3>
           <p>Na vlastním počítači, pro knihy bez rejstříku.</p>
           <ol class="kroky">
-            <li>Vyberete <a href="cist.html#vybrat">knihu</a>; na webu vidíte, co je <a href="#knihy">přečtené</a>
+            <li>Vyberete <a href="${gh("CTENI-KNIHY.md")}#výběr-knihy">knihu</a>; na webu vidíte, co je <a href="#knihy">přečtené</a>
               a o co se <a href="cist.html#knihy-zadosti">žádá</a>.</li>
             <li><a href="${gh("CTENI-KNIHY.md")}#cesta-1-s-claudem">Claude Code</a> čte zápisy, nebo
-              <a href="${gh("CTENI-KNIHY.md")}#cesta-2-se-skripty">skripty</a> udělají řádky, přepis, doladění a čtení.</li>
+              <a href="${gh("CTENI-KNIHY.md")}#cesta-2-se-skripty">skripty</a> najdou řádky, doladí model a přečtou knihu;
+              řádky k učení přepíšete vy nebo Claude.</li>
             <li>Výsledek pošlete <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>.</li>
           </ol>
           <a class="tlacitko" href="${gh("CTENI-KNIHY.md")}">Návod</a>
           <details class="vic"><summary>Podrobně</summary><ul>
-            <li><b>Nejdřív si knihu zamluvte</b> issue „Čtu: &lt;archiv&gt;/&lt;kniha&gt;“ (formulář „Čtu knihu“), ať ji
+            <li><b>Nejdřív si knihu zamluvte</b> issue „Čtu: &lt;archiv&gt;/&lt;kniha&gt;“ (formulář
+              <a href="${REPO}/issues/new?template=ctu-knihu.yml">„Čtu knihu“</a>), ať ji
               souběžně nečte někdo další. O které knihy lidé žádají, ukazuje stránka
               <a href="cist.html#knihy-zadosti">Pomoci číst</a>.</li>
             <li><b>S Claudem:</b> ve složce klonu indexu napíšete „Přečti knihu &lt;archiv&gt;/&lt;kniha&gt; doladěným
@@ -443,7 +449,7 @@ function hlava(cil) {
         <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
           v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
         <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
-          část knihy, zatím zhruba 80–90 % znaků správně (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
+          část knihy, zatím zhruba 76–90 % znaků správně (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
         <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
           jsou veřejné pod licencí CC BY 4.0.</li>
       </ol>
@@ -1170,21 +1176,23 @@ async function statistiky() {
           o třetinu až dvakrát víc vzácných slov než PERO. Bez doladění stačí jen na úhlednou ruku (Deštné 90 %), jinde
           čte na 55–83 %.</li>
         <li><b>${odkazCteni("TrOCR bez doladění").replace("TrOCR bez doladění", "TrOCR")}</b> z Univerzity v Bernu nejlépe
-          zvládne německý kurent 19. století (po doladění na ruku 72,7 %, bez doladění 62,2 %, proti 65,8 % PERO), který
+          zvládne německý kurent 19. století (po doladění na ruku 70,2 %, se 4 paprsky 72,7 %; bez doladění 58,8 %; PERO 65,8 %), který
           nezvládá PP-OCRv6 ani po doladění (63 %). Zkoušený je zatím na jedné ruce. Doladěný TrOCR na česky psaných
           rukou nikdo nezkoušel; bez doladění na nich našel jmen asi jako PERO, ale místo českých slov dosazuje německá.</li>
         <li><b>Kterým modelem:</b> česká ruka nebo latina PP-OCRv6, německý kurent 19. století TrOCR. Každý doladěný
           model čte jen ruku, na kterou se ladil, a jeho čtení se do indexu zapíše, jen když na kontrolních řádcích vede
-          aspoň o 2 body. U písma, které ještě nikdo nezkoušel, se vyplatí doladit oba na týchž přepsaných řádcích
-          a nechat lepší: hlavní práce je přepis, učení trvá desítky minut.</li>
+          zpravidla aspoň o 2 body. U písma, které ještě nikdo nezkoušel, se vyplatí doladit oba na týchž přepsaných řádcích
+          a nechat lepší: hlavní práce je přepis, učení trvá desítky minut. Při přepisu v prohlížeči se zatím ladí jen
+          PP-OCRv6; TrOCR a oba modely na týchž řádcích jen se skripty (<code>ocr.py dokonci --trocr</code>).</li>
         <li><b>${odkazCteni("PERO OCR")}</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Modelem Czech
           Handwritten čte latinu na 75–82 % znaků, česky psané ruce 17.–18. století jen na 56–62 %.</li>
         <li><b>${odkazCteni("Transkribus")}</b> (Czech Handwriting M1) najde na česky psaných rukou 17.–18. století víc
           jmen než PERO (Opočno 71 % znaků), ale strany se platí kredity, proto jen úzké úseky. Jeho modely pro starou
           češtinu a němčinu na našich knihách neuspěly.</li>
         <li><b><a href="https://github.com/moravianlibrary/TuzkaOCR" target="_blank" rel="noopener">TužkaOCR ↗</a></b> slouží
-          k dělení stran na řádky a ke srovnání (na českých rukou a latině 67–80 %), do indexu se jeho text nedává.</li>
-        <li><b>Nejvíc jmen najde hledání ve všech čteních naráz:</b> doladěné čtení PERO doplňuje, nenahrazuje.</li>
+          k dělení stran na řádky a ke srovnání (na česky psaných rukou 60–73 %, na latině 74–80 %), do indexu se jeho text nedává.</li>
+        <li><b>Nejvíc jmen najde hledání ve všech čteních naráz:</b> doladěné čtení PERO doplňuje, nenahrazuje. Na stránce
+          knihy se hledá ve vybraném čtení (další vyberete v nabídce Čtení), ve všech naráz skript <code>tools/hledej.py</code>.</li>
         <li><b>Claude</b> přepisuje řádky, na kterých se modely učí, a čte celé zápisy. Opus s effortem xhigh čte jména
           přesněji než Sonnet s medium; Opus high a xhigh se shodují na 95 % znaků; Fable nečte lépe než Opus
           a je dražší.</li>
@@ -1193,8 +1201,9 @@ async function statistiky() {
         <a href="${gh}#výsledky-pokusů">přehled strojového čtení</a>.</p>
       <h4>Pokusy o doladění modelu na ruku písaře</h4>
       <p class="small muted">Přesnost znaků v % na kontrolních řádcích, které model při učení neviděl. Doladěný model se
-        učí od startovního (<a href="${gh}#jak-funguje-doladěný-model">jak to funguje</a>); čtení se zapíše, jen když
-        vede aspoň o 2 body před ostatními. Všechny pokusy i neúspěšné (šedě), nejnovější nahoře; datum, výsledek a kdo
+        učí od startovního (<a href="${gh}#jak-funguje-doladěný-model">jak to funguje</a>); čtení se zapíše, zpravidla jen
+        když vede aspoň o 2 body před ostatními. Kde je pod číslem uvedený jiný model (TrOCR, german_handwriting,
+        rec_bohemica), nejde o PP-OCRv6. Všechny pokusy i neúspěšné (šedě), nejnovější nahoře; datum, výsledek a kdo
         přepsal řádky ukáže bublina nad řádkem.</p>
       <div class="tablewrap"><table class="pokusy"><thead><tr><th>kniha a ruka</th><th>písmo</th><th class="num">řádků trénink / kontrola</th>
         <th class="num">doladěný PP-OCRv6</th><th class="num">startovní PP-OCRv6</th><th class="num">TužkaOCR</th>
@@ -1223,9 +1232,9 @@ async function statistiky() {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   window.scrollTo(0, 0);
-  // Úvodní stránka: úvod a hledání, knihy, mapa. #knihy, #mapa a #jak posunou stránku k části; #mapa?… nese výřez mapy,
-  // který mapa sama zapisuje do adresy, a stránku neposouvá.
-  if (["", "knihy", "mapa", "jak"].includes(h) || h.startsWith("mapa?")) return uvod(h.split("?")[1], h);
+  // Úvodní stránka: úvod a hledání, knihy, mapa. #knihy, #mapa, #jak, #hledat-predka a #radky posunou stránku k části;
+  // #mapa?… nese výřez mapy, který mapa sama zapisuje do adresy, a stránku neposouvá.
+  if (["", "knihy", "mapa", "jak", "hledat-predka", "radky"].includes(h) || h.startsWith("mapa?")) return uvod(h.split("?")[1], h);
   if (h === "statistiky") return statistiky();
   if (h.startsWith("misto/")) return misto(h.slice(6));
   if (h.startsWith("kniha/")) {
@@ -1248,7 +1257,7 @@ async function uvod(param, cast) {
   app.innerHTML = `<section id="cast-uvod"></section><section id="cast-knihy"></section><section id="cast-mapa"></section>`;
   hlava(document.getElementById("cast-uvod"));
   home(document.getElementById("cast-knihy"));
-  const posun = () => document.getElementById({ knihy: "cast-knihy", jak: "jak", mapa: "cast-mapa" }[cast])?.scrollIntoView();
+  const posun = () => document.getElementById({ knihy: "cast-knihy", mapa: "cast-mapa" }[cast] || cast || "-")?.scrollIntoView();
   posun();
   await mapa(param, document.getElementById("cast-mapa"));
   if (cast === "mapa") posun();

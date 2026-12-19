@@ -3,7 +3,6 @@
 Index matrik ukládá doslovné přepisy zápisů z matrik a dalších knih se jmény, každý s místem na skenu v archivu,
 a strojový text celých knih, ve kterém jde hledat jména. Tady je popsané, co se stane, když něco pošlete nebo
 o něco požádáte: kdo co dělá, jak dlouho to trvá, kam výsledek dojde, co je veřejné a co se děje s vašimi údaji.
-Co ještě nefunguje, je označené *připravujeme*.
 
 Kdo v textu vystupuje:
 
@@ -24,6 +23,7 @@ znovu. Hodí se i zápisy, které se vaší rodiny netýkají.
 | pull request | s gitem nebo s AI agentem (Claude Code, Codex …) | nové řádky v `knihy/<archiv>/<kniha>/precteno.tsv`; agent ho připraví sám podle [AGENTS.md](AGENTS.md) |
 | formulář „Nové čtení“ | bez gitu, s účtem na GitHubu | [Issues → Nové čtení](../../issues/new?template=nove-cteni.yml): odkaz na knihu a pod ním zápisy zkopírované z tabulky |
 | úprava v prohlížeči | s účtem na GitHubu | `precteno.tsv` knihy na GitHubu → tužka → nové řádky na konec → „Propose changes“ |
+| plugin `do-indexu` | s Claude Code a skillem [rodokmen](https://github.com/sarsonj/rodokmen-skill) | zápisy přečtené při práci na rodokmenu pošle pull requestem, nebo bez gitu formulářem „Nové čtení“ ([README](README.md#tady-na-githubu)) |
 | formulář zápisu na webu | bez účtu | [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis): kniha z indexu nebo odkaz na portál archivu, zápis po polích a doslovný text po řádcích; zápisy se sbírají do dávky |
 
 Co se pak stane:
@@ -47,7 +47,9 @@ Pravidla (co se smí měnit, lhůty, licence) jsou v [CONTRIBUTING.md](CONTRIBUT
 ## Přečtení celé knihy: přepis řádků v prohlížeči
 
 Chcete, aby se dalo hledat v celé knize vaší vesnice? Přepíšete 70 řádků jednoho písaře, model PP-OCRv6 se na nich
-naučí jeho ruku a přečte zbytek knihy. Funguje to u knih z Porta fontium (SOA Plzeň) a z Východočeských archivů
+naučí jeho ruku a přečte jeho část knihy. Hodí se na česky psané ruce 17.–18. století (kurent i latinka) a na latinu;
+německý kurent 19. století čte lépe TrOCR, který se zatím ladí jen
+[s Claudem nebo se skripty](#čtení-celé-knihy-s-claudem-nebo-se-skripty). Funguje to u knih z Porta fontium (SOA Plzeň) a z Východočeských archivů
 (VČA); stačí prohlížeč na stránce [Přepis řádků](https://pe-pan.github.io/matriky-index/cist.html).
 
 | krok | kdo | jak dlouho | co se stane |

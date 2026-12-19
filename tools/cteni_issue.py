@@ -996,9 +996,10 @@ KRAJE = {
     "Moravskoslezský": ["Bruntál", "Frýdek-Místek", "Karviná", "Nový Jičín", "Opava", "Ostrava-město"],
 }
 KRAJ_OKRESU = {o: k for k, okresy in KRAJE.items() for o in okresy}
-# Německy psaná kniha podle popisu (značky jazyka jako tools/ocr/kandidati.py a německé názvy matrik): na kurentu
-# doladěný model zatím nevedl (CTENI-KNIHY.md, Jaké písmo).
-NEMECKY = re.compile(r"německ|deutsch|kurent|taufbuch|trauungsbuch|sterbebuch|geburtsbuch|tauf-|trauungs-|sterbe-",
+# Německy psaná kniha podle popisu (značky jazyka jako tools/ocr/kandidati.py a německé názvy matrik): na německém
+# kurentu PP-OCRv6, který ladí workflow, nevedl (CTENI-KNIHY.md, Jaké písmo). „kurent“ sám jazyk neurčuje, česky
+# psané knihy 17.–18. století jsou většinou kurentem.
+NEMECKY = re.compile(r"německ|deutsch|taufbuch|trauungsbuch|sterbebuch|geburtsbuch|tauf-|trauungs-|sterbe-",
                      re.I)
 
 
@@ -1021,8 +1022,11 @@ def knihy_ke_cteni():
             elif jmeno and len(ruian.get(web.klic_obce(jmeno), ())) == 1:
                 okres = next(iter(ruian[web.klic_obce(jmeno)]))
             ocr = meta.get("ocr") or []
-            dolad = any(str(o.get("soubor", "")).startswith("ocr-pp6") for o in (ocr if isinstance(ocr, list) else [ocr])
-                        if isinstance(o, dict))
+            # čtení modelem doladěným na ruku (nebo startovním PP-OCRv6); ocr-trocr-kurrent*.tsv jsou zkušební čtení
+            # bez doladění
+            soubory = [str(o.get("soubor", "")) for o in (ocr if isinstance(ocr, list) else [ocr]) if isinstance(o, dict)]
+            dolad = any(f.startswith("ocr-pp6") or (f.startswith("ocr-trocr-") and not f.startswith("ocr-trocr-kurrent"))
+                        for f in soubory)
             roky = [int(r) for r in re.findall(r"(?<!\d)(1[0-9]{3})(?!\d)", str(meta.get("roky") or ""))]
             popis = f"{meta.get('nazev') or ''} {meta.get('obsah') or ''} {meta.get('poznamka') or ''}"
             # počty stejně jako v knihy.json z tools/web.py
@@ -1383,7 +1387,7 @@ def cmd_pr(a):
     else:
         titul = f"{kniha}: přepis řádků (ruce {', '.join(prepsane)}), trénink čeká"
     t = [f"Čtení knihy `{kniha}` z issue #{a.issue} (cesta 3 v CTENI-KNIHY.md, GitHub Actions). Řádky přepsali "
-         "čtenáři ve formuláři `prepis.html`; trénink, kontrolu přesnosti a čtení udělal workflow `cteni-trenink.yml` "
+         "čtenáři na webu indexu (`cist.html`) nebo ve formuláři `prepis.html`; trénink, kontrolu přesnosti a čtení udělal workflow `cteni-trenink.yml` "
          "(PP-OCRv6 doladěný krakenem na procesoru, řádky z rozložení TužkaOCR).", "",
          "| ruka | přepsal(a) | řádků trénink / kontrola | výsledek | přesnost znaků: doladěný / startovní / TužkaOCR |",
          "|---|---|---|---|---|"]

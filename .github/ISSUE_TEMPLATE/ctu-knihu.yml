@@ -17,7 +17,7 @@ body:
     id: rozsah
     attributes:
       label: Rozsah a způsob
-      description: Které snímky nebo roky a jak (PERO celé knihy, očima jen zásahy …).
+      description: Které snímky nebo roky a jak (doladěný PP-OCRv6 nebo TrOCR po rukách, PERO celé knihy, očima jen zásahy …).
       placeholder: snímky 1–302, PERO Czech Handwritten
   - type: input
     id: kdy

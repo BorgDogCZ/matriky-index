@@ -2,7 +2,7 @@
 name: pomoc-indexu
 description: >-
   Pomoc indexu matrik (pe-pan/matriky-index) zbylými tokeny: přečíst zápis, o který někdo prosí, nebo přepsat 70
-  řádků jednoho písaře připravené knihy, na kterých se pak na GitHubu sám doladí čtecí model a přečte zbytek knihy.
+  řádků jednoho písaře připravené knihy, na kterých se pak na GitHubu sám doladí čtecí model a přečte strany toho písaře.
   Bez instalace OCR, podklady jsou na webu indexu. Použij, když uživatel chce pomoct indexu matrik, má volné tokeny
   nebo limit, ptá se, co by mohl přečíst nebo přepsat, zmíní prosby o přečtení, „hledá čtenáře“ nebo přepis řádků.
 ---
@@ -15,7 +15,7 @@ Index matrik je veřejný soupis zápisů přečtených z matrik a dalších pra
 | práce | co uživatel dostane | tokeny (odhad) |
 |---|---|---|
 | **prosba o přečtení**: jeden zápis, o který někdo požádal | přečtený zápis v indexu, žadatel dostane zprávu | 0,1–0,3 milionu na zápis (neměřeno) |
-| **přepis řádků písaře**: 50 řádků na učení a 20 kontrolních | GitHub se na nich sám doladí, přečte všechny stránky toho písaře a výsledek napíše do issue knihy | 1–12 milionů na písaře (měřeno, model Opus 5.5, effort high; v cenách API 1,2–6 USD) |
+| **přepis řádků písaře**: 50 řádků na učení a 20 kontrolních | GitHub na nich sám doladí model PP-OCRv6 (u německého kurentu nejspíš nepovede), přečte všechny stránky toho písaře a výsledek napíše do issue knihy | 1–12 milionů na písaře (měřeno, model Opus 5.5, effort high; v cenách API 1,2–6 USD) |
 
 Celou knihu na vlastním počítači (stažení, rozdělení na písaře, trénink) dělá skill `cteni-knihy` v klonu indexu;
 sem patří jen to, co jde bez instalace.
@@ -28,8 +28,8 @@ Skripty: `"${CLAUDE_SKILL_DIR}/formular.py"` (spouštěj `python -I`; stahuje je
 Ukaž uživateli krátce obojí, s odhadem tokenů z tabulky, a zeptej se jednou otázkou:
 - co udělat (prosba / písař; písaře doporuč, když na přepis zbývá dost limitu),
 - jak ho uvést v indexu (jméno, přezdívka; k němu se připíše model a effort: `Jan Novák + claude-opus-5-5/high`),
-- jakým modelem přepisovat: Opus 5.5 s effortem high (doporučeno, na přepisu změřeno) nebo Fable (zatím neměřeno,
-  odhad tokenů nemáme). Effort xhigh se nevyplatí: na 20 řádcích se s high shodl na 95 % znaků.
+- jakým modelem přepisovat: Opus 5.5 s effortem high (doporučeno, na přepisu změřeno); Fable nečte lépe než Opus
+  a je dražší. Effort xhigh se nevyplatí: na 20 řádcích se s high shodl na 95 % znaků.
 
 Kolik ubere z limitu předplatného, ukáže https://claude.ai/settings/usage; řekni stav před prací a po ní. Bez
 souhlasu s odhadem nic nespouštěj.

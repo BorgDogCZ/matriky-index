@@ -32,7 +32,7 @@ se nepřepisuje ani nemaže, další se přidá vedle.
 | [kraken](https://kraken.re/) | Inria, EPHE | běží na vlastním počítači; čte modely PP-OCRv6 a dělí na řádky (blla) | – |
 | [PP-OCRv6](https://zenodo.org/records/21788405) | model pro kraken (Apache-2.0) | startovní model pro doladění; úhlednou ruku čte dobře i bez něj | `ocr-pp6start-<kniha>-<ruka>.tsv` |
 | PP-OCRv6 doladěný na ruku písaře | index (`tools/ocr`) | hlavní čtení tam, kde vede aspoň o 2 body přesnosti; [CTENI-KNIHY.md](../CTENI-KNIHY.md) | `ocr-pp6-<kniha>-<ruka>.tsv` |
-| [TrOCR pro kurent](https://huggingface.co/dh-unibe/trocr-kurrent) | Universität Bern (dh-unibe) | doladěný na ruku písaře na německém kurentu 19. století, kde PP-OCRv6 nestačí | `ocr-trocr-<kniha>-<ruka>.tsv` |
+| [TrOCR pro kurent](https://huggingface.co/dh-unibe/trocr-kurrent) | Universität Bern (dh-unibe) | doladěný na ruku písaře na německém kurentu 19. století, kde PP-OCRv6 nestačí | `ocr-trocr-<kniha>-<ruka>.tsv`; zkušební čtení bez doladění `ocr-trocr-kurrent*.tsv` |
 | Claude | Anthropic | nečte plošně: přepisuje řádky pro doladění, čte celé zápisy a zásahy ve strojovém textu (`precteno.tsv`) | – |
 
 Kolik knih a stran má které čtení, ukazují [statistiky](https://pe-pan.github.io/matriky-index/#statistiky).
@@ -40,8 +40,9 @@ Kolik knih a stran má které čtení, ukazují [statistiky](https://pe-pan.gith
 ## Jak funguje doladěný model
 
 Doladěný model je podle písma knihy buď PP-OCRv6 (česky psané ruce 17.–18. století, kurent i latinka, a latina), nebo
-TrOCR (německý kurent 19. století, který PP-OCRv6 nečte ani po doladění). Postup je u obou stejný; popsaný je na
-PP-OCRv6.
+TrOCR (německý kurent 19. století; na jediné zkoušené ruce, Rokytnice 138-11, PP-OCRv6 ani po doladění nevedl).
+Postup je u obou stejný; popsaný je na PP-OCRv6. Při přepisu řádků v prohlížeči se zatím ladí jen PP-OCRv6, TrOCR jen
+se skripty (`ocr.py dokonci --trocr`, [CTENI-KNIHY.md](../CTENI-KNIHY.md)).
 
 **PP-OCRv6** je obecný model pro rozpoznávání textu ve 44 jazycích (PaddleOCR, verze small, převedený pro kraken).
 Staré rukopisy se neučil, matriky bez doladění čte na 55–90 % znaků podle ruky. Ve srovnáních je to **startovní
@@ -62,22 +63,23 @@ startovním modelem ten. Postup krok za krokem popisuje [CTENI-KNIHY.md](../CTEN
 
 ## Výsledky pokusů
 
-Stav k 19. 12. 2026. Všechny pokusy o doladění, i neúspěšné, jsou v `doladeni.tsv` knih a v tabulce na stránce
-[statistik](https://pe-pan.github.io/matriky-index/#statistiky); tady je shrnutí podle písma.
+Stav k 19. 12. 2026. Pokusy o doladění od prosince 2026, i neúspěšné, jsou v `doladeni.tsv` knih a v tabulce na
+stránce [statistik](https://pe-pan.github.io/matriky-index/#statistiky); starší (Litomyšl 1314, Malý Bor 02, Opočno
+120-1) jen tady. Tady je shrnutí podle písma.
 
-**Výhrady:** kontrolních řádků bývá 8–31, jeden bod přesnosti je pár znaků a čísla jsou orientační (chyba několik
+**Výhrady:** kontrolních řádků bývá 7–41, nejčastěji 14–20, jeden bod přesnosti je pár znaků a čísla jsou orientační (chyba několik
 bodů). Vzorem je většinou přepis Clauda, který člověk nekontroloval. Dva běhy téhož doladění se liší až o 1,6 bodu.
 
 ### Přesnost znaků podle písma (%)
 
 | písmo | doladěný PP-OCRv6 | startovní PP-OCRv6 | TužkaOCR | PERO | jiné | knihy |
 |---|---|---|---|---|---|---|
-| čeština 17.–18. století, kurent i latinka | 76–90 | 64–77 | 67–79 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5 |
+| čeština 17.–18. století, kurent i latinka | 76–90 | 64–77 | 60–73 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5 |
 | latina 18. století, souvislý text | 81–89 | 75–83 | 74–80 | Kurrent 59–71, Czech Handwritten 75–82 | – | Deštné 24-4 88,4 a 88,6; Nový Hrádek 117-1 88,5 (PERO 71,0), 87,8, 81,2 |
 | úhledná ruka v latinské tabulce | 90,6 | 89,8 | 88,0 | – | – | Deštné 24-4: doladění přidalo 0,8 bodu |
 | latina v tabulce, 17. století | 86,8 | 71,6 | – | – | – | Nové Město n. M. 114-1 |
 | tištěná tabulka s ručními údaji | 83–86 | 74–81 | – | – | – | Česká Třebová 1944, Ústí nad Orlicí 2061 |
-| německý kurent 19. století, rychlý, v tabulce | 63,1 (nevede) | 55,5 | 63,8 | 65,8 | **TrOCR doladěný 72,7** (bez doladění 62,2); kraken german_handwriting doladěný 60,0; rec_bohemica doladěný 47,2 | Rokytnice v Orl. h. 138-11 |
+| německý kurent 19. století, rychlý, v tabulce | 63,1 (nevede) | 55,5 | 63,8 | 65,8 | **TrOCR doladěný 70,2, se 4 paprsky 72,7** (bez doladění 58,8 a 62,2); kraken german_handwriting doladěný 60,0; rec_bohemica doladěný 47,2 | Rokytnice v Orl. h. 138-11 |
 
 ### Nalezená slova
 
@@ -126,7 +128,7 @@ Claude je ve všech měřeních vzorem; jeho přesnost proti člověku změřen�
 |---|---|---|---|
 | čeština 17.–18. století, kurent i latinka | PERO Czech Handwritten; úzký úsek Transkribem Czech M1 | PP-OCRv6 doladěný na každou ruku, hledat ve všech čteních naráz | model jiné ruky bez kontroly; PERO Kurrent; Transkribus Old Czech; TrOCR bez doladění; kraken German |
 | latina 18. století | PERO Czech Handwritten | PP-OCRv6 doladěný; úhlednou ruku startovní model | TrOCR bez doladění |
-| německý kurent 19. století | PERO Kurrent | TrOCR doladěný na ruku (PP-OCRv6 nevede) | modely Transkribu pro němčinu |
+| německý kurent 19. století | PERO Kurrent | TrOCR doladěný na ruku (PP-OCRv6 na zkoušené ruce nevedl) | modely Transkribu pro němčinu |
 | latinka 19. století | PERO Czech Handwritten | nezkoušeno | – |
 | tisk, fraktura | PERO Czech Fraktur Printed | nezkoušeno | – |
 | hebrejština | – | – | všechny nástroje |

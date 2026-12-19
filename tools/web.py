@@ -685,6 +685,9 @@ def nazvy_jinych_cteni(text, ocr):
     out = []
     for cast in filter(None, (c.strip() for c in str(text).split(";"))):
         klic, _, hodnota = cast.partition(" ")
+        if re.fullmatch(r"[\d.,]+", klic) and not hodnota:
+            # bez klíče: model doladěný na jiné knize (poznámka pokusu to vysvětluje)
+            klic, hodnota = "jiný model", klic
         info = [o for o in ocr if isinstance(o, dict) and o.get("soubor", "ocr-pero.tsv") == f"ocr-{klic}.tsv"]
         nazev = klic
         if info:

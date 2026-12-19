@@ -172,7 +172,7 @@ function uvod() {
         naučí se z nich číst celou knihu toho písaře. Výsledek pak pomůže všem, kdo v knize hledají své předky.</p>
       <div class="velke">
         <a href="#vybrat"><b>1. Vybrat knihu</b>Najdete knihu své obce nebo farnosti a požádáte o ni. Připravená bude za
-          několik hodin.</a>
+          několik hodin, z Porta fontium i za několik dní.</a>
         <a href="#cist"><b>2. Číst připravenou knihu</b>Vyberete si knihu, která je připravená, a přepíšete její řádky
           přímo tady na stránce.</a>
         <a href="#zapis"><b>Poslat přečtené zápisy</b>Přečetli jste zápis ve skenu matriky? Pošlete ho do indexu,
@@ -242,11 +242,11 @@ function stavKnihy(k) {
   if (k.stav === "ceka") return `<span class="stitek">čeká na správce</span>`;
   return "";
 }
-// Jak dobře knihu model přečte: ověřené je české a latinské písmo 17. a 18. století, na německém kurentu
-// doladěný model nevedl a písmo 19. století zatím nikdo nezkoušel (CTENI-KNIHY.md, Jaké písmo).
+// Jak dobře knihu přečte PP-OCRv6, který se tu ladí: česky psané ruce (kurent i latinka) a latinu 17. a 18. století čte
+// dobře, na německém kurentu 19. století nevedl a jiné písmo 19. století zatím nikdo nezkoušel (CTENI-KNIHY.md, Jaké písmo).
 const vhodna = k => !k.nemecky && k.od != null && k.od < 1800;
 function pismoKnihy(k) {
-  if (k.nemecky) return `<span class="stitek varovani">psaná německy: počítač ji zatím čte hůř</span>`;
+  if (k.nemecky) return `<span class="stitek varovani">psaná německy: v prohlížeči ji počítač čte hůř</span>`;
   if (k.od == null || k.od >= 1800) return `<span class="stitek">19. století: zatím nevyzkoušeno</span>`;
   return `<span class="stitek ok">písmo, které počítač čte nejlépe</span>`;
 }
@@ -282,10 +282,12 @@ function vybrat() {
       <p>Napište obec nebo farnost, nebo knihu najděte podle kraje a okresu. Nabízíme matriky ze dvou archivů, které umíme
         stáhnout: Porta fontium (Plzeňsko) a Východočeské archivy.</p>
       <details class="small" open><summary><b>Které knihy jdou nejlépe</b></summary><ul>
-        <li><span class="stitek ok">písmo, které počítač čte nejlépe</span> česká a latinská kurzíva 17. a 18. století:
-          po vašem přepisu počítač přečte zhruba 80–88 % znaků.</li>
-        <li><span class="stitek varovani">psaná německy</span> německý kurent počítač zatím čte hůř než jiné nástroje;
-          váš přepis se uloží, ale čtení celé knihy nejspíš nepomůže.</li>
+        <li><span class="stitek ok">písmo, které počítač čte nejlépe</span> česky psané ruce (kurent i latinka) a latina
+          17. a 18. století: po vašem přepisu počítač přečte zhruba 76–90 % znaků.</li>
+        <li><span class="stitek varovani">psaná německy</span> německý kurent: tady se ladí PP-OCRv6, který ho čte hůř
+          než PERO. Lépe ho čte TrOCR, který se zatím ladí jen se skripty
+          (<a href="https://github.com/pe-pan/matriky-index/blob/main/CTENI-KNIHY.md#jaké-písmo">návod</a>); váš přepis se
+          uloží a poslouží i jemu.</li>
         <li><span class="stitek">19. století</span> pozdější písmo zatím nikdo nezkoušel; může to vyjít, nebo ne.</li>
         <li>Knihy <b>Východočeských archivů</b> se připraví samy za několik hodin. U knih z <b>Porta fontium</b> přípravu
           schvaluje správce (stahování z tohoto archivu jen s jeho souhlasem), takže to může trvat i dny.</li>
@@ -335,8 +337,9 @@ async function zadost(id, misto, tlacitko) {
   const k = kniha(id);
   misto.innerHTML = `<div class="zadost">
     <p><b>Žádost o knihu ${esc(nazevKnihy(k))}</b></p>
-    ${k && k.nemecky ? `<div class="zprava chyba small">Tato kniha je podle popisu psaná německy. Německý kurent počítač
-      zatím čte hůř než jiné nástroje: váš přepis se do indexu uloží, ale čtení celé knihy nejspíš nevyjde. Máte-li na
+    ${k && k.nemecky ? `<div class="zprava chyba small">Tato kniha je podle popisu psaná německy. Německý kurent model,
+      který se tu ladí (PP-OCRv6), čte hůř než PERO: váš přepis se do indexu uloží, ale čtení celé knihy nejspíš nevyjde.
+      Lépe ho čte TrOCR, který se zatím ladí jen se skripty; váš přepis poslouží i jemu. Máte-li na
       výběr, zvolte raději knihu psanou česky nebo latinsky z 17. nebo 18. století.</div>` : ""}
     ${k && !k.nemecky && (k.od == null || k.od >= 1800) ? `<div class="zprava small" style="background:var(--accent-bg)">Kniha
       je z 19. století; takové písmo jsme zatím nezkoušeli. Váš přepis se uloží v každém případě, ale jestli se podle něj
@@ -459,6 +462,8 @@ async function prepis(id, ruka) {
         <li>Zkratky nerozvádějte a pište i s tečkou; dlouhé s pište jako „s“; dělicí znaménko na konci řádku vynechte.</li>
         <li>V latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ). Zkratkovou čárku
           nebo vlnovku nad písmenem (Āna za Anna) vynechte, zkratku „et“ podobnou písmenu A nebo &amp; pište „et“.</li>
+        <li>V kurentu pište ß jako ß a přehlásky jen tam, kde jsou napsané; oblouček nad u a čárku zdvojení nad m a n
+          vynechte (pište jedno písmeno); dělicí znaménko „=“ na konci i na začátku řádku vynechte.</li>
         <li>Co nepřečtete jistě, označte <b>nejisté</b> a do poznámky napište proč. Řádek s přeškrtnutým nebo cizím textem
           nebo špatně vyříznutý označte <b>vyřadit</b>.</li>
         <li>Obrázek řádku zvětšíte kliknutím. Tlačítko <b>Celá strana</b> ukáže stranu, ze které řádek je, s řádkem
@@ -629,7 +634,7 @@ async function prepis(id, ruka) {
       ulozene.pis("cteni-jmeno", jm);
       pridejMoje({ typ: "prepis", kniha: id, ruka });
       vysl.innerHTML = `<div class="zprava ok">Děkujeme! Přepis je odeslaný. Do pár minut ho převezme index; počítač se z něj pak
-        naučí číst zbytek knihy. Jak to dopadlo, uvidíte v rámečku „Moje knihy“ na <a href="#">úvodní stránce</a>${email ? " a přijde vám e-mail" : ""}.</div>`;
+        naučí číst strany tohoto písaře. Jak to dopadlo, uvidíte v rámečku „Moje knihy“ na <a href="#">úvodní stránce</a>${email ? " a přijde vám e-mail" : ""}.</div>`;
     } catch (err) {
       e.target.disabled = false;
       vysl.innerHTML = `<div class="zprava chyba">Přepis se nepodařilo odeslat: ${esc(err.message)}. Nic se neztratilo, přepis
@@ -668,8 +673,8 @@ async function vysledek(id, ruka) {
   if (!hotovo) text = `<p>Děkujeme! Váš přepis (${num(v.trenink)} řádků na učení, ${num(v.kontrola)} kontrolních) je v indexu.
     Počítač se z něj teď učí; to trvá jednu až tři hodiny. Pak se tu ukáže, jak čte.</p>`;
   else if (v.stav === "nevede") text = `<p>Děkujeme! Počítač se z vašeho přepisu učil, ale tohoto písaře čte pořád hůř
-    nebo stejně jako jiné nástroje, proto jeho čtení do indexu nedáváme. Váš přepis v indexu zůstává a poslouží, až bude
-    lepší výchozí model.</p>`;
+    nebo stejně jako jiné nástroje, proto jeho čtení do indexu nedáváme. Váš přepis v indexu zůstává a dá se na něm doladit
+    jiný model (u německého kurentu TrOCR, zatím se skripty).</p>`;
   else text = `<p>Děkujeme! Z vašeho přepisu se počítač naučil číst tohoto písaře a přečetl jeho úseky
     knihy.${v.zverejneno ? "" : " Výsledek teď kontroluje správce indexu; na webu bude, až ho schválí."}</p>`;
   app.innerHTML = `<div class="panel">${titul}${text}

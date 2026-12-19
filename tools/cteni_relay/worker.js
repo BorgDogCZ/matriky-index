@@ -562,9 +562,9 @@ const ZPRAVY = {
       + `Formulář s řádky k přepisu najdete zde:\n${odkaz}\n\nDěkujeme!\nIndex matrik`,
   }),
   precteno: (z, odkaz) => ({
-    predmet: `Kniha ${z.kniha} je přečtená`,
-    text: `Dobrý den,\n\nz řádků, které jste přepsal(a) v knize ${z.kniha}, se doladil čtecí model a výsledek je `
-      + `v indexu. Jak model čte a celý strojově přečtený text najdete zde:\n${odkaz}\n\n`
+    predmet: `Výsledek učení na vašem přepisu: ${z.kniha}`,
+    text: `Dobrý den,\n\nz řádků, které jste přepsal(a) v knize ${z.kniha}, se učil čtecí model. Jak čte a jestli `
+      + `jeho čtení přibylo do indexu, najdete zde:\n${odkaz}\n\n`
       + `Děkujeme za vaši práci!\nIndex matrik`,
   }),
   kniha: (z, odkaz) => ({

@@ -37,9 +37,10 @@ nejdřív zkontroluj náhled jednoho souboru. Číslo v názvu souboru je čísl
 
 1. `/layout_analysis/select_layout/<dokument>` → **Handwritten layout** → Submit. Rozbor po OCR znovu spustit nejde
    (pak nový dokument).
-2. Po dokončení `/ocr/select_ocr/<dokument>`: řádky (`baseline_id`) **Universal**; OCR **Kurrent (German, Czech)**
-   pro kurent (německé i české zápisy), **Czech Handwritten** pro latinku (latina, čeština 2. pol. 19. stol.); jazykový
-   model NONE. Handwritten layout najde jen oblasti, řádky hledá až baseline model: bez něj OCR skončí „OCR completed“
+2. Po dokončení `/ocr/select_ocr/<dokument>`: řádky (`baseline_id`) **Universal**; OCR **Czech Handwritten**
+   pro česky psané ruce (kurent i latinka) a latinu, **Kurrent (German, Czech)** pro německý kurent; jazykový model
+   NONE. Na české ruce 17. století našel Czech Handwritten asi čtyřikrát víc jmen než Kurrent a latinu čte o 11–17 bodů
+   znaků lépe ([docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md#doporučení-podle-písma)). Handwritten layout najde jen oblasti, řádky hledá až baseline model: bez něj OCR skončí „OCR completed“
    s nulou řádků a dokument je třeba nahrát znovu.
 3. Stav je v `/document/documents`. Doba závisí na vytížení serveru: obvykle minuty až desítky minut na stovky stran.
 

@@ -11,8 +11,9 @@ skončilo i v původním repozitáři, ne jen v tomto klonu. Postupuj takto.
   skripty volají `slusne.urlopen()` / `slusne.get()`. Archiv, který nestíhá nebo blokuje, nech být
   (`python tools/scan/slusne.py zablokuj <server> <hodin>`); blokaci neobcházej.
 - Velké knihy čti nejdřív strojově (PERO OCR, [PERO.md](PERO.md); nástroje a co čte které písmo:
-  [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md)) a očima jen zásahy. Českou kurzívu
-  17.–18. století přečte lépe model doladěný na ruce písařů: skill `cteni-knihy` (`.claude/skills/cteni-knihy/`)
+  [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md)) a očima jen zásahy. Česky psané ruce
+  17.–18. století (kurent i latinku) a latinu přečte lépe PP-OCRv6 doladěný na ruce písařů, německý kurent 19. století
+  TrOCR doladěný na ruku: skill `cteni-knihy` (`.claude/skills/cteni-knihy/`)
   nad skripty `tools/ocr/`, návod pro lidi v [CTENI-KNIHY.md](CTENI-KNIHY.md).
 - Plugin pro Claude Code (`/plugin marketplace add pe-pan/matriky-index`, skilly v `plugin/skills/`): `do-indexu`
   pošle do indexu zápisy z projektu skillu rodokmen, `pomoc-indexu` čte prosby o přečtení a přepisuje řádky písařů,

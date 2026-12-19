@@ -19,6 +19,10 @@ klonu. Přečtené zápisy se hodí, i když se netýkají vaší rodiny – pr�
    zápisy po polích a doslovný text po řádcích, odeslané v dávce. Issue „Nové čtení“ z nich založí bot a dál to běží
    jako u cesty 2; co se děje krok za krokem, popisuje [JAK-TO-FUNGUJE.md](JAK-TO-FUNGUJE.md).
 
+Zápisy přečtené při práci na rodokmenu se skillem [rodokmen](https://github.com/sarsonj/rodokmen-skill) pošle plugin
+`do-indexu` pro Claude Code (viz [README](README.md#tady-na-githubu)) pull requestem, nebo bez gitu formulářem
+„Nové čtení“.
+
 Než začnete číst celou knihu, podívejte se do [PREHLED.md](PREHLED.md) a `python tools/hledej.py`, jestli už přečtená
 není, a založte Issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“), ať ji nečte někdo další souběžně. Do popisu
 pull requestu, který knihu dočte, napište `Closes #<číslo issue>`; GitHub issue po sloučení zavře sám.

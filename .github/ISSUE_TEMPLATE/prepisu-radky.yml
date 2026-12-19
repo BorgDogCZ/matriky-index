@@ -17,8 +17,8 @@ body:
       label: Jaké písmo čtete
       multiple: true
       options:
-        - česká kurzíva 17.–18. století
-        - česká kurzíva 19. století
+        - česky psané ruce 17.–18. století (kurent i latinka)
+        - česky psané ruce 19. století
         - latina
         - německý kurent
     validations:

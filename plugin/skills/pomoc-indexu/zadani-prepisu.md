@@ -12,10 +12,10 @@ odstavec „Celé zápisy“ i jeho počet v závěrečné odpovědi a u soubor�
 
 ---
 
-Přepiš řádky matriky pro doladění čtecího modelu (PP-OCRv6). Pracuj jen s místními soubory: nic nestahuj,
+Přepiš řádky matriky pro doladění čtecího modelu (PP-OCRv6, u německého kurentu TrOCR). Pracuj jen s místními soubory: nic nestahuj,
 nespouštěj žádné další agenty (nástroj Agent nepoužívej), nic necommituj a neměň nic mimo `<RUCE>`.
 
-Kniha: <archiv, signatura, farnost, druh a roky>. Jazyk a písmo: <česky / latinsky / německy, kurzíva / kurent>;
+Kniha: <archiv, signatura, farnost, druh a roky>. Jazyk a písmo: <česky / latinsky / německy; kurent / latinka>;
 <formule zápisu, např. „Per me … baptisatus est … filius … Lev: … Test: …“>. Ruka <ruka>: <kdo píše a od kdy,
 souvislý text nebo tabulka>.
 

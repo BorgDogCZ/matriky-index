@@ -5,7 +5,7 @@ knize? Vyberte si knihu vesnice, města nebo čtvrti podle svého a pomozte ji c
 přepíšete 70 řádků jednoho písaře (nebo to necháte udělat Clauda či jiný AI model), nebo půjčíte na pár hodin svůj
 počítač. Vašich 70 přečtených řádků poslouží jako trénink pro automatické čtení celého zbytku knihy: AI model se
 z vašeho čtení naučí číst zbytek textu stejného písaře. Podle našich zkušebních čtení takto natrénovaný model přečte
-správně zhruba 80–88 % znaků. Navíc je to mnohem levnější než číst celou knihu Claudem.
+správně zhruba 76–90 % znaků. Navíc je to mnohem levnější než číst celou knihu Claudem.
 
 ## Kterou cestou
 
@@ -24,11 +24,12 @@ Obecné modely – [PERO OCR](https://pero-ocr.fit.vutbr.cz/) (FIT VUT Brno), [T
 (model Czech Handwriting M1) a [TužkaOCR](https://github.com/moravianlibrary/TuzkaOCR) (Moravská zemská knihovna) –
 přečtou ze slov s velkým písmenem v těchto knihách zhruba čtvrtinu až polovinu. Zkoušeli jsme i
 [TrOCR pro kurent](https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII) a německý model nástroje
-[kraken](https://kraken.re/); na české kurzívě čtou hůř než PERO. Na německém kurentu naopak doladěný TrOCR PERO
-předběhl (viz [Jaké písmo](#jaké-písmo)). Přehled všech nástrojů a výsledků: [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md).
+[kraken](https://kraken.re/); na česky psaných rukou 17.–18. století (kurent i latinka) čtou bez doladění hůř než
+PERO a TrOCR do nich dosazuje německá slova. Na německém kurentu 19. století naopak doladěný TrOCR PERO předběhl (viz [Jaké písmo](#jaké-písmo)). Přehled všech nástrojů a výsledků: [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md).
 
 Model [PP-OCRv6](https://zenodo.org/records/21788405) (kraken, Apache-2.0) **doladěný na 50 řádcích jedné ruky** čte
-tu ruku o 10–15 bodů přesnosti znaků lépe a najde o 14–27 bodů víc jmen než PERO; spolu s PERO najde nejvíc. Na
+tu ruku lépe než PERO: česky psané ruce zhruba o 15–30 bodů přesnosti znaků, latinu o 5–6 bodů proti modelu PERO
+Czech Handwritten; najde o 14–27 bodů víc jmen; spolu s PERO najde nejvíc. Na
 jiného písaře se zisk přenese, jen když píše podobně, proto se kniha dělí na úseky podle rukou a model se ladí na
 každou ruku zvlášť. Výsledek se do indexu zapíše jako další strojové čtení (`ocr-pp6-<kniha>-<ruka>.tsv`) vedle PERO
 a hledá se v něm `tools/hledej.py` jako dosud.
@@ -231,36 +232,39 @@ start pro podobnou ruku a správce indexu o něj může požádat.
 
 ## Jaké písmo
 
-Doladěný model vychází z **PP-OCRv6 small** (PaddleOCR, převedený pro kraken, [Zenodo 10.5281/zenodo.21788405](https://zenodo.org/records/21788405),
+Doladěný model vychází podle písma z **PP-OCRv6 small** (česky psané ruce 17.–18. století, kurent i latinka,
+a latina) nebo z TrOCR (německý kurent 19. století, viz níže). PP-OCRv6 small (PaddleOCR, převedený pro kraken, [Zenodo 10.5281/zenodo.21788405](https://zenodo.org/records/21788405),
 Apache-2.0, 13 MB). Je to obecný model pro rozpoznávání textu ve 44 jazycích, ne model pro staré rukopisy; bez doladění
 čte matriky na 55–90 % znaků podle písma. Jde ladit i od modelu, který už je doladěný na jiné knize téže farnosti nebo
 podobné ruky (`ocr.py --model <soubor> dokonci …`); ve výzkumu to přidalo asi 4 body, v Novém Městě nad Metují 114-2 vedlo
 k 86,0 % proti 64,4 % startu.
 
 Výsledky dosavadních pokusů (podíl správně přečtených znaků na kontrolních řádcích, které model při tréninku neviděl;
-všechny pokusy jsou v `doladeni.tsv` knih):
+pokusy od prosince 2026 jsou v `doladeni.tsv` knih, starší (Litomyšl 1314, Malý Bor 02, Opočno 120-1) jen v tomto
+shrnutí):
 
 | písmo | doladěný model | startovní model | příklady |
 |---|---|---|---|
-| česká kurzíva 17.–18. století, souvislý text | 80–90 % | 64–83 % | Nový Hrádek 117-1 88,5 % (PERO 71,0 %), Nové Město n. M. 114-1 89,8 %, 114-4 87,7 %, Opočno 120-1 80,8 % (Transkribus 71,1 %) |
-| latina 18. století, souvislý text | 88–89 % | 75–83 % | Deštné 24-4: 88,4 a 88,6 %, jmen 50–54 % proti 9–38 % u startu |
-| kurzíva v latinské tabulce | 86,8 % | 71,6 % | Nové Město n. M. 114-1, křty 1652 |
+| česky psané ruce 17.–18. století (kurent i latinka), souvislý text | 76–90 % | 64–77 % | Nové Město n. M. 114-1 89,8 %, 114-4 87,7 %, Opočno 120-1 80,8 % (Transkribus 71,1 %) |
+| latina 18. století, souvislý text | 81–89 % | 75–83 % | Deštné 24-4: 88,4 a 88,6 %, jmen 50–54 % proti 9–38 % u startu; Nový Hrádek 117-1 88,5 % (PERO Kurrent 71,0 %) |
+| latina v tabulce, 17. století | 86,8 % | 71,6 % | Nové Město n. M. 114-1, křty 1652 |
 | tištěná tabulka s ručně psanými údaji | 83–86 % | 74–81 % | Česká Třebová 1944, Ústí nad Orlicí 2061 |
 | úhledná ruka, kterou už čte startovní model | 89–91 % | 81–90 % | Deštné 24-4 (latinská tabulka) +0,8 bodu, Ústí nad Orlicí (latina) jen vyrovnal TužkuOCR |
-| německý kurent, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 %, doladěný model kurentu 60,0 % |
-| totéž, start TrOCR pro kurent 19. století | 72,7 % | 62,2 % | Rokytnice 138-11, jako jediné čtení kurentu předběhlo PERO |
+| německý kurent 19. století, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 %, doladěný model kurentu 60,0 % |
+| totéž, start TrOCR pro kurent 19. století | 70,2 % (s paprskovým hledáním 72,7 %) | 58,8 % (62,2 %) | Rokytnice 138-11, jako jediné čtení této ruky předběhlo PERO |
 
-- **Nejvíc pomáhá** u rychlé, osobité ruky české kurzívy nebo latiny, kterou startovní model čte špatně: proti PERO
-  o 10–17 bodů znaků a o 14–27 bodů víc nalezených jmen.
+- **Nejvíc pomáhá** u rychlé, osobité česky psané ruky (kurent i latinka) nebo latiny, kterou startovní model čte špatně: proti PERO
+  o 15–30 bodů znaků (u latiny proti PERO Czech Handwritten o 5–6) a o 14–27 bodů víc nalezených jmen.
 - **Nic nepřidá** u úhledné ruky, kterou startovní model čte dobře; takovou ruku stačí přečíst startovním modelem
   (`ocr.py dokonci … --bez-treninku`, `shoda.tsv` to doporučí sám).
-- **Na německém kurentu potřebuje jiný start.** V Rokytnici (farář F. Schmid, 1835–1857) PP-OCRv6 kurent skoro
-  nezná a 45 řádků to nedohnalo (63,1 % proti 65,8 % PERO). Nepomohl ani start z modelů krakenu učených na kurentu:
+- **Na německém kurentu 19. století potřebuje jiný start.** V Rokytnici (farář F. Schmid, 1835–1857) PP-OCRv6 tuto
+  ruku skoro nečte (55,5 %) a 45 řádků to nedohnalo (63,1 % proti 65,8 % PERO). Nepomohl ani start z modelů krakenu učených na kurentu:
   [german_handwriting](https://zenodo.org/records/7933463) (UB Mannheim) se doladěním zlepšil z 33,6 na 60,0 %,
   [rec_bohemica](https://zenodo.org/records/11673242) (AV ČR, hlavně německé židovské matriky z Čech) z 22,6 na
   47,2 % (`-r 5e-4`, 60 epoch; přesnost na ověřovacích řádcích stojí od 30. epochy).
   Fungoval [TrOCR pro kurent 19. století](https://huggingface.co/dh-unibe/trocr-kurrent) (Univerzita v Bernu, MIT,
-  1,3 GB, knihovna transformers): bez doladění 62,2 %, po doladění na stejných 45 řádcích **72,7 %**, na 8 jistě
+  1,3 GB, knihovna transformers): s paprskovým hledáním bez doladění 62,2 %, po doladění na stejných 45 řádcích
+  **72,7 %** (bez paprsků 58,8 a 70,2 %), na 8 jistě
   přepsaných řádcích 82,0 % proti 74,6 % PERO. Nejlepší byla 6. epocha, asi 7 minut na procesoru (`lr 3e-5`,
   dávka 4, lehké natočení a roztažení výřezů); model se přeučí rychle, epocha se proto vybírá podle 7 odložených
   tréninkových řádků.
@@ -270,9 +274,10 @@ všechny pokusy jsou v `doladeni.tsv` knih):
   písmo dává do výřezu kus sousedního řádku, jiná ruka kurentu může dopadnout jinak.
 - **Jen na ruku, na kterou se ladilo.** Na ruce jiného písaře může číst hůř než PERO (Litomyšl 1314), proto se ladí
   každá ruka zvlášť a čtení se zapíše jen tam, kde model vede aspoň o 2 body (`--min-naskok`).
-- **Nezkoušeno:** latinka 19. století, další ruce kurentu, hebrejština, tisk.
+- **Nezkoušeno:** doladěný TrOCR na česky psaných rukou, další ruce německého kurentu 19. století, latinka
+  19. století, tisk (fraktura); hebrejštinu nečte nic.
 
-Kontrolních řádků bývá 8–20, čísla jsou proto orientační (chyba kolem několika bodů). Kdo zkusí jiné písmo, napište
+Kontrolních řádků bývá 7–41, nejčastěji 14–20, čísla jsou proto orientační (chyba kolem několika bodů). Kdo zkusí jiné písmo, napište
 výsledek do issue knihy; `doladeni.tsv` ho zapíše i tak.
 
 ## Kontrola mimo vaše počítače

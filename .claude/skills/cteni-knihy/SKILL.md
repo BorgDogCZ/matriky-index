@@ -1,7 +1,7 @@
 ---
 name: cteni-knihy
 description: >-
-  Přečte celou knihu matrik v české kurzívě 17.–18. století strojově, modely PP-OCRv6 doladěnými na jednotlivé ruce
+  Přečte celou knihu matrik (česky psané ruce 17.–18. století, kurent i latinka, a latinu) strojově, modely PP-OCRv6 doladěnými na jednotlivé ruce
   písařů (německý kurent modelem TrOCR), a výsledek zapíše do indexu jako další strojové čtení (ocr-pp6-….tsv,
   ocr-trocr-….tsv): stažení skenů, rozdělení na řádky,
   úseky podle písařů, přepis 50+20 řádků na ruku, trénink, kontrola přesnosti, čtení a pull request. Na začátku se
@@ -16,12 +16,12 @@ Skripty jsou v `tools/ocr/` (přehled: `python tools/ocr/ocr.py --help`); návod
 počítač, správce) je v [CTENI-KNIHY.md](../../../CTENI-KNIHY.md) – když člověk chce dělat jen část, pošli ho tam.
 Knihu z Porta fontium nebo VČA, ve které chce člověk jen přepsat řádky v prohlížeči, umí celou GitHub (cesta 3:
 stránka https://pe-pan.github.io/matriky-index/cist.html, trénink se spustí sám po převzetí přepisu); pak nic
-nespouštěj, jen ho tam pošli. Skill je spouští a dělá mezi nimi to, co
+nespouštěj, jen ho tam pošli. GitHub ladí jen PP-OCRv6; německý kurent 19. století laď tady s `--trocr`. Skill je spouští a dělá mezi nimi to, co
 stroj sám neudělá: kontrolu hranic písařů a přepis řádků, pokud si je nevzal člověk. Pravidla indexu
 z [AGENTS.md](../../../AGENTS.md) platí i tady (pole `cetl`, věkové hranice, pull request jen se souhlasem).
 
-Proč takhle: model doladěný na 50 řádcích jedné ruky čte tu ruku o 10–15 bodů přesnosti znaků lépe než nedoladěný
-model, TužkaOCR i Transkribus a najde o 14–27 bodů víc jmen než PERO. Na jinou ruku se zisk přenese, jen když píše
+Proč takhle: model doladěný na 50 řádcích jedné ruky čte tu ruku zpravidla o 3–20 bodů přesnosti znaků lépe než
+nedoladěný model, TužkaOCR i Transkribus a najde o třetinu až dvakrát víc vzácných slov než PERO. Na jinou ruku se zisk přenese, jen když píše
 podobně; jinak čte hůř než PERO. Proto se ladí po úsecích jedné ruky a před zápisem se ověří na kontrolních řádcích.
 
 ## 1. Na začátku: co chce člověk udělat sám
@@ -63,10 +63,10 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
   podle popisu, strojová čtení, zápisy očima). Ukázkové snímky neotvírej, písmo napoví jazyk a roky.
 - Nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index --search "Čtu"` (jeden dotaz na všechny knihy).
   Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
-- Ověřeno na české kurzívě 17.–18. století a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
+- Ověřeno na česky psaných rukou 17.–18. století (kurent i latinka) a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
   než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo). Na německém
   kurentu (Rokytnice 138-11, tabulka) PP-OCRv6 doladěný na 45 řádcích nevedl (63,1 % proti TužkaOCR 63,8 % a PERO
-  65,8 %), TrOCR na týchž řádcích ano (70,2 %): kurent laď s `--trocr` (oddíl 7). Kontrola v oddílu 7 ukáže, jestli
+  65,8 %), TrOCR na týchž řádcích ano (70,2 %): německý kurent 19. století laď s `--trocr` (oddíl 7). Kontrola v oddílu 7 ukáže, jestli
   model vede; výsledek zapiš do issue knihy.
 - Kniha, kterou index ještě nemá: založ `knihy/<archiv>/<kniha>/kniha.yaml` podle AGENTS.md („Nová kniha“).
 - Do indexu se zapisuje jen to, co dovolují pravidla AGENTS.md; skripty sami dodržují limity archivů.
@@ -159,7 +159,7 @@ v `kniha.yaml` a `tools/kontrola.py`.
 - Německý kurent: přidej `--trocr`. Ladí se TrOCR dh-unibe/trocr-kurrent (`ruce/<ruka>/trocr/`, 1,3 GB), trénink
   skončí po 5 epochách bez zlepšení (15–30 min na 16 jádrech), čtení trvá asi 0,6 s na řádek (ruka s 10 000 řádky
   asi 1,5–2 h) a zapíše `ocr-trocr-<kniha>-<ruka>.tsv`. Přerušené čtení pokračuje, kde skončilo. `--paprsky 4` čte
-  o 2–3 body přesněji a 3× déle. Bez doladění (`--bez-treninku`) TrOCR nejde, čte kurent hůř než PERO.
+  o 2–3 body přesněji a 3× déle. Bez doladění (`--bez-treninku`) TrOCR nejde, čte německý kurent hůř než PERO.
 - Model vede, když je na kontrolních řádcích aspoň o 2 body přesnosti znaků lepší než startovní model, TužkaOCR
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Každý pokus o ruku, i neúspěšný, zapíše `dokonci` jako řádek do `knihy/<archiv>/<kniha>/doladeni.tsv` (přesnost

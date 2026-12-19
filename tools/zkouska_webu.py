@@ -65,8 +65,8 @@ with tempfile.TemporaryDirectory() as tmp:
          "hlavní čtení strany: nejlepší čtení, které stranu má")
     over([c["druh"] for c in cteni][2:] == ["Transkribus", "PERO OCR", "TrOCR bez doladění"],
          "druh čtení: nástroj, u PP-OCRv6 a TrOCR i s doladěním nebo bez")
-    over(web.nazvy_jinych_cteni("pero 58.8; PERO asi 55.0", ocr) == [["PERO Czech Handwritten", "58,8"],
-                                                                    ["PERO", "asi 55,0"]],
+    over(web.nazvy_jinych_cteni("pero 58.8; PERO asi 55.0; 72.0", ocr) == [["PERO Czech Handwritten", "58,8"],
+                                                                          ["PERO", "asi 55,0"], ["jiný model", "72,0"]],
          "jiná čtení pokusu: model čtení z kniha.yaml, neznámý text beze změny")
     over(sum(n for _, n in strany.values()) == 143, "pokrytí počítá každou stranu jednou (součet čtení by byl 264)")
 

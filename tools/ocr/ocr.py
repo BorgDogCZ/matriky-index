@@ -236,7 +236,7 @@ def dokonci(a):
     ruka = d / "ruce" / a.ruka
     if a.bez_treninku:
         if a.trocr:
-            sys.exit("--trocr --bez-treninku nejde: startovní TrOCR bez doladění čte kurent hůř než PERO")
+            sys.exit("--trocr --bez-treninku nejde: startovní TrOCR bez doladění čte německý kurent hůř než PERO")
         nazev = volne_jmeno(a.kniha, a.nazev or f"pp6start-{Path(a.kniha).name[:12].lower()}-{a.ruka}")
         cist_a_zapsat(a, d, start_model(a), nazev, "--bez-treninku")
         import csv

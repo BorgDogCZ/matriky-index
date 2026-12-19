@@ -26,8 +26,9 @@ knihy/<archiv>/<kniha>/
   ocr-pero.tsv    strojový text z PERO: snímek, soubor, strana (L/R), řádek, obdélník x/y/šířka/výška v pixelech
                   obrázku, jistota (0–1), text – nekontrolovaný, s chybami
   stranky.tsv     stránky čtení ocr-pero.tsv: snímek, soubor, rozměry nahraného obrázku, počet řádků
-  ocr-<cteni>.tsv,  další strojová čtení téže knihy (jiný nástroj nebo model, např. ocr-transkribus-czech-m1.tsv,
-  stranky-<cteni>.tsv   ocr-scribblesense.tsv) ve stejném formátu; každé čtení má vlastní dvojici souborů
+  ocr-<cteni>.tsv,  další strojová čtení téže knihy (jiný nástroj nebo model, např. ocr-pero-czech.tsv,
+  stranky-<cteni>.tsv   ocr-transkribus-czech-m1.tsv, doladěné ocr-pp6-<kniha>-<ruka>.tsv a ocr-trocr-<kniha>-<ruka>.tsv,
+                  startovní ocr-pp6start-<kniha>-<ruka>.tsv) ve stejném formátu; každé čtení má vlastní dvojici souborů
   precteno.tsv    zápisy přečtené očima (formát níže)
   snimky.tsv      jen Porta fontium: snímek (pořadí na portálu) a soubor obrázku; z tools/scan/pf_snimky.py
   opravy.tsv      opravy strojového čtení (viz Vrstvy a opravy)
@@ -56,11 +57,14 @@ tools/
                   nebo z formuláře na webu, podklady formulářů a data stránky web/cist.html, plán a výsledky
                   tréninku, popis pull requestu (workflow cteni-priprava.yml, cteni-prepis.yml, cteni-trenink.yml,
                   cteni-zverejneno.yml; společné kroky v cteni_gh.sh, zkouška zkouska_cteni_issue.py)
-  cteni_relay/    prostředník formuláře na webu (Cloudflare Worker): žádosti o knihu a přepisy čtenářů bez účtu
-                  na GitHubu vloží jako bot do issue, pošle e-maily; nastavení v cteni_relay/README.md
+  cteni_relay/    prostředník formulářů na webu (Cloudflare Worker): žádosti o přípravu knihy, přepisy řádků, zápisy,
+                  prosby o přečtení a žádosti o celou knihu od čtenářů bez účtu na GitHubu vloží jako bot do issue,
+                  pošle e-maily; nastavení v cteni_relay/README.md
   ruian_body.py   definiční body částí obcí z RÚIAN pro mapu čtení (ciselniky/ruian_casti_obci_body.tsv)
   mista.py        tabulka míst a farních kostelů pro mapu čtení (ciselniky/mista.tsv, fary.tsv; návrhy z RÚIAN a Wikidat)
   web.py          vyrobí webovou stránku indexu do _site/ (GitHub Pages), i soubory po obcích s okresem podle RÚIAN
+  ocr/            čtení celé knihy modelem doladěným na ruku písaře (ocr.py priprav a dokonci, kandidati.py,
+                  install.ps1 a install.sh) – viz CTENI-KNIHY.md
   pero/           balik.py (skeny do balíků ≤ 9,4 MB), pero.js (nahrávání a export ve stránce PERO) – viz PERO.md
   scan/           stahování skenů: pfl.py (Porta fontium podle snímku, i pozemkové knihy a urbáře adresou knihy; pf_snimky.py = snimky.tsv knihy), ebget.py (eBadatelna SOA Praha), zget.py + rzip.py (VČA Zámrsk; vcakniha.py = celá kniha pro PERO),
                   zayt.py, books.py, bfilter.py (zayt.org), mza.py (Acta Publica, MZA Brno), zaopava.py (ZA Opava, cesty
@@ -132,7 +136,8 @@ pismo:
 
 Celý postup (skeny podle archivu, nahrání do PERO, rozbor rozložení, volba modelu, export a import) je v
 [PERO.md](../PERO.md). Zkráceně: skeny do PERO (Porta fontium a Acta Publica přímo z prohlížeče, ostatní z disku),
-„Handwritten layout“, OCR „Kurrent (German, Czech)“ pro kurent, „Czech Handwritten“ pro latinku, export, popis
+„Handwritten layout“, OCR „Czech Handwritten“ pro česky psané ruce a latinu, „Kurrent (German, Czech)“ pro německý
+kurent, export, popis
 exportu do `kniha.yaml` knihy a `python tools/pero_import.py <export.zip>`. Import čte vše z dat, do kódu se nesahá.
 
 Strojový text z jiného nástroje (Transkribus, ScribbleSense) se importuje stejně, z exportu PAGE XML: položka v `ocr`
