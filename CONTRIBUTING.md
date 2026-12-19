@@ -1,7 +1,7 @@
 # Jak přispět do indexu
 
 Index je společný: co jednou někdo přečetl, nemusí už nikdo číst znovu. Když si necháte přečíst matriku, pozemkovou knihu,
-sčítání lidu nebo jiný pramen (očima, přes PERO OCR, Claude nebo jiný nástroj), pošlete výsledek sem, ne jen do svého
+sčítání lidu nebo jiný pramen (očima, strojovým čtením, s Claudem nebo jinak), pošlete výsledek sem, ne jen do svého
 klonu. Přečtené zápisy se hodí, i když se netýkají vaší rodiny – právě ty ušetří práci ostatním.
 
 ## Čtyři cesty
@@ -34,6 +34,7 @@ pull requestu, který knihu dočte, napište `Closes #<číslo issue>`; GitHub i
 - `ocr-pero.tsv`, `stranky.tsv` – strojový text z PERO; postup v [PERO.md](PERO.md). Strojový text z jiného
   nástroje nebo modelu (Transkribus, ScribbleSense) jako další čtení `ocr-<cteni>.tsv` a `stranky-<cteni>.tsv` vedle
   něj – stávající čtení se nemaže ani nepřepisuje; nástroj, model, nastavení a snímky do `ocr` v `kniha.yaml`.
+  Nástroje a jejich výsledky popisuje [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md).
 - `opravy.tsv` – opravy strojového čtení, nástrojem `tools/opravy.py`.
 - `vyklad.tsv` – chyby písaře (špatné jméno, věk, vztah), které dokazují jiné zápisy v indexu, nástrojem
   `tools/vyklad.py`; formát a pravidla v [docs/FORMAT.md](docs/FORMAT.md#vykladtsv--chyby-písaře).

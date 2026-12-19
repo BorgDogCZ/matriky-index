@@ -25,7 +25,7 @@ Obecné modely – [PERO OCR](https://pero-ocr.fit.vutbr.cz/) (FIT VUT Brno), [T
 přečtou ze slov s velkým písmenem v těchto knihách zhruba čtvrtinu až polovinu. Zkoušeli jsme i
 [TrOCR pro kurent](https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII) a německý model nástroje
 [kraken](https://kraken.re/); na české kurzívě čtou hůř než PERO. Na německém kurentu naopak doladěný TrOCR PERO
-předběhl (viz [Jaké písmo](#jaké-písmo)).
+předběhl (viz [Jaké písmo](#jaké-písmo)). Přehled všech nástrojů a výsledků: [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md).
 
 Model [PP-OCRv6](https://zenodo.org/records/21788405) (kraken, Apache-2.0) **doladěný na 50 řádcích jedné ruky** čte
 tu ruku o 10–15 bodů přesnosti znaků lépe a najde o 14–27 bodů víc jmen než PERO; spolu s PERO najde nejvíc. Na

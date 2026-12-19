@@ -554,13 +554,16 @@ class Mapa:
 
     def kniha_pero(self, bod, kniha):
         if bod and kniha["ocr_radku"]:
+            hlavni = kniha["ocr_cteni"][0] if kniha["ocr_cteni"] else {}
             self.pero.setdefault((bod[2], bod[3]), {"bod": bod, "knihy": []})["knihy"].append(
-                [kniha["id"], kniha["nazev"], kniha["ocr_stran"], kniha["ocr_radku"], kniha["opravy"]])
+                [kniha["id"], kniha["nazev"], kniha["ocr_stran"], kniha["ocr_radku_pokryti"], kniha["opravy"],
+                 ", ".join(dict.fromkeys(c["nastroj"] for c in kniha["ocr_cteni"])), int(bool(hlavni.get("doladeno")))])
 
     def json(self):
         """{ctenari: [jméno] od nejvíc zápisů, modely, body: [{lat, lon, nazev, okres, nazvy, pribl?, g: [[čtenář,
         model, typ, desetiletí, počet, přibližně]], r: [řádek precteno.json], rg: [skupina řádku v g]}], pero: [{lat,
-        lon, nazev, okres, knihy: [[id, název, stran, řádků, oprav]]}], bez_polohy}. pribl = počet zápisů bodu
+        lon, nazev, okres, knihy: [[id, název, stran, řádků (každá strana jednou), oprav, nástroje, doladěno]]}],
+        bez_polohy}. pribl = počet zápisů bodu
         s přibližnou polohou. Skupinu řádku potřebuje stránka, když zápisy filtruje podle jejich textu (příjmení)."""
         ctenari = [c for c, _ in self.ctenari.most_common()]
         poradi = {c: i for i, c in enumerate(ctenari)}
@@ -581,19 +584,72 @@ class Mapa:
 
 
 
+# Order of machine readings without a measured accuracy: tuned model, base model, Transkribus, PERO, the rest.
+PORADI_NASTROJU = {"pp6": 1, "pp6start": 2, "transkribus": 3, "pero": 4}
+NAZVY_NASTROJU = {"pero": "PERO OCR", "pp6": "PP-OCRv6", "pp6start": "PP-OCRv6", "trocr": "TrOCR",
+                  "transkribus": "Transkribus"}
+
+
+def mereni_cteni(d):
+    """{soubor čtení: přesnost znaků v %} z doladeni.tsv: nejlepší pokus, který se zapsal."""
+    out = {}
+    if not (d / "doladeni.tsv").exists():
+        return out
+    with open(d / "doladeni.tsv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            try:
+                presnost = float(r.get("doladeny") or "")
+            except ValueError:
+                continue
+            soubor = r.get("cteni") or ""
+            if r.get("vysledek") == "zapsáno" and soubor and presnost > out.get(soubor, -1):
+                out[soubor] = presnost
+    return out
+
+
 def cteni(d, ocr):
-    """Machine readings of the book for the viewer: [{soubor, stranky, popis}], PERO first."""
+    """Machine readings of the book for the viewer, best first: [{soubor, stranky, popis, nastroj, doladeno, presnost}].
+    The best is the one with the highest measured accuracy (doladeni.tsv); unmeasured ones follow PORADI_NASTROJU,
+    a newer reading before an older one."""
+    mereni = mereni_cteni(d)
     out = []
-    for p in sorted(d.glob("ocr-*.tsv"), key=lambda p: (p.name != "ocr-pero.tsv", p.name)):
+    for p in d.glob("ocr-*.tsv"):
         suffix = p.stem.removeprefix("ocr-")
+        rodina = suffix.split("-")[0]
         stranky = "stranky.tsv" if suffix == "pero" else f"stranky-{suffix}.tsv"
         info = [o for o in ocr if isinstance(o, dict) and o.get("soubor", "ocr-pero.tsv") == p.name]
-        nastroj = str(info[0].get("nastroj", "")).split(" (")[0] if info else suffix
-        model = str(info[0].get("model", "")) if info else ""
+        nazev = NAZVY_NASTROJU.get(rodina, rodina)
+        model = ", ".join(dict.fromkeys(str(o.get("model", "")).removeprefix(nazev + " ") for o in info if o.get("model")))
         snimky = ", ".join(str(o["snimky"]) for o in info if o.get("snimky"))
-        out.append({"soubor": p.name, "stranky": stranky,
-                    "popis": f"{nastroj}{' – ' + model if model else ''}{' (sn. ' + snimky + ')' if snimky else ''}"})
-    return out
+        datum = max((str(o.get("datum", "")) for o in info), default="")
+        presnost = mereni.get(p.name)
+        doladeno = rodina in ("pp6", "trocr") and (presnost is not None or rodina == "pp6")
+        if rodina == "pp6start":
+            popis = f"{nazev} bez doladění"
+        elif doladeno:
+            popis = f"{nazev} doladěný na ruku písaře"
+        else:
+            popis = f"{nazev}{' – ' + model if model else ''}"
+        popis += f"{f' · {presnost:.1f} % znaků'.replace('.', ',') if presnost is not None else ''}"
+        popis += f"{' (sn. ' + snimky + ')' if snimky else ''}"
+        klic = (0, -presnost) if presnost is not None else (1, PORADI_NASTROJU.get(rodina, 5))
+        out.append((klic, datum, {"soubor": p.name, "stranky": stranky, "popis": popis, "nastroj": nazev,
+                                  "doladeno": doladeno, **({"presnost": presnost} if presnost is not None else {})}))
+    out.sort(key=lambda x: x[2]["soubor"])
+    out.sort(key=lambda x: x[1], reverse=True)
+    out.sort(key=lambda x: x[0])
+    return [x[2] for x in out]
+
+
+def pokryti(d, cteni_knihy):
+    """(stran, řádků) strojového textu, každá strana jednou: řádky z nejlepšího čtení, které ji má."""
+    radky = {}
+    for c in reversed(cteni_knihy):
+        for s in read_tsv(d / c["stranky"]):
+            if s and len(s) > 4 and s[4].isdigit():
+                radky[s[0]] = int(s[4])
+    return len(radky), sum(radky.values())
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -638,6 +694,7 @@ def main():
         ocr = meta.get("ocr") or []
         if isinstance(ocr, dict):
             ocr = [ocr]
+        cteni_knihy = cteni(d, ocr)
         roky = [int(m) for r in rows for m in re.findall(r"(?<!\d)(1[4-9]\d\d)(?!\d)", r[1])]
         nazev_archivu, oblast = ARCHIVY.get(archiv, (archiv, "různé"))
         url = str(meta.get("url") or "")
@@ -649,9 +706,9 @@ def main():
             "mapa": str(meta.get("mapa") or ""), "url_snimku": url_snimku(archiv, kniha, url),
             "precteno": len(rows), "vyklad": sum(1 for v in vyklad if v[0] == i), "rozpory": rozpory,
             "ocr_stran": len({s[0] for s in stranky if s}), "ocr_radku": sum(int(s[4]) for s in stranky if len(s) > 4 and s[4].isdigit()),
+            "ocr_radku_pokryti": pokryti(d, cteni_knihy)[1],
             "opravy": len(read_tsv(d / "opravy.tsv")),
-            "ocr_model": ", ".join(dict.fromkeys(str(o.get("model", "")) for o in ocr if isinstance(o, dict))),
-            "ocr_cteni": cteni(d, ocr),
+            "ocr_cteni": cteni_knihy,
             "precteno_od": min(roky) if roky else None, "precteno_do": max(roky) if roky else None,
             **({"signatura": s} if (s := signatura(archiv, meta)) else {}),
             **({"indexovano": jinde} if (jinde := indexovano(meta)) else {}),

@@ -8,7 +8,7 @@ skripty a AI asistenty a vysvětlení, co znamená shoda a rozpor čtení.
 
     python tools/hledej.py plozar --maxd 2 [--kniha dnesice-01] [--skip '^(ploze|plota)'] [--kontext 1]
 
-PERO komolí vzácná příjmení (Plocar → „Klozara“, „Plogar“), proto volné hledání; prázdný výsledek nedokazuje, že jméno
+Strojové čtení komolí vzácná příjmení (PERO: Plocar → „Klozara“, „Plogar“), proto volné hledání; prázdný výsledek nedokazuje, že jméno
 v knize není. Zásah se ověřuje na skenu (snímek a strana jsou ve výpisu).
 
 Běžné příjmení má stovky zásahů z celé republiky. Výpis zúží `--obec 'choce|slatin'` (sloupec `obec` nebo název,

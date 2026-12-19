@@ -98,6 +98,7 @@ ol.kroky li { margin: 0 0 10px; }
 .legend .pribl { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;
   border: 1.5px dashed var(--text); }
 .legend .ctverec, .pero-ico { border: 2px solid var(--text); background: transparent; }
+.legend .ctverec.doladeno, .pero-ico.doladeno { border-style: double; border-width: 4px; }
 .legend .ctverec { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
 .legend svg { vertical-align: middle; }
 .leaflet-container { font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); }
@@ -239,7 +240,7 @@ function entryRows(rows, query, showBook) {
 
 // Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
 function hlava(cil) {
-  const ocrStran = KNIHY.reduce((s, k) => s + k.ocr_stran, 0), ocrRadku = KNIHY.reduce((s, k) => s + k.ocr_radku, 0);
+  const ocrStran = KNIHY.reduce((s, k) => s + k.ocr_stran, 0), ocrRadku = KNIHY.reduce((s, k) => s + (k.ocr_radku_pokryti || 0), 0);
   const gh = soubor => `${REPO}/blob/main/${soubor}`;
   cil.innerHTML = `
     <div class="panel hero">
@@ -410,7 +411,7 @@ async function book(id, tab, param) {
         ${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Kniha v archivu ↗</a>` : ""}
         ${k.mapa ? `<a href="${esc(k.mapa)}" target="_blank" rel="noopener" title="Mapa matrik: který snímek je který rok, ves a strana">Mapa knihy ↗</a>` : ""}
         <a href="${REPO}/tree/main/knihy/${esc(k.id)}" target="_blank" rel="noopener">Data na GitHubu ↗</a>
-        ${k.ocr_model ? `<span class="muted">OCR: ${esc(k.ocr_model)}</span>` : ""}
+        ${k.ocr_cteni && k.ocr_cteni.length ? `<span class="muted">Strojové čtení: ${esc(k.ocr_cteni[0].popis.replace(/ \(sn\. .*\)$/, ""))}${k.ocr_cteni.length > 1 ? ` a ${k.ocr_cteni.length - 1} další` : ""} (<a href="${REPO}/blob/main/docs/STROJOVE-CTENI.md">co to je</a>)</span>` : ""}
         ${k.precteno_od ? `<span class="muted">přečteno ${k.precteno_od}–${k.precteno_do}</span>` : ""}
       </div>
       <div class="tabs">${tabs.map(([t, l]) => `<button class="${t === tab ? "on" : ""}" onclick="location.hash='kniha/${esc(k.id)}/${t}'">${l}</button>`).join("")}</div>
@@ -551,7 +552,7 @@ async function mapa(param, cil = app) {
         <label>Typ <select id="mtyp"><option value="">všechny</option>${Object.entries(TYP).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
         <label>Příjmení <input type="search" id="mjmeno" placeholder="např. Novák, Svoboda"></label>
         <input type="number" id="mod" placeholder="od roku"><input type="number" id="mdo" placeholder="do roku">
-        <label><input type="checkbox" id="mpero"> knihy se strojovým textem (PERO)</label>
+        <label><input type="checkbox" id="mpero"> knihy se strojovým textem</label>
       </form>
       <p class="small muted" style="margin:4px 0 0">Příjmení: víc jmen oddělte čárkou; stačí začátek jména (Novák najde i Nováková a Nováka,
       Svobod najde Svoboda i Svobodová). Hledá se ve jménech v zápisech bez ohledu na diakritiku.</p>
@@ -599,10 +600,11 @@ async function mapa(param, cil = app) {
   const vrstva = L.layerGroup().addTo(mapaL), vrstvaPero = L.layerGroup();
   for (const p of MAPA.pero) {
     const radku = p.knihy.reduce((s, k) => s + k[3], 0), strana = Math.round(polomer(radku / 30) * 1.6);
-    L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "pero-ico", iconSize: [strana, strana] }), keyboard: false })
-      .bindTooltip(`${esc(p.nazev)}: strojový text ${p.knihy.length === 1 ? "1 knihy" : p.knihy.length + " knih"}`)
-      .bindPopup(`<b>${esc(p.nazev)}</b> <span class="muted">${esc(p.okres)}</span><div class="muted">Knihy se strojovým textem (PERO) u fary:</div>
-        <table>${p.knihy.map(k => `<tr><td><a href="#kniha/${esc(k[0])}/ocr">${esc(k[1])}</a></td><td class="num">${num(k[2])} str.</td><td class="num">${num(k[4])} oprav</td></tr>`).join("")}</table>`)
+    const doladeno = p.knihy.some(k => k[6]);
+    L.marker([p.lat, p.lon], { icon: L.divIcon({ className: `pero-ico${doladeno ? " doladeno" : ""}`, iconSize: [strana, strana] }), keyboard: false })
+      .bindTooltip(`${esc(p.nazev)}: strojový text ${p.knihy.length === 1 ? "1 knihy" : p.knihy.length + " knih"}${doladeno ? ", i model doladěný na ruku písaře" : ""}`)
+      .bindPopup(`<b>${esc(p.nazev)}</b> <span class="muted">${esc(p.okres)}</span><div class="muted">Knihy se strojovým textem u fary:</div>
+        <table>${p.knihy.map(k => `<tr><td><a href="#kniha/${esc(k[0])}/ocr">${esc(k[1])}</a><div class="small muted">${esc(k[5] || "")}${k[6] ? " · doladěný na ruku" : ""}</div></td><td class="num">${num(k[2])} str.</td><td class="num">${num(k[4])} oprav</td></tr>`).join("")}</table>`)
       .addTo(vrstvaPero);
   }
 
@@ -732,7 +734,7 @@ async function mapa(param, cil = app) {
     document.getElementById("mlegenda").innerHTML =
       kategorie.map(k => `<span><span class="dot" style="background:${k.barva}"></span>${esc(k.nazev)}</span>`).join("")
       + `<span><span class="pribl"></span>přibližně (fara knihy)</span>`
-      + (pero ? `<span><span class="ctverec"></span>strojový text PERO</span>` : "")
+      + (pero ? `<span><span class="ctverec"></span>strojový text</span><span><span class="ctverec doladeno"></span>i doladěný na ruku písaře</span>` : "")
       + `<span class="muted">velikost: ${velikosti}</span>`;
     document.getElementById("msouhrn").textContent = `${vybrany !== null ? C[vybrany] + ": " : "Zobrazeno "}${num(zapisu)} zápisů v ${num(jeho.length)} místech, z toho ${num(pribl)} přibližně u fary knihy. `
       + `Bez polohy ${num(MAPA.bez_polohy)} zápisů (obec není v RÚIAN – zaniklá, německý nebo starý tvar – a fara knihy také ne).`;

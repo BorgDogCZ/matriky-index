@@ -30,6 +30,7 @@ kterých se model naučí číst celou knihu. Nic se neinstaluje a účet nepot�
 | [docs/FORMAT.md](docs/FORMAT.md) | složky a soubory knihy, `precteno.tsv`, `prepisy-radku.tsv`, `vyklad.tsv`, archivy |
 | [docs/HLEDANI.md](docs/HLEDANI.md) | hledání skriptem, soubory obcí pro AI asistenty, shoda a rozpor čtení |
 | [CTENI-KNIHY.md](CTENI-KNIHY.md) | čtení celé knihy modelem doladěným na ruku písaře |
+| [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md) | nástroje strojového čtení (PERO, Transkribus, PP-OCRv6, TrOCR…) a výsledky pokusů |
 | [PERO.md](PERO.md) | strojové čtení knihy v PERO OCR a jeho import |
 | [AGENTS.md](AGENTS.md) | pokyny pro AI agenty |
 

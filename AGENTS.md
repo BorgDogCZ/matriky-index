@@ -10,7 +10,8 @@ skončilo i v původním repozitáři, ne jen v tomto klonu. Postupuj takto.
 - Skeny stahuj jen přes `tools/scan/` a modul `tools/scan/slusne.py` (sdílený limit dotazů, pauza po 429/503). Vlastní
   skripty volají `slusne.urlopen()` / `slusne.get()`. Archiv, který nestíhá nebo blokuje, nech být
   (`python tools/scan/slusne.py zablokuj <server> <hodin>`); blokaci neobcházej.
-- Velké knihy čti nejdřív strojově přes PERO OCR ([PERO.md](PERO.md)) a očima jen zásahy. Českou kurzívu
+- Velké knihy čti nejdřív strojově (PERO OCR, [PERO.md](PERO.md); nástroje a co čte které písmo:
+  [docs/STROJOVE-CTENI.md](docs/STROJOVE-CTENI.md)) a očima jen zásahy. Českou kurzívu
   17.–18. století přečte lépe model doladěný na ruce písařů: skill `cteni-knihy` (`.claude/skills/cteni-knihy/`)
   nad skripty `tools/ocr/`, návod pro lidi v [CTENI-KNIHY.md](CTENI-KNIHY.md).
 - Plugin pro Claude Code (`/plugin marketplace add pe-pan/matriky-index`, skilly v `plugin/skills/`): `do-indexu`
@@ -57,7 +58,7 @@ uživateli, že výsledek pošleš do původního repozitáře** jako pull reque
     gh pr create --repo pe-pan/matriky-index --base main --title "<archiv>/<kniha>: <co bylo přečteno>" --body "<shrnutí>"
 
 Formulář „Nové čtení“ v Issues je pro lidi bez gitu; agent posílá pull request.
-Do popisu pull requestu napiš: které knihy a snímky, kolik zápisů, čím se četlo (očima, PERO, model), jistotu a
+Do popisu pull requestu napiš: které knihy a snímky, kolik zápisů, čím se četlo (očima, strojovým čtením a jakým, model), jistotu a
 výsledek `tools/kontrola.py`. Kontrola u pull requestu dá štítek `kontrola-chyby` (oprav), `k-posouzeni` (projde
 správce, opravovat nic netřeba) nebo `kontrola-ok`. Má-li kniha issue „Čtu: <archiv>/<kniha>“ a pull request ji
 dočítá, přidej `Closes #<číslo issue>`; GitHub issue po sloučení zavře sám. Bez souhlasu uživatele nic neodesílej.

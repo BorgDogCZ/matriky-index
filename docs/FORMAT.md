@@ -122,8 +122,7 @@ exportu do `kniha.yaml` knihy a `python tools/pero_import.py <export.zip>`. Impo
 Strojový text z jiného nástroje (Transkribus, ScribbleSense) se importuje stejně, z exportu PAGE XML: položka v `ocr`
 má vlastní `soubor` (`ocr-<cteni>.tsv`), `nastroj`, `model` a `nastaveni`; když export míchá víc modelů, má každý
 model svou položku s `model_id`. Vznikne `ocr-<cteni>.tsv` a `stranky-<cteni>.tsv` vedle stávajících čtení.
-Česká kurzíva 17.–18. století: Transkribus „Czech Handwriting M1“ čte jména zhruba dvakrát lépe než PERO; latinu a
-kurent PERO stejně dobře nebo lépe.
+Který nástroj čte které písmo a jak dobře, shrnuje [STROJOVE-CTENI.md](STROJOVE-CTENI.md).
 
 ## Vrstvy a opravy
 
