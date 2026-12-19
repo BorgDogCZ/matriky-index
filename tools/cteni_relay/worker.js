@@ -413,8 +413,7 @@ export function teloProsby(p, web) {
     "Prosba o přečtení zápisu z formuláře na webu indexu. Žadatel je anonymní.", "", "| | |", "|---|---|",
     ...radky.map(([a, b]) => `| ${a} | ${b} |`), "",
     `Přečíst ho může kdokoli na webu: ${web}cist.html#prosby (zápis se pošle formulářem zápisu s číslem této prosby).`,
-    ...(p.kniha.startsWith("soatrebon/") || p.url.includes("digi.ceskearchivy.cz")
-      ? ["", "Kniha je z DigiArchivu (SOA Třeboň): číst jen očima, bez nástrojů umělé inteligence."] : []), ""].join("\n");
+    ""].join("\n");
 }
 
 async function prosba(data, env) {

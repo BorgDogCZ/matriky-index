@@ -110,8 +110,8 @@ je.
 
 Žadatel je anonymní: prosba neobsahuje jeho jméno ani účet. Do poznámky nepatří nic o rodině ani o žijících lidech,
 prosba je veřejná. O zápisy mladší než 100 let (narození) nebo 75 let (sňatky, úmrtí) žádat nejde; hlídá to
-prohlížeč, prostředník i sestavení webu. Knihy z DigiArchivu (SOA Třeboň) čtou jen lidé očima, bez nástrojů umělé
-inteligence; žádný automatický krok jejich skeny neotevírá.
+prohlížeč, prostředník i sestavení webu. Skeny knih z DigiArchivu (SOA Třeboň) žádný automatický krok indexu
+neotevírá.
 
 ## Kontrola a sloučení
 

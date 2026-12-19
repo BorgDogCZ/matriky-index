@@ -761,9 +761,6 @@ async function formularZapisu(param) {
         snímek v archivu, aby si ho kdokoli mohl ověřit, a nikdo ho už nemusí číst znovu. Hodí se i zápisy, které se vaší
         rodiny netýkají.</p>
       ${prosba ? `<div class="zprava ok">Čtete zápis k prosbě #${esc(prosba)}. Až čtení správce převezme, žadatel dostane zprávu.</div>` : ""}
-      ${String(param.kniha || "").startsWith("soatrebon/") || String(param.url || "").includes("digi.ceskearchivy.cz")
-        ? `<div class="zprava chyba">Kniha je z DigiArchivu (SOA Třeboň): podle podmínek archivu ji čtěte jen očima, bez nástrojů
-          umělé inteligence.</div>` : ""}
       <details class="small"><summary><b>Co sem patří a co ne</b></summary><ul>
         <li>Jen to, co v zápisu stojí. Kdo osoba ve skutečnosti je a s kým je spřízněná, do indexu nepatří.</li>
         <li>Narození a sčítání lidu starší než 100 let, sňatky a úmrtí starší než 75 let.</li>
@@ -993,7 +990,6 @@ function seznamProseb() {
       <span class="small">${esc(TYPY_ZAPISU[p.typ] || p.typ)}, ${esc(p.datum || p.rok)}${p.obec ? ` · ${esc(p.obec)}` : ""}${p.osoby ? ` · přečteno: ${esc(p.osoby)}` : ""}</span>
       ${p.ocr ? `<div class="small muted">strojový text řádku: ${esc(p.ocr)}</div>` : ""}
       ${p.poznamka ? `<div class="small">Poznámka žadatele: ${esc(p.poznamka)}</div>` : ""}
-      ${p.digiarchiv ? `<div class="small"><span class="stitek varovani">DigiArchiv: číst jen očima, bez nástrojů umělé inteligence</span></div>` : ""}
       <div style="margin-top:6px">${/^https?:\/\//.test(p.odkaz || "") ? `<a href="${esc(p.odkaz)}" target="_blank" rel="noopener">Otevřít v archivu ↗</a> ` : ""}
         <a class="tlacitko" href="${esc(zapisUrl(p))}">Přečíst</a>
         <a class="small" href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/issues/${esc(p.issue)}" target="_blank" rel="noopener">prosba #${esc(p.issue)} ↗</a></div>

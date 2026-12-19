@@ -187,7 +187,7 @@ over(r.kod === 400, "prosba s odkazem na neznámý portál se odmítne");
 r = await posli("/prosba", prosbaDat({ poznamka: "x".repeat(301) }));
 over(r.kod === 400 && pocetIssue() === pred + 1, "dlouhá poznámka se odmítne");
 r = await posli("/prosba", prosbaDat({ kniha: "", url: "https://digi.ceskearchivy.cz/12345", nazev: "Lhota N 1780–1800" }));
-over(r.kod === 200 && gh.issues[gh.issues.length - 1].body.includes("DigiArchiv"), "prosba z DigiArchivu: jen očima");
+over(r.kod === 200 && !/očima|umělé inteligence/.test(gh.issues[gh.issues.length - 1].body), "prosba z DigiArchivu: bez pokynů ke čtení");
 r = await posli("/prosba", prosbaDat());
 over(r.kod === 429, "denní limit proseb");
 env.EMAILY.m.delete(`zapisy:${dnes}`);

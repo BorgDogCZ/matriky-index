@@ -1138,7 +1138,6 @@ def prosba_z_issue(i, letos=None):
         p["odkaz"] = sablona.replace("{snimek}", re.match(r"\d+", p["snimek"])[0]) if sablona else str(meta.get("url") or "")
     else:
         p["odkaz"] = p["url"]
-    p["digiarchiv"] = p.get("kniha", "").startswith("soatrebon/") or "digi.ceskearchivy.cz" in p.get("url", "")
     p["stav"] = ("precteno" if "přečteno" in i.get("labels", []) else "ceka") if i.get("state") == "open" else "uzavreno"
     return p
 
