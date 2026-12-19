@@ -168,19 +168,44 @@ function lev(a, b, max) {
   return prev[b.length];
 }
 
-// A matcher over normalized text: every word of the query must occur (exactly, or within an edit distance when fuzzy).
+// Old spellings to one form, as tools/cteni.py does: Dworzak, Dvořák and Dvorak, Swoboda and Svoboda become one word.
+const STARE_PRAVOPISY = [["tsch", "c"], ["sch", "s"], ["cz", "c"], ["tz", "c"], ["rz", "r"], ["th", "t"], ["ph", "f"],
+  ["ck", "k"], ["w", "v"], ["g", "j"], ["y", "i"]];
+const tvar = s => STARE_PRAVOPISY.reduce((t, [a, b]) => t.replaceAll(a, b), norm(String(s ?? "").replace(/ß/g, "ss")))
+  .replace(/(.)\1+/g, "$1");
+const slovaTextu = text => String(text ?? "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// First letters a scribe swaps (b and p, c and k, d and t, f and v); any other first letter must stay.
+const PRVNI_PISMENA = ["bp", "ckq", "dt", "fv"];
+const prvniOk = (a, b) => a === b || PRVNI_PISMENA.some(t => t.includes(a) && t.includes(b));
+
+// Fuzzy match of two words in tvar(): the word starts with the query, or the query's stem (without a final vowel)
+// differs from the word's beginning by at most one letter (two from 9 letters, none below 5) and at most four
+// letters of ending follow (Nováková, Novákovi).
+function podobne(w, x) {
+  if (x.startsWith(w)) return true;
+  if (w.length < 4 || !prvniOk(w[0], x[0])) return false;
+  const kmen = w.length > 4 ? w.replace(/[aeiou]$/, "") : w, max = kmen.length < 5 ? 0 : kmen.length < 9 ? 1 : 2;
+  for (let k = kmen.length - max; k <= kmen.length + max; k++) {
+    if (k < 3 || k > x.length || x.length - k > 4) continue;
+    if (lev(x.slice(0, k), kmen, max) <= max) return true;
+  }
+  return false;
+}
+
+// A matcher over normalized text: every word of the query must occur, exactly (anywhere, without diacritics) or, when
+// fuzzy, as a similar word (podobne). m.tvary(text) lists the words of the text that matched: [[query word, word]].
 function matcher(query, fuzzy) {
   const words = norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   if (!words.length) return null;
-  return text => {
-    const t = norm(text);
-    return words.every(w => {
-      if (t.includes(w)) return true;
-      if (!fuzzy || w.length < 4) return false;
-      const max = w.length < 9 ? 1 : 2;
-      return t.split(/[^\p{L}\p{N}]+/u).some(x => lev(x, w, max) <= max);
-    });
-  };
+  const hledane = words.map(tvar);
+  const m = fuzzy
+    ? text => { const t = slovaTextu(text).map(tvar); return hledane.every(w => t.some(x => podobne(w, x))); }
+    : text => { const t = norm(text); return words.every(w => t.includes(w)); };
+  m.tvary = text => slovaTextu(text).flatMap(x => {
+    const tx = tvar(x);
+    return words.flatMap((w, i) => (fuzzy ? podobne(hledane[i], tx) : norm(x).includes(w)) ? [[i, x]] : []);
+  });
+  return m;
 }
 
 function highlight(text, query) {
@@ -384,13 +409,34 @@ function home(cil = app) {
 function search(query, opts) {
   const m = matcher(query, opts.fuzzy);
   const od = opts.od ? +opts.od : null, doo = opts.do ? +opts.do : null;
-  const rows = !m ? [] : PRECTENO.filter(r => {
+  const textRow = r => `${r[4]} ${r[5]} ${r[6]} ${KNIHY[r[0]].nazev} ${KNIHY[r[0]].farnost}`;
+  const nalezene = !m ? [] : PRECTENO.filter(r => {
     if (opts.typ && r[3] !== opts.typ) return false;
     if (opts.oblast && KNIHY[r[0]].oblast !== opts.oblast) return false;
     const y = rok(r[2]);
     if ((od && (!y || y < od)) || (doo && (!y || y > doo))) return false;
-    return m(`${r[4]} ${r[5]} ${r[6]} ${KNIHY[r[0]].nazev} ${KNIHY[r[0]].farnost}`);
+    return m(textRow(r));
   });
+  // Přibližně: tvary slov, které hledání našlo, s počty zápisů; odškrtnuté (bez=…) se z výsledků vyřadí.
+  const slovDotazu = norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;
+  const bez = new Set(String(opts.bez || "").split(",").map(norm).filter(Boolean));
+  const tvary = [...Array(slovDotazu)].map(() => new Map());
+  const rows = !opts.fuzzy ? nalezene : nalezene.filter(r => {
+    const naslo = m.tvary(textRow(r)), videno = new Set();
+    for (const [i, x] of naslo) {
+      const k = norm(x);
+      if (videno.has(i + k)) continue;
+      videno.add(i + k);
+      const t = tvary[i].get(k) || tvary[i].set(k, { slovo: x, n: 0 }).get(k);
+      t.n++;
+    }
+    return [...Array(slovDotazu).keys()].every(i => naslo.some(([j, x]) => j === i && !bez.has(norm(x))));
+  });
+  // Jména (velké písmeno) před obecnými slovy, která hledání také najde (Svoboda: svobodná, svobodný).
+  const jmeno = v => /^\p{Lu}/u.test(v.slovo) ? 0 : 1;
+  const nalezeneTvary = opts.fuzzy && m ? tvary.map(t => [...t.entries()].sort((a, b) => jmeno(a[1]) - jmeno(b[1]) || b[1].n - a[1].n).slice(0, 80))
+    .filter(t => t.length > 1 || (t.length === 1 && bez.has(t[0][0]))) : [];
+  const zvyraznit = opts.fuzzy ? [query, ...tvary.flatMap(t => [...t.keys()].filter(k => !bez.has(k)))].join(" ") : query;
   const oblasti = [...new Set(KNIHY.map(k => k.oblast))].sort((a, b) => a.localeCompare(b, "cs"));
   const limit = 500;
   app.innerHTML = `
@@ -400,21 +446,32 @@ function search(query, opts) {
         <select id="typ"><option value="">všechny typy</option>${Object.entries(TYP).map(([k, v]) => `<option value="${k}" ${opts.typ === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <select id="oblast"><option value="">celá republika</option>${oblasti.map(o => `<option ${opts.oblast === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
         <input type="number" id="od" placeholder="od roku" value="${esc(opts.od || "")}"><input type="number" id="do" placeholder="do roku" value="${esc(opts.do || "")}">
-        <label class="small"><input type="checkbox" id="fuzzy" ${opts.fuzzy ? "checked" : ""}> přibližně</label>
+        <label class="small" title="Najde i staré pravopisy (w a v, cz a č, sch a š, zdvojená písmena), koncovky (-ová, -ovi) a jména lišící se o jedno písmeno, u dlouhých o dvě. Nalezené tvary se ukážou nad výsledky; nepatřičné odškrtněte."><input type="checkbox" id="fuzzy" ${opts.fuzzy ? "checked" : ""}> přibližně (i jiné tvary jména)</label>
         <button>Hledat</button>
       </form>
+      <p class="small muted" style="margin:6px 0 0">Stačí začátek jména: Novák najde i Nováková. „Přibližně“ najde i staré pravopisy
+        (Swoboda, Dworzak), koncovky a jména lišící se o písmeno; nalezené tvary jdou pak odškrtnout.</p>
     </div>
+    ${nalezeneTvary.length ? `<div class="panel small" id="tvary"><b>Nalezené tvary</b> <span class="muted">(odškrtnutím je z výsledků vyřadíte)</span>
+      ${nalezeneTvary.map(t => `<div style="margin-top:4px">${t.map(([k, v]) => `<label style="margin-right:10px;white-space:nowrap"><input type="checkbox" data-tvar="${esc(k)}" ${bez.has(k) ? "" : "checked"}> ${esc(v.slovo)} <span class="muted">(${num(v.n)})</span></label>`).join("")}</div>`).join("")}</div>` : ""}
     <div class="panel"><p class="small muted" style="margin-top:0">Hledá se v zápisech, které už někdo přečetl. Strojový text celé
       knihy prohledáte na stránce knihy; našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>.</p>
       <p>${m ? `Nalezeno <b>${num(rows.length)}</b> zápisů${rows.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.` : "Zadejte hledaný výraz."}</p>
-    ${rows.length ? entryRows(rows.slice(0, limit), query, true) : ""}</div>`;
-  document.getElementById("f").onsubmit = e => {
-    e.preventDefault();
+    ${rows.length ? entryRows(rows.slice(0, limit), zvyraznit, true) : ""}</div>`;
+  const hledej = vynechat => {
     const p = new URLSearchParams();
     for (const id of ["typ", "oblast", "od", "do"]) { const v = document.getElementById(id).value; if (v) p.set(id, v); }
     if (document.getElementById("fuzzy").checked) p.set("fuzzy", "1");
+    if (vynechat.length && document.getElementById("fuzzy").checked) p.set("bez", vynechat.join(","));
     location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value) + (p.toString() ? "?" + p : "");
   };
+  document.getElementById("f").onsubmit = e => {
+    e.preventDefault();
+    hledej(document.getElementById("q").value === query ? [...bez] : []);
+  };
+  document.querySelectorAll("#tvary input[data-tvar]").forEach(c => {
+    c.onchange = () => hledej([...document.querySelectorAll("#tvary input[data-tvar]")].filter(x => !x.checked).map(x => x.dataset.tvar));
+  });
 }
 
 async function tsv(path) {
@@ -555,12 +612,12 @@ const SPRAVCE = "pe-pan";
 // (bez ohledu na diakritiku), takže začátek jména najde ženské i pádové tvary a „Písek“ nenajde „přípisek“.
 function hledacJmen(text) {
   const vzory = String(text || "").split(",")
-    .map(jmeno => norm(jmeno).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(s => new RegExp(`(?:^|[^\\p{L}\\p{N}])${s}`, "u")))
+    .map(jmeno => slovaTextu(jmeno).map(tvar).map(s => new RegExp(`(?:^|[^\\p{L}\\p{N}])${s}`, "u")))
     .filter(slova => slova.length);
   return vzory.length ? t => vzory.some(slova => slova.every(re => re.test(t))) : null;
 }
-const TEXTY_RADKU = [];  // osoby a ostatní zápisu v normalizovaném tvaru, počítané až při prvním hledání jména
-const textRadku = i => TEXTY_RADKU[i] ??= norm(`${PRECTENO[i][5]} ${PRECTENO[i][6]}`);
+const TEXTY_RADKU = [];  // osoby a ostatní zápisu sjednocené na tvar(), počítané až při prvním hledání jména
+const textRadku = i => TEXTY_RADKU[i] ??= tvar(`${PRECTENO[i][5]} ${PRECTENO[i][6]}`);
 let klavesaZoom = false;  // Ctrl nebo ⌘ je držená
 const sledujKlavesu = e => { if (e.key === "Control" || e.key === "Meta") klavesaZoom = e.type === "keydown"; };
 addEventListener("keydown", sledujKlavesu);
@@ -599,7 +656,8 @@ async function mapa(param, cil = app) {
         <label><input type="checkbox" id="mpero"> knihy se strojovým textem</label>
       </form>
       <p class="small muted" style="margin:4px 0 0">Příjmení: víc jmen oddělte čárkou; stačí začátek jména (Novák najde i Nováková a Nováka,
-      Svobod najde Svoboda i Svobodová). Hledá se ve jménech v zápisech bez ohledu na diakritiku.</p>
+      Svobod najde Svoboda i Svobodová). Hledá se ve jménech v zápisech bez ohledu na diakritiku a starý pravopis
+      (Dvořák najde i Dworzak, Svoboda i Swoboda).</p>
       <div id="mlegenda" class="legend"></div>
     </div>
     <div class="panel" style="padding:8px"><div id="mapa"></div><p id="msouhrn" class="small muted" style="margin:6px 4px 0"></p></div>

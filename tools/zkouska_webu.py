@@ -1,8 +1,11 @@
 """Zkouška výpočtů pro web (tools/web.py) bez sestavení celého webu: pořadí strojových čtení knihy, hlavní čtení
-strany a pokrytí, krátký název knihy do tabulky.
+strany a pokrytí, krátký název knihy do tabulky; přibližné hledání stránky (web/index.html) v Node.
 
     python tools/zkouska_webu.py
 """
+import json
+import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -64,6 +67,34 @@ with tempfile.TemporaryDirectory() as tmp:
          "farnost": "", "signatura": "117-1"}
     over(web.kratky_nazev(k) == "Nový Hrádek NZO, sign. 117-1", "krátký název: místo a signatura")
     over(web.kratky_nazev({"nazev": "Kotouň 02", "farnost": "Kotouň"}) == "Kotouň 02", "krátký název bez signatury")
+
+# Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
+html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
+kod = "\n".join(re.search(vzor, html, re.M | re.S)[0] for vzor in (
+    r"^const norm = .*?$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",
+    r"^function podobne\(.*?^}$", r"^function matcher\(.*?^}$"))
+zkouska_js = kod + """
+const m = matcher("Kratochvíl", true), tvary = t => m.tvary(t).map(x => x[1]);
+const ano = ["Kratochvíl", "Kratochwil", "Kratochwill", "Kratochvýl", "Kratochvílová", "Kratochwilowa", "Kratochwyle"];
+const ne = ["Hrabánek", "Krátký", "Chvála", "Gratochvil"];
+console.log(JSON.stringify({
+  ano: ano.filter(x => !m(x)), ne: ne.filter(x => m(x)),
+  presne: [matcher("Kratochvíl", false)("Kratochvil"), matcher("Kratochvíl", false)("Kratochwil")],
+  stare: [matcher("Dvořák", true)("Dworzak"), matcher("Svoboda", true)("Swoboda"), matcher("Jan", true)("Bogan")],
+  tvary: tvary("otec Kratochwil z Lhoty, kmotr Novák"),
+  dve: [matcher("Novák Lhota", true)("Nowak z Lhoty"), matcher("Novák Lhota", true)("Nowak z Brodu")],
+}));
+"""
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "zkouska.mjs").write_text(zkouska_js, encoding="utf-8")
+    vystup = subprocess.run(["node", str(Path(tmp) / "zkouska.mjs")], capture_output=True, text=True, encoding="utf-8")
+    v = json.loads(vystup.stdout or "{}")
+over(v.get("ano") == [], f"přibližně najde staré tvary a koncovky jména (nenašlo: {v.get('ano')})")
+over(v.get("ne") == [], f"přibližně nenajde jiná jména (našlo: {v.get('ne')})")
+over(v.get("presne") == [True, False], "bez „přibližně“ jen přesně, bez ohledu na diakritiku")
+over(v.get("stare") == [True, True, False], "starý pravopis Dworzak a Swoboda; krátké Jan jen od začátku slova")
+over(v.get("tvary") == ["Kratochwil"], "tvary: slovo textu, které se našlo")
+over(v.get("dve") == [True, False], "víc slov dotazu: musí se najít všechna")
 
 print("všechno prošlo" if not chyb else f"chyb: {chyb}")
 sys.exit(1 if chyb else 0)
