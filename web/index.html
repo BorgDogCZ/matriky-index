@@ -329,6 +329,8 @@ function entryRows(rows, query, showBook) {
 // Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
 function hlava(cil) {
   const pokryto = KNIHY.reduce((s, k) => s + (k.ocr_stran ? 1 : 0), 0);
+  // Ukázka strojového textu: kniha s modelem doladěným na ruku písaře, nejvíc stran.
+  const priklad = KNIHY.filter(k => (k.ocr_cteni || []).some(c => c.doladeno)).sort((a, b) => b.ocr_stran - a.ocr_stran)[0];
   const gh = soubor => `${REPO}/blob/main/${soubor}`;
   cil.innerHTML = `
     <div class="panel hero" id="jak">
@@ -342,7 +344,8 @@ function hlava(cil) {
           <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají.</p>
           <ol class="kroky">
             <li>Opíšete zápis doslova, i se starým pravopisem, a k němu knihu a snímek.</li>
-            <li>Buď ho pošlete <a href="cist.html#zapis">formulářem na webu</a>, nebo
+            <li>Pošlete ho <a href="cist.html#zapis">formulářem na webu</a>,
+              <a href="${REPO}/issues/new?template=nove-cteni.yml">formulářem v Issues</a>,
               <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>, nebo z
               <a href="${REPO}#tady-na-githubu">Claude Code pluginem <code>do-indexu</code></a>.</li>
             <li>Kontrola dat a správce ho převezmou; v <a href="#hledat/">indexu</a> je do pár dní pod vaším jménem.</li>
@@ -354,6 +357,8 @@ function hlava(cil) {
               a četl-li jazykový model, i který a s jakým effortem.</li>
             <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, text po řádcích a pošlete je v dávce.
               Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku „Moje zápisy“.</li>
+            <li><b>Formulář „Nové čtení“ v Issues</b> je pro ty, kdo mají účet na GitHubu a nepoužívají git: odkaz
+              na knihu a pod ním zápisy zkopírované z tabulky, třeba z Excelu. Pull request z něj vznikne sám.</li>
             <li><b>Pull request</b> je pro ty, kdo mají git nebo AI agenta (Claude Code, Codex…): nové řádky do
               <code>precteno.tsv</code> knihy, agent ho připraví sám podle AGENTS.md.</li>
             <li><b>Plugin <code>do-indexu</code></b> pošle zápisy přečtené při práci na rodokmenu se skillem rodokmen, pull
@@ -366,9 +371,10 @@ function hlava(cil) {
         <div class="cesta"><h3>Přepíšu řádky písaře v prohlížeči</h3>
           <p>Bez instalace a bez účtu. Zhruba hodina práce pro jednoho písaře.</p>
           <ol class="kroky">
-            <li>Vyberete knihu a písaře, jehož řádky čekají na přepis.</li>
+            <li>Vyberete <a href="cist.html#vybrat">knihu</a> a písaře, jehož řádky čekají na přepis.</li>
             <li>Přepíšete 70 řádků doslova (<a href="#radky">ukázka</a>).</li>
-            <li>GitHub na nich doladí model, ten přečte písařovu část knihy a ve strojovém textu se dá hledat.</li>
+            <li><a href="${REPO}/actions/workflows/cteni-trenink.yml">GitHub</a> na nich doladí model, ten přečte písařovu
+              část knihy a ve strojovém textu se dá ${priklad ? `<a href="#kniha/${esc(priklad.id)}/ocr" title="Například ${esc(priklad.nazev)}">hledat</a>` : "hledat"}.</li>
           </ol>
           <a class="tlacitko" href="cist.html">Vybrat knihu</a>
           <details class="vic"><summary>Podrobně</summary><ul>
@@ -389,9 +395,11 @@ function hlava(cil) {
         <div class="cesta"><h3>Přečtu celou knihu s Claudem nebo se skripty</h3>
           <p>Na vlastním počítači, pro knihy bez rejstříku.</p>
           <ol class="kroky">
-            <li>Vyberete knihu; na webu vidíte, co je přečtené a o co se žádá.</li>
-            <li>Claude Code čte zápisy, nebo skripty udělají řádky, přepis, doladění a čtení.</li>
-            <li>Výsledek pošlete pull requestem.</li>
+            <li>Vyberete <a href="cist.html#vybrat">knihu</a>; na webu vidíte, co je <a href="#knihy">přečtené</a>
+              a o co se <a href="cist.html#knihy-zadosti">žádá</a>.</li>
+            <li><a href="${gh("CTENI-KNIHY.md")}#cesta-1-s-claudem">Claude Code</a> čte zápisy, nebo
+              <a href="${gh("CTENI-KNIHY.md")}#cesta-2-se-skripty">skripty</a> udělají řádky, přepis, doladění a čtení.</li>
+            <li>Výsledek pošlete <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>.</li>
           </ol>
           <a class="tlacitko" href="${gh("CTENI-KNIHY.md")}">Návod</a>
           <details class="vic"><summary>Podrobně</summary><ul>
@@ -1155,19 +1163,20 @@ async function statistiky() {
       </div>
       <h4>Co z pokusů zatím vyplývá</h4>
       <ul class="small">
-        <li><b>PERO OCR</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Nejlépe čte modelem Czech
+        <li><b>${odkazCteni("PERO OCR")}</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Nejlépe čte modelem Czech
           Handwritten latinu (75–82 % znaků), českou kurzívu 17.–18. století jen na 56–62 %.</li>
-        <li><b>Transkribus</b> (Czech Handwriting M1) najde na české kurzívě víc jmen než PERO (Opočno 71 % znaků), ale
+        <li><b>${odkazCteni("Transkribus")}</b> (Czech Handwriting M1) najde na české kurzívě víc jmen než PERO (Opočno 71 % znaků), ale
           strany se platí kredity, proto jen úzké úseky. Jeho modely pro starou češtinu a němčinu na našich knihách
           neuspěly.</li>
-        <li><b>PP-OCRv6 bez doladění</b> je obecný model; úhlednou ruku čte dobře (Deštné 90 %), jiné ruce
+        <li><b>${odkazCteni("PP-OCRv6 bez doladění")}</b> je obecný model; úhlednou ruku čte dobře (Deštné 90 %), jiné ruce
           na 55–83 % podle písma.</li>
-        <li><b>PP-OCRv6 doladěný na ruku písaře</b> čte nejlépe českou kurzívu (78–90 %) i latinu (81–89 %) a najde
+        <li><b>${odkazCteni("PP-OCRv6 doladěný na ruku písaře")}</b> čte nejlépe českou kurzívu (78–90 %) i latinu (81–89 %) a najde
           o třetinu až dvakrát víc vzácných slov než PERO. Čte ale jen ruku, na kterou se ladil; na jiné ruce někdy hůř
           než PERO.</li>
-        <li><b>Německý kurent</b> PP-OCRv6 nezvládne ani po doladění (63 %). Tam vede <b>TrOCR</b> z Univerzity
-          v Bernu doladěný na ruku (72,7 % proti 65,8 % PERO). Na české kurzívě čte TrOCR hůř než PERO.</li>
-        <li><b>TužkaOCR</b> slouží k dělení stran na řádky a ke srovnání (na kurzívě a latině 67–80 %), do indexu se jeho text nedává.</li>
+        <li><b>${odkazCteni("TrOCR bez doladění").replace("TrOCR bez doladění", "TrOCR")}</b> z Univerzity v Bernu nejlépe
+          zvládne německý kurent (po doladění na ruku 72,7 %, bez doladění 62,2 %, proti 65,8 % PERO), který nezvládá
+          PP-OCRv6 ani po doladění (63 %). Na české kurzívě čte TrOCR hůř než PERO.</li>
+        <li><b><a href="https://github.com/moravianlibrary/TuzkaOCR" target="_blank" rel="noopener">TužkaOCR ↗</a></b> slouží k dělení stran na řádky a ke srovnání (na kurzívě a latině 67–80 %), do indexu se jeho text nedává.</li>
         <li><b>Nejvíc jmen najde hledání ve všech čteních naráz:</b> doladěné čtení PERO doplňuje, nenahrazuje.</li>
         <li><b>Claude</b> přepisuje řádky, na kterých se modely učí, a čte celé zápisy. Opus s effortem xhigh čte jména
           přesněji než Sonnet s medium; Opus high a xhigh se shodují na 95 % znaků; Fable nečte lépe než Opus
