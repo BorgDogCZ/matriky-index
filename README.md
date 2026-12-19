@@ -1,12 +1,13 @@
 # Index matrik
 
-Doslovné přepisy zápisů z matrik a dalších knih se jmény, každý s místem na skenu v archivu, a strojový text celých
-knih, ve kterém jde hledat jména. Index je veřejný a společný: co jednou někdo přečetl, nemusí číst nikdo další.
+Společný index matrik, který píšou jeho čtenáři. Kdo hledá předky, matriky stejně čte: doslovný přepis zápisu s místem
+na skenu v archivu sem pošle i ostatním, a co jednou někdo přečetl, nemusí číst nikdo další. Z přepsaných řádků se
+počítač učí číst celé knihy, takže se dá hledat i v knihách bez rejstříku.
 
 ## ➜ [pe-pan.github.io/matriky-index](https://pe-pan.github.io/matriky-index/)
 
-Na webu hledáte předky v přečtených zápisech, prohlížíte knihy a mapu čtení a v prohlížeči přepisujete řádky, ze
-kterých se model naučí číst celou knihu. Nic se neinstaluje a účet nepotřebujete.
+Na webu posíláte přečtené zápisy, v prohlížeči přepisujete řádky, ze kterých se model naučí číst celou knihu, hledáte
+předky, prohlížíte knihy, mapu čtení a statistiky. Nic se neinstaluje a účet nepotřebujete.
 
 ## Tady na GitHubu
 

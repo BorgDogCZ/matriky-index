@@ -92,11 +92,13 @@ nav.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-
 .hero p { margin: 0 0 12px; font-size: 17px; }
 .hero input[type=search] { font-size: 17px; padding: 9px 10px; }
 .hero button { font-size: 17px; padding: 9px 16px; }
-.dvere { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 12px 0; }
-.dvere a { display: block; padding: 14px 16px; border: 2px solid var(--accent); border-radius: 10px; text-decoration: none;
-  color: var(--text); background: var(--panel); }
-.dvere a:hover { background: var(--accent-bg); }
-.dvere a b { display: block; font-size: 18px; color: var(--accent); margin-bottom: 2px; }
+.cesty { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 12px 0; }
+.cesta { padding: 14px 16px; border: 2px solid var(--accent); border-radius: 10px; }
+.cesta h3 { margin: 0 0 4px; font-size: 18px; color: var(--accent); }
+.hero .cesta p { font-size: 15px; margin: 0 0 8px; }
+.cesta ol.kroky li { margin: 0 0 6px; font-size: 15px; }
+.tlacitko { display: inline-block; margin: 6px 8px 0 0; padding: 6px 12px; border-radius: 6px; background: var(--accent);
+  color: #fff; text-decoration: none; }
 ol.kroky { margin: 0; padding-left: 22px; }
 ol.kroky li { margin: 0 0 10px; }
 .radek-vzor { margin: 6px 0; padding: 8px 10px; background: var(--accent-bg); border-radius: 6px; }
@@ -251,32 +253,64 @@ function entryRows(rows, query, showBook) {
 
 // Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
 function hlava(cil) {
-  const ocrStran = KNIHY.reduce((s, k) => s + k.ocr_stran, 0), ocrRadku = KNIHY.reduce((s, k) => s + (k.ocr_radku_pokryti || 0), 0);
+  const pokryto = KNIHY.reduce((s, k) => s + (k.ocr_stran ? 1 : 0), 0);
   const gh = soubor => `${REPO}/blob/main/${soubor}`;
   cil.innerHTML = `
-    <div class="panel hero">
-      <h2>Najděte předky i v matrikách, které počítač zatím nepřečte.</h2>
-      <p>Přepíšete doslovně pár řádků a my je uložíme i s místem na skenu. Počítač se na nich naučí ruku písaře
-        a přečte celou knihu, takže se pak dá hledat v každém zápisu.</p>
+    <div class="panel hero" id="jak">
+      <h2>Společný index matrik: co jeden přečte, nemusí číst nikdo další.</h2>
+      <p>Kdo hledá předky, matriky stejně čte. Doslovný přepis zápisu s odkazem na snímek v archivu sem pošle i ostatním,
+        a z přepsaných řádků se počítač naučí číst celé knihy. Z příspěvků čtenářů je tu už ${num(PRECTENO.length)}
+        přečtených zápisů a strojový text ${num(pokryto)} knih.</p>
+      <div class="cesty">
+        <div class="cesta"><h3>Sdílím zápisy, které jsem přečetl</h3>
+          <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají.</p>
+          <ol class="kroky">
+            <li>Opíšete zápis doslova, i se starým pravopisem, a k němu knihu a snímek.</li>
+            <li>Pošlete ho formulářem na webu, formulářem v Issues, pull requestem, nebo z Claude Code pluginem
+              <code>do-indexu</code>.</li>
+            <li>Kontrola dat a správce ho převezmou; v indexu je do pár dní pod vaším jménem.</li>
+          </ol>
+          <a class="tlacitko" href="cist.html#zapis">Poslat zápisy</a>
+          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#poslání-vlastního-čtení">podrobně</a></div>
+        <div class="cesta"><h3>Přepíšu řádky písaře v prohlížeči</h3>
+          <p>Bez instalace a bez účtu. Zhruba hodina práce pro jednoho písaře.</p>
+          <ol class="kroky">
+            <li>Vyberete knihu a písaře, jehož řádky čekají na přepis.</li>
+            <li>Přepíšete 70 řádků doslova (<a href="#radky">ukázka</a>).</li>
+            <li>GitHub na nich doladí model, ten přečte písařovu část knihy a ve strojovém textu se dá hledat.</li>
+          </ol>
+          <a class="tlacitko" href="cist.html">Vybrat knihu</a>
+          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#přečtení-celé-knihy-přepis-řádků-v-prohlížeči">podrobně</a></div>
+        <div class="cesta"><h3>Přečtu celou knihu s Claudem nebo se skripty</h3>
+          <p>Na vlastním počítači, pro knihy bez rejstříku.</p>
+          <ol class="kroky">
+            <li>Vyberete knihu; na webu vidíte, co je přečtené a o co se žádá.</li>
+            <li>Claude Code čte zápisy, nebo skripty udělají řádky, přepis, doladění a čtení.</li>
+            <li>Výsledek pošlete pull requestem.</li>
+          </ol>
+          <a class="tlacitko" href="${gh("CTENI-KNIHY.md")}">Návod</a>
+          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#čtení-celé-knihy-s-claudem-nebo-se-skripty">podrobně</a></div>
+      </div>
+      <p class="small" style="margin:0">Co se s příspěvkem děje, kdo ho kontroluje a co je veřejné:
+        <a href="${gh("JAK-TO-FUNGUJE.md")}">Jak to funguje</a>. Kdo už přispěl a kolik: <a href="#statistiky">Statistiky</a>.
+        Otázky a nápady patří do <a href="${REPO}/discussions">Diskuzí</a>.</p>
+    </div>
+    <div class="panel hero" id="hledat-predka">
+      <h2 style="font-size:22px">Hledáte předka?</h2>
       <form id="hledej" class="row" role="search">
         <input type="search" id="q" placeholder="Jméno a obec, např. Novák Lhota" aria-label="Hledat jméno a obec" autocomplete="off">
         <button>Hledat</button>
       </form>
-      <p class="note">Hledá v ${num(PRECTENO.length)} přečtených zápisech bez ohledu na diakritiku. Strojový text celé knihy
-        prohledáte na stránce knihy.</p>
-      <div class="dvere">
-        <a href="#hledat/"><b>Hledám předka</b>Jméno v zápisech, které už někdo přečetl, a ve strojovém textu knih vaší
-          farnosti. Zápis, který nepřečtete, vám přečtou dobrovolníci.</a>
-        <a href="cist.html"><b>Pomůžu číst v prohlížeči</b>Přepíšete 70 řádků jednoho písaře a počítač se podle nich naučí
-          číst celou knihu. Bez instalace a bez účtu.</a>
-        <a href="${gh("CTENI-KNIHY.md")}"><b>Čtu s Claudem nebo se skripty</b>Celou knihu na svém počítači: s Claude Code,
-          nebo se skripty a modelem doladěným na ruku písaře.</a>
-        <a href="${gh("JAK-TO-FUNGUJE.md")}"><b>Jak to funguje</b>Co se stane s vaším přepisem nebo čtením, kdo ho
-          kontroluje a co je veřejné.</a>
-      </div>
+      <p class="note">Hledá v ${num(PRECTENO.length)} přečtených zápisech bez ohledu na diakritiku; stačí začátek jména (Novák
+        najde i Nováková). Strojový text celé knihy prohledáte na stránce knihy.</p>
+      <ul class="small" style="margin:8px 0 0;padding-left:20px">
+        <li>Našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>, přečtou ho dobrovolníci.</li>
+        <li>Kniha vaší farnosti ještě přečtená není? <a href="cist.html#kniha-prosba">Požádejte o přečtení celé knihy</a>.</li>
+        <li>Knihy, které indexoval někdo jinde, mají odkaz na stránce knihy.</li>
+      </ul>
     </div>
-    <div class="panel" id="jak">
-      <h2 style="margin:0 0 8px;font-size:20px">Jak to funguje</h2>
+    <div class="panel" id="radky">
+      <h2 style="margin:0 0 8px;font-size:20px">Jak se počítač naučí ruku písaře</h2>
       <ol class="kroky">
         <li><b>Přepíšete řádek doslova</b>, jak ho písař napsal, i se starým pravopisem a zkratkami:
           <div class="radek-vzor"><img src="vzor/spravne.png" alt="řádek z matriky" onerror="this.remove()">
@@ -284,25 +318,24 @@ function hlava(cil) {
         <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
           v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
         <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
-          část knihy, zatím zhruba 80–88 % znaků správně.</li>
+          část knihy, zatím zhruba 80–90 % znaků správně (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
         <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
           jsou veřejné pod licencí CC BY 4.0.</li>
       </ol>
-      <p class="small">Kdo co dělá, jak dlouho to trvá a co se děje s vašimi údaji:
-        <a href="${gh("JAK-TO-FUNGUJE.md")}">Jak to funguje</a>. Otázky a nápady patří do
-        <a href="${REPO}/discussions">Diskuzí</a>.</p>
     </div>
     <div class="panel">
       <div class="stats">
         <div class="stat"><b>${num(KNIHY.length)}</b>knih</div>
         <div class="stat"><b>${num(PRECTENO.length)}</b>přečtených zápisů</div>
-        <div class="stat"><b>${num(ocrStran)}</b>stran strojového textu</div>
-        <div class="stat"><b>${num(ocrRadku)}</b>řádků strojového textu</div>
+        <div class="stat"><b>${num(KNIHY.reduce((s, k) => s + k.ocr_stran, 0))}</b>stran strojového textu</div>
+        <div class="stat"><b class="pocet-lidi">…</b>přispěvatelů</div>
       </div>
-      <p class="small" style="margin:10px 0 0">Přispět může kdokoli, i bez gitu: data, pravidla a návody jsou na
-        <a href="${REPO}">GitHubu</a>.</p>
+      <p class="small" style="margin:10px 0 0"><a href="#statistiky">Všechny statistiky</a> · data, pravidla a návody
+        jsou na <a href="${REPO}">GitHubu</a>.</p>
     </div>`;
   document.getElementById("hledej").onsubmit = e => { e.preventDefault(); location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value); };
+  fetch("data/statistiky.json").then(r => r.json()).then(S => cil.querySelectorAll(".pocet-lidi")
+    .forEach(e => { e.textContent = num(S.prispevatele.length); })).catch(() => {});
 }
 
 function home(cil = app) {
