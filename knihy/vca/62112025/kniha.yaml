@@ -8,6 +8,11 @@ obsah: "NOZ 1756–4/1784 latinsky; stránkováno (p. 52–69 = 8/1764–3/1767,
 url: "https://aron.vychodoceskearchivy.cz/apu/62112025-c223-45e1-930d-5bba354316cc"
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/62112025-c223-45e1-930d-5bba354316cc.json"
 poznamka: "jen jednotlivé stránky"
+pismo:
+  r6: "latina 18. st., text"
+  r4: "latina 18. st., text"
+  r1772: "latina 18. st., úhledná ruka, tabulka"
+  r1: "latina 18. st., úhledná ruka"
 ocr:
 - soubor: "ocr-pp6-62112025-r1772.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"

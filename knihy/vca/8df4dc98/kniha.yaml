@@ -11,6 +11,7 @@ poznamka: "OCR snímků 1–319 ze šedotónových JPEG 2400 px ve dvou dokument
 import:
   prefix: "nh1171"
   delitel: 1
+pismo: "latina 18. st., text"
 ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

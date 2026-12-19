@@ -37,6 +37,25 @@ se nepřepisuje ani nemaže, další se přidá vedle.
 
 Kolik knih a stran má které čtení, ukazují [statistiky](https://pe-pan.github.io/matriky-index/#statistiky).
 
+## Jak funguje doladěný model
+
+**PP-OCRv6** je obecný model pro rozpoznávání textu ve 44 jazycích (PaddleOCR, verze small, převedený pro kraken).
+Staré rukopisy se neučil, matriky bez doladění čte na 55–90 % znaků podle ruky. Ve srovnáních je to **startovní
+model**. **Doladěný model** je jeho kopie, která se doučila ruku jednoho písaře:
+
+1. **Přepis:** člověk nebo Claude přepíše doslova 50–70 řádků jednoho písaře (výřezy ze skenů, starý pravopis,
+   zkratky nerozvedené). Asi 20 řádků se odloží jako kontrolní, na zbytku se model učí.
+2. **Učení:** model projde tréninkové řádky zhruba dvacetkrát a pokaždé si upraví váhy podle rozdílu mezi tím, co
+   přečetl, a přepisem. Na procesoru to trvá minuty až desítky minut. Vznikne nový soubor modelu jen pro tuto ruku.
+3. **Měření:** doladěný model přečte kontrolní řádky, které při učení neviděl. Jeho přesnost znaků se porovná se
+   startovním modelem, TužkouOCR a PERO; čtení se do indexu zapíše, jen když vede aspoň o 2 body.
+4. **Čtení:** doladěný model přečte strany, které psal tentýž písař. Text jde do `ocr-pp6-<kniha>-<ruka>.tsv` vedle
+   ostatních čtení a hledá se ve všech naráz.
+
+Učit se nemusí začít od obecného PP-OCRv6: někdy se začíná od modelu doladěného dřív na podobné ruce (v Litomyšli
+modely LIT3 a LIT4), na německém kurentu od modelu TrOCR z Univerzity v Bernu, který kurent už zná. Ve srovnání je pak
+startovním modelem ten. Postup krok za krokem popisuje [CTENI-KNIHY.md](../CTENI-KNIHY.md).
+
 ## Výsledky pokusů
 
 Stav k 19. 12. 2026. Všechny pokusy o doladění, i neúspěšné, jsou v `doladeni.tsv` knih a v tabulce na stránce

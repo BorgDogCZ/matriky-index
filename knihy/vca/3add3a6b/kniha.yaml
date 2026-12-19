@@ -9,6 +9,8 @@ poznamka: "X 1657 – VI 1661 (sn. 415–450) prohlédnuto celé ve sloupcích d
 import:
   prefix: "lit1295"
   delitel: 1
+pismo:
+  p1622: "česká kurzíva 17. st., tabulka"
 ocr:
 - soubor: "ocr-pero-czech.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

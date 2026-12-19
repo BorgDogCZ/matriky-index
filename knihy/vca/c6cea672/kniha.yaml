@@ -9,6 +9,7 @@ poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, n
 import:
   prefix: "n1298"
   delitel: 1
+pismo: "česká kurzíva 18. st., tabulka"
 ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

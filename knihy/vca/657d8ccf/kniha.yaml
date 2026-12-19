@@ -7,6 +7,11 @@ roky: "1641–1662"
 obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nové Město nad Metují (Dolsko, Domkov, Doubravice, Horské Předměstí, Krajské Předměstí, Krčín, Lhota, Nahořany, Nové Město nad Metují, Provodov, Přibyslav, Spy, Starkoč, Šeřeč, Šonov u Nového Města nad Metují …; kniha má 190 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/657d8ccf-de4c-470a-9541-cf3c6cbc99ea"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+pismo:
+  r8: "česká kurzíva 17. st., text"
+  r1654: "česká kurzíva 17. st., text"
+  r1: "česká kurzíva 17. st., text"
+  r5: "latina 17. st., tabulka"
 ocr:
 - soubor: "ocr-pp6-657d8ccf-r8.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken), čtení po základních linkách (RecognitionTaskModel)"

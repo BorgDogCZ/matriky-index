@@ -1,5 +1,6 @@
 """Zkouška výpočtů pro web (tools/web.py) bez sestavení celého webu: pořadí strojových čtení knihy, hlavní čtení
-strany a pokrytí, krátký název knihy do tabulky; přibližné hledání stránky (web/index.html) v Node.
+strany a pokrytí, krátký název knihy, údaje pokusů o doladění a modely se effortem do statistik; přibližné hledání
+stránky (web/index.html) v Node.
 
     python tools/zkouska_webu.py
 """
@@ -59,14 +60,31 @@ with tempfile.TemporaryDirectory() as tmp:
     over(cteni[2]["popis"] == "Transkribus – Czech Handwriting M1", "popis bez zdvojeného názvu nástroje")
     over(cteni[3]["popis"] == "PERO OCR – Czech Handwritten (sn. 1–4)", "popis PERO s modelem a snímky")
     strany = web.hlavni_cteni_stran(d, cteni)
-    over(strany == {"1": ("Transkribus", 28), "2": ("PP-OCRv6", 40), "3": ("PP-OCRv6", 40), "4": ("PP-OCRv6", 35)},
+    dol = "PP-OCRv6 doladěný na ruku písaře"
+    over(strany == {"1": ("Transkribus", 28), "2": (dol, 40), "3": (dol, 40), "4": (dol, 35)},
          "hlavní čtení strany: nejlepší čtení, které stranu má")
+    over([c["druh"] for c in cteni][2:] == ["Transkribus", "PERO OCR", "TrOCR bez doladění"],
+         "druh čtení: nástroj, u PP-OCRv6 a TrOCR i s doladěním nebo bez")
+    over(web.nazvy_jinych_cteni("pero 58.8; PERO asi 55.0", ocr) == [["PERO Czech Handwritten", "58,8"],
+                                                                    ["PERO", "asi 55,0"]],
+         "jiná čtení pokusu: model čtení z kniha.yaml, neznámý text beze změny")
     over(sum(n for _, n in strany.values()) == 143, "pokrytí počítá každou stranu jednou (součet čtení by byl 264)")
 
     k = {"nazev": "Sbírka matrik Východočeského kraje, sign.: 117-1 (poř.č. 8086), 1721-1771 – Nový Hrádek NZO (farnost)",
          "farnost": "", "signatura": "117-1"}
     over(web.kratky_nazev(k) == "Nový Hrádek NZO, sign. 117-1", "krátký název: místo a signatura")
     over(web.kratky_nazev({"nazev": "Kotouň 02", "farnost": "Kotouň"}) == "Kotouň 02", "krátký název bez signatury")
+    over([web.pismo_ruky({"pismo": "latina"}, "r1"), web.pismo_ruky({"pismo": {"r1": "kurent"}}, "r1"),
+          web.pismo_ruky({"pismo": {"r1": "kurent"}}, "r2"), web.pismo_ruky({}, "r1")] == ["latina", "kurent", "", ""],
+         "písmo ruky: text pro celou knihu nebo slovník rukou")
+    over([web.model_a_effort("Jan Novák + claude-opus-5-5/xhigh 2026-11-05"), web.model_a_effort("claude-fable-5-2/high"),
+          web.model_a_effort("gemini-3.8-flash/medium"), web.model_a_effort("Jan Novák 2026-11-05")]
+         == [("Claude Opus", "xhigh"), ("Claude Fable", "high"), ("jiný model", "medium"), ("očima (bez modelu)", "")],
+         "model a effort čtení do statistik")
+    over([web.model_doladeni({"cteni": "ocr-trocr-x-r4.tsv"}),
+          web.model_doladeni({"poznamka": "kurent; start german_handwriting (UB Mannheim)"}),
+          web.model_doladeni({"poznamka": "startovní model doladěný na jiné knize"}), web.model_doladeni({})]
+         == ["TrOCR", "german_handwriting", "", ""], "doladěný model, když to není PP-OCRv6")
 
 # Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
 html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
@@ -74,7 +92,7 @@ kod = "\n".join(re.search(vzor, html, re.M | re.S)[0] for vzor in (
     r"^const norm = .*?$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",
     r"^function podobne\(.*?^}$", r"^function matcher\(.*?^}$"))
 zkouska_js = kod + """
-const m = matcher("Kratochvíl", true), tvary = t => m.tvary(t).map(x => x[1]);
+const m = matcher("Kratochvíl", true), tvary = t => m.tvary(t).map(x => x[1]), kral = matcher("Král", true);
 const ano = ["Kratochvíl", "Kratochwil", "Kratochwill", "Kratochvýl", "Kratochvílová", "Kratochwilowa", "Kratochwyle"];
 const ne = ["Hrabánek", "Krátký", "Chvála", "Gratochvil"];
 console.log(JSON.stringify({
@@ -83,6 +101,7 @@ console.log(JSON.stringify({
   stare: [matcher("Dvořák", true)("Dworzak"), matcher("Svoboda", true)("Swoboda"), matcher("Jan", true)("Bogan")],
   tvary: tvary("otec Kratochwil z Lhoty, kmotr Novák"),
   dve: [matcher("Novák Lhota", true)("Nowak z Lhoty"), matcher("Novák Lhota", true)("Nowak z Brodu")],
+  skupiny: [...ano.map(x => m.skupina(0, x)), ...["Král", "Králová", "Kralowa", "Králík", "králová"].map(x => kral.skupina(0, x))],
 }));
 """
 with tempfile.TemporaryDirectory() as tmp:
@@ -95,6 +114,8 @@ over(v.get("presne") == [True, False], "bez „přibližně“ jen přesně, bez
 over(v.get("stare") == [True, True, False], "starý pravopis Dworzak a Swoboda; krátké Jan jen od začátku slova")
 over(v.get("tvary") == ["Kratochwil"], "tvary: slovo textu, které se našlo")
 over(v.get("dve") == [True, False], "víc slov dotazu: musí se najít všechna")
+over(v.get("skupiny") == ["kratochvil"] * 7 + ["kral", "kral", "kral", "kralik", "_kral"],
+     f"skupiny tvarů: koncovky a pravopisy jednoho jména spolu, jiné jméno a malé písmeno zvlášť ({v.get('skupiny')})")
 
 print("všechno prošlo" if not chyb else f"chyb: {chyb}")
 sys.exit(1 if chyb else 0)

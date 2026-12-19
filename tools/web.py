@@ -589,6 +589,15 @@ class Mapa:
 PORADI_NASTROJU = {"pp6": 1, "pp6start": 2, "transkribus": 3, "pero": 4}
 NAZVY_NASTROJU = {"pero": "PERO OCR", "pp6": "PP-OCRv6", "pp6start": "PP-OCRv6", "trocr": "TrOCR",
                   "transkribus": "Transkribus"}
+# Where the statistics page links a kind of reading; a relative path is a file in the repository.
+POPIS_DOLADENI = "docs/STROJOVE-CTENI.md#jak-funguje-doladěný-model"
+ODKAZY_CTENI = {"PERO OCR": "https://pero-ocr.fit.vutbr.cz/", "Transkribus": "https://www.transkribus.org/",
+                "PP-OCRv6 bez doladění": "https://zenodo.org/records/21788405",
+                "TrOCR bez doladění": "https://huggingface.co/dh-unibe/trocr-kurrent",
+                "PP-OCRv6 doladěný na ruku písaře": POPIS_DOLADENI, "TrOCR doladěný na ruku písaře": POPIS_DOLADENI}
+RODINY_MODELU = (("opus", "Claude Opus"), ("sonnet", "Claude Sonnet"), ("fable", "Claude Fable"),
+                 ("haiku", "Claude Haiku"))
+PORADI_EFFORTU = ("low", "medium", "high", "xhigh", "max")
 
 
 def mereni_cteni(d):
@@ -633,9 +642,12 @@ def cteni(d, ocr):
             popis = f"{nazev}{' – ' + model if model else ''}"
         popis += f"{f' · {presnost:.1f} % znaků'.replace('.', ',') if presnost is not None else ''}"
         popis += f"{' (sn. ' + snimky + ')' if snimky else ''}"
+        druh = (f"{nazev} doladěný na ruku písaře" if doladeno
+                else f"{nazev} bez doladění" if rodina in ("pp6start", "trocr") else nazev)
         klic = (0, -presnost) if presnost is not None else (1, PORADI_NASTROJU.get(rodina, 5))
         out.append((klic, datum, {"soubor": p.name, "stranky": stranky, "popis": popis, "nastroj": nazev,
-                                  "doladeno": doladeno, **({"presnost": presnost} if presnost is not None else {})}))
+                                  "druh": druh, "doladeno": doladeno,
+                                  **({"presnost": presnost} if presnost is not None else {})}))
     out.sort(key=lambda x: x[2]["soubor"])
     out.sort(key=lambda x: x[1], reverse=True)
     out.sort(key=lambda x: x[0])
@@ -643,13 +655,55 @@ def cteni(d, ocr):
 
 
 def hlavni_cteni_stran(d, cteni_knihy):
-    """{snímek: (nástroj, řádků)} podle hlavního čtení strany: nejlepšího čtení, které stranu má."""
+    """{snímek: (druh čtení, řádků)} podle hlavního čtení strany: nejlepšího čtení, které stranu má."""
     strany = {}
     for c in reversed(cteni_knihy):
         for s in read_tsv(d / c["stranky"]):
             if s and len(s) > 4 and s[4].isdigit():
-                strany[s[0]] = (c["nastroj"], int(s[4]))
+                strany[s[0]] = (c["druh"], int(s[4]))
     return strany
+
+
+def model_a_effort(cetl):
+    """(model, effort) zápisu pro statistiky: rodina modelu Claude nebo „jiný model“, bez modelu „očima“."""
+    m = MODEL_EFFORT.search(cetl)
+    if not m:
+        return ("jiný model", "neuvedeno") if PRODUKT.search(cetl) else ("očima (bez modelu)", "")
+    nazev = m[0].lower()
+    return next((n for k, n in RODINY_MODELU if k in nazev), "jiný model"), m[1].lower()
+
+
+def pismo_ruky(meta, ruka):
+    """Písmo ruky podle pole `pismo` v kniha.yaml: text pro celou knihu, nebo slovník ruka → písmo."""
+    p = meta.get("pismo")
+    return str((p.get(ruka) if isinstance(p, dict) else p) or "")
+
+
+def nazvy_jinych_cteni(text, ocr):
+    """„pero 71.3; pero-czech 82.3“ z doladeni.tsv jako [[„PERO Kurrent (German, Czech)“, „71,3“], …]: klíč je
+    čtení knihy (ocr-<klíč>.tsv) a jeho model z kniha.yaml; jiný text zůstane, jak je."""
+    out = []
+    for cast in filter(None, (c.strip() for c in str(text).split(";"))):
+        klic, _, hodnota = cast.partition(" ")
+        info = [o for o in ocr if isinstance(o, dict) and o.get("soubor", "ocr-pero.tsv") == f"ocr-{klic}.tsv"]
+        nazev = klic
+        if info:
+            rodina = klic.split("-")[0]
+            nazev = "PERO" if rodina == "pero" else NAZVY_NASTROJU.get(rodina, rodina)
+            model = re.sub(r"\s*\(.*\)$", "", str(info[0].get("model") or "").removeprefix(NAZVY_NASTROJU.get(rodina, "") + " "))
+            if model and len(model) <= 40:
+                nazev += " " + model
+        out.append([nazev, re.sub(r"(\d)\.(\d)", r"\1,\2", hodnota.strip())])
+    return out
+
+
+def model_doladeni(r):
+    """Model, který se v pokusu doladil, když to není PP-OCRv6: TrOCR podle čtení, jiný start podle poznámky
+    („start german_handwriting“)."""
+    if str(r.get("cteni") or "").startswith("ocr-trocr"):
+        return "TrOCR"
+    m = re.search(r"\bstart ([A-Za-z][\w.-]*)", r.get("poznamka") or "")
+    return m[1] if m and not m[1].lower().startswith(("pp", "lit")) else ""
 
 
 def kratky_nazev(k):
@@ -677,6 +731,7 @@ def statistiky(knihy, precteno, vyklad):
     o doladění, přispěvatelé a přírůstek po týdnech. Počty z GitHubu doplní tools/cteni_issue.py web."""
     datum = re.compile(r"\d{4}-\d{2}-\d{2}")
     kdo, modely, typy, stoleti = (collections.Counter() for _ in range(4))
+    efforty = collections.defaultdict(collections.Counter)
     prispevatele = collections.defaultdict(lambda: [0, 0])
     tydny = collections.defaultdict(lambda: [0, 0])
     archivy = collections.defaultdict(lambda: [0, 0, 0])
@@ -686,6 +741,8 @@ def statistiky(knihy, precteno, vyklad):
         model = bool(MODEL_EFFORT.search(cetl) or PRODUKT.search(cetl))
         kdo["clovek_model" if jmeno and model else "clovek" if jmeno else "model_spravce" if model else "spravce"] += 1
         modely[MODELY[model_cteni(cetl)]] += 1
+        model, effort = model_a_effort(cetl)
+        efforty[model][effort] += 1
         typy[r[3] if r[3] in ("N", "O", "Z", "P", "S", "K") else "J"] += 1
         rok = re.search(r"(?<!\d)(1[4-9]\d\d)(?!\d)", r[2])
         stoleti[int(rok[1]) // 100 + 1 if rok else 0] += 1
@@ -702,7 +759,7 @@ def statistiky(knihy, precteno, vyklad):
         a[1] += k["precteno"]
         a[2] += k["ocr_stran"]
         for c in k["ocr_cteni"]:
-            n = nastroje[c["nastroj"]]
+            n = nastroje[c["druh"]]
             n[0] += 1
             n[1].add(k["id"])
             for s in read_tsv(d / c["stranky"]):
@@ -722,11 +779,18 @@ def statistiky(knihy, precteno, vyklad):
                     if m := datum.search(prepsal):
                         tydny[tyden(m[0])][1] += 1
         if (d / "doladeni.tsv").exists():
+            meta = yaml.safe_load((d / "kniha.yaml").read_text(encoding="utf-8")) or {}
+            ocr = meta.get("ocr") or []
+            ocr = [ocr] if isinstance(ocr, dict) else ocr
             with open(d / "doladeni.tsv", encoding="utf-8", newline="") as f:
                 for r in csv.DictReader(f, delimiter="\t"):
-                    doladeni.append([r.get(x) or "" for x in ("datum", "ruka", "trenink", "kontrola", "doladeny",
-                                                             "startovni", "tuzka", "jina_cteni", "naskok", "vysledek",
-                                                             "prepsal")] + [k["id"], kratky_nazev(k)])
+                    doladeni.append({
+                        **{x: r.get(x) or "" for x in ("datum", "ruka", "trenink", "kontrola", "doladeny", "startovni",
+                                                      "tuzka", "naskok", "vysledek", "cteni", "start", "prepsal",
+                                                      "poznamka")},
+                        "jina_cteni": nazvy_jinych_cteni(r.get("jina_cteni") or "", ocr),
+                        "model": model_doladeni(r), "pismo": pismo_ruky(meta, r.get("ruka") or ""),
+                        "kniha": k["id"], "nazev": kratky_nazev(k)})
     s_cteni = [k for k in knihy if k["ocr_cteni"]]
     return {
         "knihy": {"celkem": len(knihy), "s_zapisy": sum(1 for k in knihy if k["precteno"]),
@@ -735,6 +799,12 @@ def statistiky(knihy, precteno, vyklad):
         "archivy": sorted(([n, *v] for n, v in archivy.items()), key=lambda x: (-x[2], -x[1], x[0])),
         "zapisy": {"celkem": len(precteno), "typy": dict(typy.most_common()),
                    "stoleti": sorted(stoleti.items()), "kdo": dict(kdo), "modely": dict(modely.most_common()),
+                   "efforty": [x for x in (*PORADI_EFFORTU, *sorted({e for c in efforty.values() for e in c}
+                                                                     - {*PORADI_EFFORTU, "neuvedeno", ""}), "neuvedeno")
+                               if any(x in c for c in efforty.values())],
+                   "modely_effort": sorted(([m, dict(c)] for m, c in efforty.items()),
+                                           key=lambda x: (x[0] in ("jiný model", "očima (bez modelu)"),
+                                                          -sum(x[1].values()))),
                    "shod": sum(1 for r in precteno if len(r) > 10 and r[10] == "shoda"),
                    "rozporu": sum(1 for r in precteno if len(r) > 10 and r[10] == "rozpor")},
         "vykladu": len(vyklad), "oprav": sum(k["opravy"] for k in knihy),
@@ -744,7 +814,8 @@ def statistiky(knihy, precteno, vyklad):
             "pokryti": {"knih": len(s_cteni), "stran": sum(v[0] for v in hlavni.values()),
                         "radku": sum(v[1] for v in hlavni.values()),
                         "hlavni": sorted(([n, *v] for n, v in hlavni.items()), key=lambda x: -x[1])}},
-        "doladeni": sorted(doladeni, key=lambda r: (r[0], r[11], r[1]), reverse=True),
+        "doladeni": sorted(doladeni, key=lambda r: (r["datum"], r["kniha"], r["ruka"]), reverse=True),
+        "odkazy_cteni": ODKAZY_CTENI,
         "prispevatele": sorted(([n, *v] for n, v in prispevatele.items()), key=lambda x: (-x[1] - x[2], x[0])),
         "tydny": sorted([t, *v] for t, v in tydny.items()),
     }

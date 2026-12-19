@@ -7,6 +7,8 @@ obsah: "N 1745–1763 (snímky 3–99), O (100–142), Z (143–177); navíc sou
 url: "https://www.portafontium.eu/register/soap-pn/maly-bor-05"
 import:
   prefix: "maly-bor-05"
+pismo:
+  mb45-n1746: "latina 18. st., text"
 ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

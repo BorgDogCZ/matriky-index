@@ -92,7 +92,22 @@ nav.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-
 .hero p { margin: 0 0 12px; font-size: 17px; }
 .hero input[type=search] { font-size: 17px; padding: 9px 10px; }
 .hero button { font-size: 17px; padding: 9px 16px; }
-.cesty { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 12px 0; }
+.cesty { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 12px 0; align-items: start; }
+details.vic { margin-top: 8px; }
+details.vic > summary { cursor: pointer; color: var(--accent); font-size: 15px; }
+details.vic[open] > summary { margin-bottom: 6px; }
+details.vic ul { margin: 0; padding-left: 20px; }
+.hero details.vic li { font-size: 14px; margin: 0 0 6px; }
+#tvary .tvary { margin-top: 6px; }
+#tvary label { display: inline-block; margin: 2px 14px 2px 0; white-space: nowrap; cursor: pointer; }
+#tvary details, #tvary details > summary { display: inline; }
+#tvary details > summary { cursor: pointer; color: var(--accent); margin-right: 14px; }
+button.odkaz { background: none; border: 0; padding: 0; margin-right: 14px; color: var(--accent); text-decoration: underline; }
+tr.nevede td { color: var(--muted); }
+table.pokusy { font-size: 14px; }
+table.pokusy td:first-child { min-width: 150px; }
+table.pokusy td:nth-child(2) { min-width: 110px; }
+tr[title] { cursor: help; }
 .cesta { padding: 14px 16px; border: 2px solid var(--accent); border-radius: 10px; }
 .cesta h3 { margin: 0 0 4px; font-size: 18px; color: var(--accent); }
 .hero .cesta p { font-size: 15px; margin: 0 0 8px; }
@@ -174,6 +189,13 @@ const STARE_PRAVOPISY = [["tsch", "c"], ["sch", "s"], ["cz", "c"], ["tz", "c"], 
 const tvar = s => STARE_PRAVOPISY.reduce((t, [a, b]) => t.replaceAll(a, b), norm(String(s ?? "").replace(/ß/g, "ss")))
   .replace(/(.)\1+/g, "$1");
 const slovaTextu = text => String(text ?? "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// tvar() of a word, cached: the same names repeat across thousands of entries.
+const TVARY_SLOV = new Map();
+const tvarSlova = x => { let t = TVARY_SLOV.get(x); if (t === undefined) TVARY_SLOV.set(x, t = tvar(x)); return t; };
+// Endings of names in tvar() (Nováková, Novákovi, Novákův): what is left of a found word without one of them is its
+// group of forms. Králík or Janoušek has no such ending after Král or Jan and stays a group of its own.
+const KONCOVKY = ["ovou", "ovim", "ovich", "ova", "ove", "ovi", "ovo", "eho", "emu", "ami", "ach", "ich", "imi", "ou",
+  "em", "im", "uv", "a", "e", "i", "o", "u", ""];
 // First letters a scribe swaps (b and p, c and k, d and t, f and v); any other first letter must stay.
 const PRVNI_PISMENA = ["bp", "ckq", "dt", "fv"];
 const prvniOk = (a, b) => a === b || PRVNI_PISMENA.some(t => t.includes(a) && t.includes(b));
@@ -193,18 +215,46 @@ function podobne(w, x) {
 }
 
 // A matcher over normalized text: every word of the query must occur, exactly (anywhere, without diacritics) or, when
-// fuzzy, as a similar word (podobne). m.tvary(text) lists the words of the text that matched: [[query word, word]].
+// fuzzy, as a similar word (podobne). m.tvary(text) lists the words of the text that matched: [[query word, word]];
+// m.skupina(i, word) is the group of forms the word belongs to (lower-case words apart from names: svobodná, Svoboda);
+// m.vzdalenost(group) is how many letters its stem differs from the query's.
 function matcher(query, fuzzy) {
-  const words = norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const words = norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 30);
   if (!words.length) return null;
-  const hledane = words.map(tvar);
+  const hledane = words.map(tvar), vse = 2 ** words.length - 1, shody = new Map(), skupiny = new Map(), vzdalenosti = new Map();
+  // Bits of the query words a word of the text is similar to, once per distinct word.
+  const shoda = x => {
+    const tx = tvarSlova(x);
+    let b = shody.get(tx);
+    if (b === undefined) { b = 0; hledane.forEach((w, i) => { if (podobne(w, tx)) b |= 1 << i; }); shody.set(tx, b); }
+    return b;
+  };
   const m = fuzzy
-    ? text => { const t = slovaTextu(text).map(tvar); return hledane.every(w => t.some(x => podobne(w, x))); }
+    ? text => { let b = 0; for (const x of slovaTextu(text)) if ((b |= shoda(x)) === vse) return true; return false; }
     : text => { const t = norm(text); return words.every(w => t.includes(w)); };
+  Object.assign(m, { shoda, vse });
   m.tvary = text => slovaTextu(text).flatMap(x => {
-    const tx = tvar(x);
-    return words.flatMap((w, i) => (fuzzy ? podobne(hledane[i], tx) : norm(x).includes(w)) ? [[i, x]] : []);
+    const b = fuzzy ? shoda(x) : 0;
+    return words.flatMap((w, i) => (fuzzy ? b & (1 << i) : norm(x).includes(w)) ? [[i, x]] : []);
   });
+  m.skupina = (i, x) => {
+    const k = i + " " + x;
+    let s = skupiny.get(k);
+    if (s !== undefined) return s;
+    const w = hledane[i], tx = tvarSlova(x), kmen = w.length > 4 ? w.replace(/[aeiou]$/, "") : w;
+    const max = kmen.length < 5 ? 0 : kmen.length < 9 ? 1 : 2;
+    let best = null;
+    for (const e of KONCOVKY) {
+      if (!tx.endsWith(e) || tx.length - e.length < 2) continue;
+      const d = lev(tx.slice(0, tx.length - e.length), kmen, max);
+      if (d <= max && (!best || d < best[0])) best = [d, tx.slice(0, tx.length - e.length)];
+    }
+    s = (/^\p{Ll}/u.test(x) ? "_" : "") + (best ? best[1] : tx);
+    skupiny.set(k, s);
+    vzdalenosti.set(s, Math.min(vzdalenosti.get(s) ?? 9, best ? best[0] : max + 1));
+    return s;
+  };
+  m.vzdalenost = s => vzdalenosti.get(s) ?? 9;
   return m;
 }
 
@@ -283,20 +333,36 @@ function hlava(cil) {
   cil.innerHTML = `
     <div class="panel hero" id="jak">
       <h2>Společný index matrik: co jeden přečte, nemusí číst nikdo další.</h2>
-      <p>Kdo hledá předky, matriky stejně čte. Doslovný přepis zápisu s odkazem na snímek v archivu sem pošle i ostatním,
-        a z přepsaných řádků se počítač naučí číst celé knihy. Z příspěvků čtenářů je tu už ${num(PRECTENO.length)}
-        přečtených zápisů a strojový text ${num(pokryto)} knih.</p>
+      <p>Pokud hledáte předky, pátráte v matrikách. Doslovné přepisy zápisů z matrik s odkazem na snímek v archivu
+        přidáte sem, čímž pomůžete jednak všem ostatním, kteří luští stejnou matriku, a jednak se z přepsaných řádků
+        počítač učí číst celé knihy. Možná ne dokonale, ale na vyhledávání (s překlepy) to stačí. Z příspěvků čtenářů je
+        tu už ${num(PRECTENO.length)} přečtených zápisů a strojový text pokrývá ${num(pokryto)} knih.</p>
       <div class="cesty">
         <div class="cesta"><h3>Sdílím zápisy, které jsem přečetl</h3>
           <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají.</p>
           <ol class="kroky">
             <li>Opíšete zápis doslova, i se starým pravopisem, a k němu knihu a snímek.</li>
-            <li>Pošlete ho formulářem na webu, formulářem v Issues, pull requestem, nebo z Claude Code pluginem
-              <code>do-indexu</code>.</li>
-            <li>Kontrola dat a správce ho převezmou; v indexu je do pár dní pod vaším jménem.</li>
+            <li>Buď ho pošlete <a href="cist.html#zapis">formulářem na webu</a>, nebo
+              <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>, nebo z
+              <a href="${REPO}#tady-na-githubu">Claude Code pluginem <code>do-indexu</code></a>.</li>
+            <li>Kontrola dat a správce ho převezmou; v <a href="#hledat/">indexu</a> je do pár dní pod vaším jménem.</li>
           </ol>
           <a class="tlacitko" href="cist.html#zapis">Poslat zápisy</a>
-          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#poslání-vlastního-čtení">podrobně</a></div>
+          <details class="vic"><summary>Podrobně</summary><ul>
+            <li><b>Co poslat:</b> kniha (odkaz na ni v portálu archivu), snímek, datum, typ zápisu, obec a osoby s rolemi
+              (dítě, otec, kmotr…) a doslovný text zápisu. Co nepřečtete jistě, označte <code>[?]</code>. Uveďte, kdo četl,
+              a četl-li jazykový model, i který a s jakým effortem.</li>
+            <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, text po řádcích a pošlete je v dávce.
+              Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku „Moje zápisy“.</li>
+            <li><b>Pull request</b> je pro ty, kdo mají git nebo AI agenta (Claude Code, Codex…): nové řádky do
+              <code>precteno.tsv</code> knihy, agent ho připraví sám podle AGENTS.md.</li>
+            <li><b>Plugin <code>do-indexu</code></b> pošle zápisy přečtené při práci na rodokmenu se skillem rodokmen, pull
+              requestem, nebo bez gitu formulářem „Nové čtení“ v Issues.</li>
+            <li><b>Co pak:</b> za pár minut zkontroluje formát a pravidla automatická kontrola, během dní správce
+              namátkou porovná zápisy se skeny a pull request sloučí. Zápisy jsou pak tady v hledání a body bez jmen
+              v Mapě matrik.</li>
+            <li><b>Veřejné</b> jsou zápisy, jméno, kterým jste podepsali čtení, a účet na GitHubu, pokud jste ho použili.</li>
+          </ul></details></div>
         <div class="cesta"><h3>Přepíšu řádky písaře v prohlížeči</h3>
           <p>Bez instalace a bez účtu. Zhruba hodina práce pro jednoho písaře.</p>
           <ol class="kroky">
@@ -305,7 +371,21 @@ function hlava(cil) {
             <li>GitHub na nich doladí model, ten přečte písařovu část knihy a ve strojovém textu se dá hledat.</li>
           </ol>
           <a class="tlacitko" href="cist.html">Vybrat knihu</a>
-          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#přečtení-celé-knihy-přepis-řádků-v-prohlížeči">podrobně</a></div>
+          <details class="vic"><summary>Podrobně</summary><ul>
+            <li><b>Které knihy:</b> matriky z Porta fontium (SOA Plzeň) a z Východočeských archivů. Kniha jiného archivu jde formulářem <a href="${REPO}/issues/new?template=prepisu-radky.yml">„Přepíšu řádky“</a>
+              na GitHubu.</li>
+            <li><b>Příprava:</b> po kliknutí na „Chci číst tuto knihu“ GitHub stáhne skeny z archivu, najde na nich řádky
+              a rozdělí knihu podle písařů; trvá to několik hodin. Necháte-li e-mail, přijde zpráva, až bude kniha
+              připravená.</li>
+            <li><b>Přepis:</b> u každého řádku je výřez ze skenu; 50 řádků slouží k učení, 20 ke kontrole. Rozpracovaný
+              přepis si pamatuje váš prohlížeč, takže můžete pokračovat jindy.</li>
+            <li><b>Učení a čtení:</b> model se doladí na ruku písaře, na kontrolních řádcích se změří, kolik znaků čte
+              správně, a přečte písařovy strany knihy (1–3 hodiny). Výsledek uvidíte v rámečku „Moje knihy“, s e-mailem
+              i ve zprávě.</li>
+            <li>Přepsané řádky zůstanou v indexu, i když doladěný model nečte lépe než ostatní: dá se na nich kdykoli
+              učit jiný model. Přepsat je může i Claude (skill <code>pomoc-indexu</code>).</li>
+            <li><b>Veřejné</b> je váš přepis, jméno, které uvedete, a výsledek učení; e-mail ne.</li>
+          </ul></details></div>
         <div class="cesta"><h3>Přečtu celou knihu s Claudem nebo se skripty</h3>
           <p>Na vlastním počítači, pro knihy bez rejstříku.</p>
           <ol class="kroky">
@@ -314,7 +394,19 @@ function hlava(cil) {
             <li>Výsledek pošlete pull requestem.</li>
           </ol>
           <a class="tlacitko" href="${gh("CTENI-KNIHY.md")}">Návod</a>
-          <a class="small" href="${gh("JAK-TO-FUNGUJE.md")}#čtení-celé-knihy-s-claudem-nebo-se-skripty">podrobně</a></div>
+          <details class="vic"><summary>Podrobně</summary><ul>
+            <li><b>Nejdřív si knihu zamluvte</b> issue „Čtu: &lt;archiv&gt;/&lt;kniha&gt;“ (formulář „Čtu knihu“), ať ji
+              souběžně nečte někdo další. O které knihy lidé žádají, ukazuje stránka
+              <a href="cist.html#knihy-zadosti">Pomoci číst</a>.</li>
+            <li><b>S Claudem:</b> ve složce klonu indexu napíšete „Přečti knihu &lt;archiv&gt;/&lt;kniha&gt; doladěným
+              modelem“; skill <code>cteni-knihy</code> se zeptá, co chcete dělat sami, a zbytek obstará. Claude umí
+              i přečíst celé zápisy knihy do <code>precteno.tsv</code>.</li>
+            <li><b>Se skripty:</b> <code>tools/ocr/ocr.py priprav</code> stáhne skeny a najde řádky, v
+              <code>prepis.html</code> přepíšete řádky písařů a <code>ocr.py dokonci</code> doladí model a přečte knihu.
+              Běží to na procesoru, bez grafické karty.</li>
+            <li><b>Výsledek</b> pošlete pull requestem s <code>Closes #&lt;číslo issue&gt;</code>; dál jako u zápisů.
+              Kroky, časy a nároky na počítač popisuje <a href="${gh("CTENI-KNIHY.md")}">návod</a>.</li>
+          </ul></details></div>
       </div>
       <p class="small" style="margin:0">Co se s příspěvkem děje, kdo ho kontroluje a co je veřejné:
         <a href="${gh("JAK-TO-FUNGUJE.md")}">Jak to funguje</a>. Kdo už přispěl a kolik: <a href="#statistiky">Statistiky</a>.
@@ -406,39 +498,94 @@ function home(cil = app) {
   };
 }
 
-function search(query, opts) {
+// Last search: the entries found and, when fuzzy, the groups of forms in each, so that unticking a form only filters
+// them instead of searching all entries again.
+let HLEDANI = null;
+const VIDET_SKUPIN = 12;
+
+const textRow = r => `${r[4]} ${r[5]} ${r[6]} ${KNIHY[r[0]].nazev} ${KNIHY[r[0]].farnost}`;
+// Distinct words of every entry as numbers into SLOVA, made on the first fuzzy search: later searches skip splitting
+// the texts, which is most of the work.
+let SLOVA_ZAPISU = null;
+const SLOVA = [];
+function slovaZapisu() {
+  if (SLOVA_ZAPISU) return SLOVA_ZAPISU;
+  const id = new Map();
+  SLOVA_ZAPISU = PRECTENO.map(r => {
+    const ids = new Set();
+    for (const x of slovaTextu(textRow(r))) {
+      let n = id.get(x);
+      if (n === undefined) { n = SLOVA.length; id.set(x, n); SLOVA.push(x); }
+      ids.add(n);
+    }
+    return Uint32Array.from(ids);
+  });
+  return SLOVA_ZAPISU;
+}
+
+function hledani(query, opts) {
+  const klic = JSON.stringify([query, !!opts.fuzzy, opts.typ || "", opts.oblast || "", opts.od || "", opts.do || ""]);
+  if (HLEDANI && HLEDANI.klic === klic) return HLEDANI;
   const m = matcher(query, opts.fuzzy);
   const od = opts.od ? +opts.od : null, doo = opts.do ? +opts.do : null;
-  const textRow = r => `${r[4]} ${r[5]} ${r[6]} ${KNIHY[r[0]].nazev} ${KNIHY[r[0]].farnost}`;
-  const nalezene = !m ? [] : PRECTENO.filter(r => {
+  let shoduje = r => m(textRow(r));
+  if (m && opts.fuzzy) {
+    const slova = slovaZapisu(), bity = new Int32Array(SLOVA.length).fill(-1);
+    shoduje = (r, i) => {
+      let b = 0;
+      for (const n of slova[i]) {
+        if (bity[n] < 0) bity[n] = m.shoda(SLOVA[n]);
+        if ((b |= bity[n]) === m.vse) return true;
+      }
+      return false;
+    };
+  }
+  const nalezene = !m ? [] : PRECTENO.filter((r, i) => {
     if (opts.typ && r[3] !== opts.typ) return false;
     if (opts.oblast && KNIHY[r[0]].oblast !== opts.oblast) return false;
     const y = rok(r[2]);
     if ((od && (!y || y < od)) || (doo && (!y || y > doo))) return false;
-    return m(textRow(r));
+    return shoduje(r, i);
   });
-  // Přibližně: tvary slov, které hledání našlo, s počty zápisů; odškrtnuté (bez=…) se z výsledků vyřadí.
-  const slovDotazu = norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;
-  const bez = new Set(String(opts.bez || "").split(",").map(norm).filter(Boolean));
-  const tvary = [...Array(slovDotazu)].map(() => new Map());
-  const rows = !opts.fuzzy ? nalezene : nalezene.filter(r => {
-    const naslo = m.tvary(textRow(r)), videno = new Set();
-    for (const [i, x] of naslo) {
-      const k = norm(x);
-      if (videno.has(i + k)) continue;
-      videno.add(i + k);
-      const t = tvary[i].get(k) || tvary[i].set(k, { slovo: x, n: 0 }).get(k);
-      t.n++;
+  const slovDotazu = m ? norm(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 30).length : 0;
+  // skupiny[i]: klíč skupiny → { n: zápisů, slova: Map(tvar, kolikrát) }; zápis se do skupiny počítá jednou.
+  const skupiny = [...Array(slovDotazu)].map(() => new Map());
+  const radky = nalezene.map(r => {
+    if (!opts.fuzzy) return { r };
+    const sk = [...Array(slovDotazu)].map(() => new Set()), slova = new Set();
+    for (const [i, x] of m.tvary(textRow(r))) {
+      const k = m.skupina(i, x), s = skupiny[i].get(k) || skupiny[i].set(k, { n: 0, slova: new Map() }).get(k);
+      if (!sk[i].has(k)) { sk[i].add(k); s.n++; }
+      if (!slova.has(i + " " + x)) { slova.add(i + " " + x); s.slova.set(x, (s.slova.get(x) || 0) + 1); }
     }
-    return [...Array(slovDotazu).keys()].every(i => naslo.some(([j, x]) => j === i && !bez.has(norm(x))));
+    return { r, sk: sk.map(s => [...s]) };
   });
-  // Jména (velké písmeno) před obecnými slovy, která hledání také najde (Svoboda: svobodná, svobodný).
-  const jmeno = v => /^\p{Lu}/u.test(v.slovo) ? 0 : 1;
-  const nalezeneTvary = opts.fuzzy && m ? tvary.map(t => [...t.entries()].sort((a, b) => jmeno(a[1]) - jmeno(b[1]) || b[1].n - a[1].n).slice(0, 80))
-    .filter(t => t.length > 1 || (t.length === 1 && bez.has(t[0][0]))) : [];
-  const zvyraznit = opts.fuzzy ? [query, ...tvary.flatMap(t => [...t.keys()].filter(k => !bez.has(k)))].join(" ") : query;
+  // Nejdřív jméno shodné s dotazem, pak podobná podle počtu zápisů; slova psaná malým písmenem (svobodná u Svoboda)
+  // zvlášť.
+  const tvary = skupiny.map(t => [...t.entries()].map(([k, s]) => ({ k, n: s.n, d: m.vzdalenost(k), male: k.startsWith("_"),
+    slova: [...s.slova.entries()].sort((a, b) => b[1] - a[1]) })).sort((a, b) => a.d - b.d || b.n - a.n));
+  return HLEDANI = { klic, m, radky, tvary };
+}
+
+function search(query, opts) {
+  // První přibližné hledání rozdělí texty všech zápisů na slova; do té doby stránka ukáže, že hledá.
+  if (opts.fuzzy && !SLOVA_ZAPISU && query.trim()) {
+    const h = location.hash;
+    app.innerHTML = `<div class="panel">Hledám přibližně; poprvé to trvá pár sekund…</div>`;
+    setTimeout(() => { slovaZapisu(); if (location.hash === h) search(query, opts); }, 30);
+    return;
+  }
+  const { m, radky, tvary } = hledani(query, opts);
+  // Bez volby v adrese jsou vypnutá podobná slova psaná malým písmenem: u jména jsou to skoro vždy obecná slova.
+  const bez = new Set(opts.bez === undefined ? tvary.flat().filter(s => s.male && s.d > 0).map(s => s.k)
+    : String(opts.bez).split(",").filter(Boolean));
   const oblasti = [...new Set(KNIHY.map(k => k.oblast))].sort((a, b) => a.localeCompare(b, "cs"));
   const limit = 500;
+  const nalezeneTvary = opts.fuzzy && tvary.some(t => t.length > 1 || (t[0] && t[0].slova.length > 1)) ? tvary : [];
+  const radekTvaru = (t, nadpis) => !t.length ? "" : `<div class="tvary">${nadpis}${t.slice(0, VIDET_SKUPIN).map(stitek).join("")}${
+    t.length > VIDET_SKUPIN ? `<details><summary>další (${t.length - VIDET_SKUPIN})</summary>${t.slice(VIDET_SKUPIN).map(stitek).join("")}</details>` : ""}</div>`;
+  const stitek = s => `<label title="${esc(s.slova.map(([x, n]) => `${x} (${num(n)})`).join(", "))}"><input type="checkbox" data-k="${esc(s.k)}" ${bez.has(s.k) ? "" : "checked"}>
+    ${esc(s.slova[0][0])}${s.slova.length > 1 ? ` <span class="muted">+${s.slova.length - 1}</span>` : ""} <span class="muted">(${num(s.n)})</span></label>`;
   app.innerHTML = `
     <div class="panel">
       <form id="f" class="row">
@@ -446,31 +593,52 @@ function search(query, opts) {
         <select id="typ"><option value="">všechny typy</option>${Object.entries(TYP).map(([k, v]) => `<option value="${k}" ${opts.typ === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <select id="oblast"><option value="">celá republika</option>${oblasti.map(o => `<option ${opts.oblast === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
         <input type="number" id="od" placeholder="od roku" value="${esc(opts.od || "")}"><input type="number" id="do" placeholder="do roku" value="${esc(opts.do || "")}">
-        <label class="small" title="Najde i staré pravopisy (w a v, cz a č, sch a š, zdvojená písmena), koncovky (-ová, -ovi) a jména lišící se o jedno písmeno, u dlouhých o dvě. Nalezené tvary se ukážou nad výsledky; nepatřičné odškrtněte."><input type="checkbox" id="fuzzy" ${opts.fuzzy ? "checked" : ""}> přibližně (i jiné tvary jména)</label>
+        <label class="small" title="Najde i staré pravopisy (w a v, cz a č, sch a š, zdvojená písmena), koncovky (-ová, -ovi) a jména lišící se o jedno písmeno, u dlouhých o dvě. Nalezená jména se ukážou nad výsledky; nepatřičná odškrtněte."><input type="checkbox" id="fuzzy" ${opts.fuzzy ? "checked" : ""}> přibližně (i jiné tvary jména)</label>
         <button>Hledat</button>
       </form>
       <p class="small muted" style="margin:6px 0 0">Stačí začátek jména: Novák najde i Nováková. „Přibližně“ najde i staré pravopisy
-        (Swoboda, Dworzak), koncovky a jména lišící se o písmeno; nalezené tvary jdou pak odškrtnout.</p>
+        (Swoboda, Dworzak), koncovky a jména lišící se o písmeno; nalezená jména jdou pak odškrtnout.</p>
     </div>
-    ${nalezeneTvary.length ? `<div class="panel small" id="tvary"><b>Nalezené tvary</b> <span class="muted">(odškrtnutím je z výsledků vyřadíte)</span>
-      ${nalezeneTvary.map(t => `<div style="margin-top:4px">${t.map(([k, v]) => `<label style="margin-right:10px;white-space:nowrap"><input type="checkbox" data-tvar="${esc(k)}" ${bez.has(k) ? "" : "checked"}> ${esc(v.slovo)} <span class="muted">(${num(v.n)})</span></label>`).join("")}</div>`).join("")}</div>` : ""}
+    ${nalezeneTvary.length ? `<div class="panel small" id="tvary"><b>Nalezená jména</b> <span class="muted">(každé i se svými
+      koncovkami a starými pravopisy, které ukáže bublina; odškrtnutím ho z výsledků vyřadíte. Podobná slova psaná malým
+      písmenem, třeba svobodná u Svoboda, jsou vypnutá, dokud je nezaškrtnete.)</span>
+      ${nalezeneTvary.map(t => radekTvaru(t.filter(s => !s.male), "") + radekTvaru(t.filter(s => s.male), `<span class="muted">malým písmenem:</span> `)).join("")}
+      <div class="tvary"><button type="button" class="odkaz" data-vse="1">zaškrtnout vše</button>
+        <button type="button" class="odkaz" data-vse="0">odškrtnout vše</button></div></div>` : ""}
     <div class="panel"><p class="small muted" style="margin-top:0">Hledá se v zápisech, které už někdo přečetl. Strojový text celé
       knihy prohledáte na stránce knihy; našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>.</p>
+      <div id="vysledky"></div></div>`;
+  // Výsledky bez odškrtnutých skupin: zápis zůstane, má-li ke každému slovu dotazu aspoň jeden zaškrtnutý tvar.
+  const vysledky = () => {
+    const rows = radky.filter(x => !x.sk || x.sk.every(s => s.some(k => !bez.has(k)))).map(x => x.r);
+    const zvyraznit = opts.fuzzy
+      ? [query, ...tvary.flatMap(t => t.filter(s => !bez.has(s.k)).flatMap(s => s.slova.map(([x]) => x)))].join(" ") : query;
+    document.getElementById("vysledky").innerHTML = `
       <p>${m ? `Nalezeno <b>${num(rows.length)}</b> zápisů${rows.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.` : "Zadejte hledaný výraz."}</p>
-    ${rows.length ? entryRows(rows.slice(0, limit), zvyraznit, true) : ""}</div>`;
-  const hledej = vynechat => {
+      ${rows.length ? entryRows(rows.slice(0, limit), zvyraznit, true) : ""}`;
+  };
+  vysledky();
+  const adresa = vynechat => {
     const p = new URLSearchParams();
     for (const id of ["typ", "oblast", "od", "do"]) { const v = document.getElementById(id).value; if (v) p.set(id, v); }
     if (document.getElementById("fuzzy").checked) p.set("fuzzy", "1");
-    if (vynechat.length && document.getElementById("fuzzy").checked) p.set("bez", vynechat.join(","));
-    location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value) + (p.toString() ? "?" + p : "");
+    if (vynechat && document.getElementById("fuzzy").checked) p.set("bez", vynechat.join(","));
+    return "#hledat/" + encodeURIComponent(document.getElementById("q").value) + (p.toString() ? "?" + p : "");
   };
   document.getElementById("f").onsubmit = e => {
     e.preventDefault();
-    hledej(document.getElementById("q").value === query ? [...bez] : []);
+    location.hash = adresa(document.getElementById("q").value === query && opts.bez !== undefined ? [...bez] : null);
   };
-  document.querySelectorAll("#tvary input[data-tvar]").forEach(c => {
-    c.onchange = () => hledej([...document.querySelectorAll("#tvary input[data-tvar]")].filter(x => !x.checked).map(x => x.dataset.tvar));
+  // Odškrtnutí jen přefiltruje uložené výsledky; adresa se změní bez nového hledání (replaceState nespustí hashchange).
+  const prepocti = () => {
+    bez.clear();
+    document.querySelectorAll("#tvary input[data-k]").forEach(c => { if (!c.checked) bez.add(c.dataset.k); });
+    history.replaceState(null, "", adresa([...bez]));
+    vysledky();
+  };
+  document.querySelectorAll("#tvary input[data-k]").forEach(c => { c.onchange = prepocti; });
+  document.querySelectorAll("#tvary button[data-vse]").forEach(b => {
+    b.onclick = () => { document.querySelectorAll("#tvary input[data-k]").forEach(c => { c.checked = b.dataset.vse === "1"; }); prepocti(); };
   });
 }
 
@@ -926,7 +1094,6 @@ function bublinyGrafu(el, tydny) {
 }
 
 const TYP_STATISTIKY = { N: "narození, křty", O: "sňatky", Z: "úmrtí, pohřby", S: "soupisy, sčítání", P: "převody gruntů", K: "katastrální mapy", J: "jiné" };
-const KDO_CETL = { clovek_model: "člověk s Claudem nebo jiným modelem", model_spravce: "Claude u správce indexu", clovek: "člověk sám", spravce: "správce sám" };
 
 async function statistiky() {
   app.innerHTML = `<div class="panel">Načítám statistiky…</div>`;
@@ -939,6 +1106,18 @@ async function statistiky() {
   const z = S.zapisy, st = S.strojove, pk = st.pokryti, gh = `${REPO}/blob/main/docs/STROJOVE-CTENI.md`;
   const soucetCteni = st.cteni.reduce((a, r) => [a[0] + r[1], a[1] + r[3], a[2] + r[4]], [0, 0, 0]);
   const pct = x => x ? `${String(x).replace(".", ",")} %` : "";
+  const odkazCteni = d => {
+    const u = (S.odkazy_cteni || {})[d];
+    return !u ? esc(d) : /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d)} ↗</a>` : `<a href="${REPO}/blob/main/${esc(u)}">${esc(d)}</a>`;
+  };
+  const ai = (z.kdo.clovek_model || 0) + (z.kdo.model_spravce || 0), clovek = (z.kdo.clovek || 0) + (z.kdo.spravce || 0);
+  const soucet = c => Object.values(c).reduce((a, b) => a + b, 0);
+  // Pokus o doladění: v bublině datum, výsledek, kdo přepsal řádky, startovní model a poznámka.
+  const bublinaPokusu = r => [`${r.datum} · výsledek: ${r.vysledek || "neuveden"}`, r.prepsal && `řádky přepsal: ${r.prepsal}`,
+    r.start && !/^[0-9a-f]{16}$/.test(r.start) && `startovní model: ${r.start}`, r.cteni && `čtení: ${r.cteni}`,
+    r.poznamka && (r.poznamka.length > 400 ? r.poznamka.slice(0, 400) + "…" : r.poznamka)].filter(Boolean).join("\n");
+  const cislo = x => x ? esc(String(x).replace(".", ",")) : "";
+  const sModelem = (x, r) => x ? `${cislo(x)}${r.model ? `<br><span class="small muted">${esc(r.model)}</span>` : ""}` : "";
   app.innerHTML = `
     <div class="panel"><h2 style="margin-top:0">Statistiky</h2>
       <p class="small muted">Stav ke dni ${esc(S.datum)}. Počítá se při každém sestavení webu z dat v repozitáři${G.commitu ? " a z GitHubu" : ""}.</p>
@@ -954,28 +1133,63 @@ async function statistiky() {
       ${grafTydnu(S.tydny)}
       <details class="small"><summary>Tabulka po týdnech</summary>${tab(["týden od", "zápisů", "přepsaných řádků"], S.tydny.map(x => [esc(x[0]), x[1], x[2]]))}</details></div>
     <div class="panel"><div class="dve">
-      <div><h3>Kdo četl</h3>${tab(["", "zápisů"], Object.entries(z.kdo).sort((a, b) => b[1] - a[1]).map(([k, v]) => [KDO_CETL[k] || esc(k), v]))}
-        <p class="small muted">Podle sloupce <code>cetl</code>: jméno, model a effort. Zápisy přečtené víc čtenáři: ${num(z.shod)} se shodují, ${num(z.rozporu)} v rozporu.</p></div>
-      <div><h3>Čím četl</h3>${tab(["", "zápisů"], Object.entries(z.modely).map(([k, v]) => [esc(k), v]))}</div>
+      <div><h3>Kdo četl</h3>${tab(["", "zápisů"], [["AI (jazykový model)", ai], ["člověk", clovek]])}
+        <p class="small muted">Podle sloupce <code>cetl</code>: AI, když je v něm model. Zápisy přečtené víc čtenáři:
+          ${num(z.shod)} se shodují, ${num(z.rozporu)} v rozporu.</p></div>
       <div><h3>Typ zápisu</h3>${tab(["", "zápisů"], Object.entries(z.typy).map(([k, v]) => [TYP_STATISTIKY[k] || esc(k), v]))}</div>
       <div><h3>Století</h3>${tab(["", "zápisů"], z.stoleti.map(([k, v]) => [k ? `${k}. století` : "bez roku", v]))}</div>
-    </div></div>
+    </div>
+      <h3>Čím četl</h3>
+      ${tab(["model", "zápisů", ...z.efforty.map(e => e === "neuvedeno" ? "effort neuveden" : e)],
+        z.modely_effort.map(([m, c]) => [esc(m), soucet(c), ...z.efforty.map(e => c[e] || "")]))}
+      <p class="small muted">Effort říká, jak dlouho model nad zápisem přemýšlí (low až max): vyšší čte pečlivěji
+        a stojí víc tokenů. „Jiný model“ jsou Gemini, DeepSeek a podobné.</p></div>
     <div class="panel"><h3 style="margin-top:0">Strojové čtení</h3>
       <p class="small">Kniha může mít víc čtení různými nástroji (<a href="${gh}">co který nástroj je</a>). První tabulka sčítá
         všechna čtení, takže stranu přečtenou dvakrát počítá dvakrát. Druhá počítá každou stranu jednou, podle jejího
         hlavního čtení: toho s nejvyšší změřenou přesností, bez měření doladěný model, startovní model, Transkribus,
         PERO, ostatní.</p>
       <div class="dve">
-        <div><h4>Čtení (součet)</h4>${tab(["nástroj", "čtení", "knih", "stran", "řádků"], st.cteni.map(r => [esc(r[0]), r[1], r[2], r[3], r[4]]), ["celkem", soucetCteni[0], "", soucetCteni[1], soucetCteni[2]])}</div>
-        <div><h4>Pokrytí (každá strana jednou)</h4>${tab(["hlavní čtení", "stran", "řádků"], pk.hlavni.map(r => [esc(r[0]), r[1], r[2]]), ["celkem", pk.stran, pk.radku])}</div>
+        <div><h4>Čtení (součet)</h4>${tab(["nástroj", "čtení", "knih", "stran", "řádků"], st.cteni.map(r => [odkazCteni(r[0]), r[1], r[2], r[3], r[4]]), ["celkem", soucetCteni[0], "", soucetCteni[1], soucetCteni[2]])}</div>
+        <div><h4>Pokrytí (každá strana jednou)</h4>${tab(["hlavní čtení", "stran", "řádků"], pk.hlavni.map(r => [odkazCteni(r[0]), r[1], r[2]]), ["celkem", pk.stran, pk.radku])}</div>
       </div>
+      <h4>Co z pokusů zatím vyplývá</h4>
+      <ul class="small">
+        <li><b>PERO OCR</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Nejlépe čte modelem Czech
+          Handwritten latinu (75–82 % znaků), českou kurzívu 17.–18. století jen na 56–62 %.</li>
+        <li><b>Transkribus</b> (Czech Handwriting M1) najde na české kurzívě víc jmen než PERO (Opočno 71 % znaků), ale
+          strany se platí kredity, proto jen úzké úseky. Jeho modely pro starou češtinu a němčinu na našich knihách
+          neuspěly.</li>
+        <li><b>PP-OCRv6 bez doladění</b> je obecný model; úhlednou ruku čte dobře (Deštné 90 %), jiné ruce
+          na 55–83 % podle písma.</li>
+        <li><b>PP-OCRv6 doladěný na ruku písaře</b> čte nejlépe českou kurzívu (78–90 %) i latinu (81–89 %) a najde
+          o třetinu až dvakrát víc vzácných slov než PERO. Čte ale jen ruku, na kterou se ladil; na jiné ruce někdy hůř
+          než PERO.</li>
+        <li><b>Německý kurent</b> PP-OCRv6 nezvládne ani po doladění (63 %). Tam vede <b>TrOCR</b> z Univerzity
+          v Bernu doladěný na ruku (72,7 % proti 65,8 % PERO). Na české kurzívě čte TrOCR hůř než PERO.</li>
+        <li><b>TužkaOCR</b> slouží k dělení stran na řádky a ke srovnání (na kurzívě a latině 67–80 %), do indexu se jeho text nedává.</li>
+        <li><b>Nejvíc jmen najde hledání ve všech čteních naráz:</b> doladěné čtení PERO doplňuje, nenahrazuje.</li>
+        <li><b>Claude</b> přepisuje řádky, na kterých se modely učí, a čte celé zápisy. Opus s effortem xhigh čte jména
+          přesněji než Sonnet s medium; Opus high a xhigh se shodují na 95 % znaků; Fable nečte lépe než Opus
+          a je dražší.</li>
+      </ul>
+      <p class="small">Podrobně, s čísly podle písma a doporučením, co na které písmo použít:
+        <a href="${gh}#výsledky-pokusů">přehled strojového čtení</a>.</p>
       <h4>Pokusy o doladění modelu na ruku písaře</h4>
-      <p class="small muted">Přesnost znaků v % na kontrolních řádcích, které model při učení neviděl; čtení se zapíše, jen když vede
-        aspoň o 2 body. Všechny pokusy i neúspěšné, z <code>doladeni.tsv</code> knih; shrnutí podle písma je v
-        <a href="${gh}#výsledky-pokusů">přehledu</a>.</p>
-      ${tab(["datum", "kniha a ruka", "řádků trénink / kontrola", "doladěný", "startovní", "TužkaOCR", "jiná čtení", "náskok", "výsledek", "přepsal řádky"],
-        S.doladeni.map(r => [esc(r[0]), `<a href="#kniha/${esc(r[11])}/ocr">${esc(r[12])}</a> <span class="muted">${esc(r[1])}</span>`,
-          `${esc(r[2])} / ${esc(r[3])}`, pct(r[4]), pct(r[5]), pct(r[6]), esc(r[7]), esc(r[8]), esc(r[9]), esc(r[10].replace(/ \d{4}-\d\d-\d\d$/, ""))]))}</div>
+      <p class="small muted">Přesnost znaků v % na kontrolních řádcích, které model při učení neviděl. Doladěný model se
+        učí od startovního (<a href="${gh}#jak-funguje-doladěný-model">jak to funguje</a>); čtení se zapíše, jen když
+        vede aspoň o 2 body před ostatními. Všechny pokusy i neúspěšné (šedě), nejnovější nahoře; datum, výsledek a kdo
+        přepsal řádky ukáže bublina nad řádkem.</p>
+      <div class="tablewrap"><table class="pokusy"><thead><tr><th>kniha a ruka</th><th>písmo</th><th class="num">řádků trénink / kontrola</th>
+        <th class="num">doladěný PP-OCRv6</th><th class="num">startovní PP-OCRv6</th><th class="num">TužkaOCR</th>
+        <th>jiná čtení</th><th class="num">náskok (body)</th></tr></thead><tbody>
+      ${S.doladeni.map(r => `<tr class="${r.vysledek === "zapsáno" ? "" : "nevede"}" title="${esc(bublinaPokusu(r))}">
+        <td><a href="#kniha/${esc(r.kniha)}/ocr">${esc(r.nazev)}</a> <span class="muted">${esc(r.ruka)}</span></td>
+        <td>${esc(r.pismo)}</td><td class="num">${esc(r.trenink)} / ${esc(r.kontrola)}</td>
+        <td class="num">${sModelem(r.doladeny, r)}</td><td class="num">${sModelem(r.startovni, r)}</td><td class="num">${cislo(r.tuzka)}</td>
+        <td>${r.jina_cteni.map(([n, v]) => `${esc(n)}&nbsp;${esc(v)}`).join("<br>")}</td>
+        <td class="num">${cislo(r.naskok)}</td></tr>`).join("")}
+      </tbody></table></div></div>
     <div class="panel"><div class="dve">
       <div><h3>Přispěvatelé</h3><p class="small muted">Děkujeme. Jméno, jak ho přispěvatel uvedl ve sloupci <code>cetl</code> nebo u přepsaných řádků.</p>
         ${tab(["", "zápisů", "přepsaných řádků"], S.prispevatele.map(r => [r[0] === "pe-pan" ? "pe-pan (správce)" : esc(r[0]), r[1], r[2]]))}</div>

@@ -7,6 +7,11 @@ roky: "1727–1753"
 obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nové Město nad Metují (Dolsko, Domkov, Doubravice, Krčín, Lhota, Nahořany, Nové Město nad Metují, Obora, Osma, Provodov, Přibyslav, Spy, Starkoč, Šeřeč, Šonov u Nového Města nad Metují …; kniha má 502 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/3a298070-1dca-4820-bbef-5996df0065d1"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+pismo:
+  r1727: "česká kurzíva 18. st., text"
+  r1742: "česká kurzíva 18. st., text"
+  z1727: "česká kurzíva 18. st., text"
+  o1747: "latina 18. st., text"
 ocr:
 - soubor: "ocr-pp6-3a298070-r1727.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken)"

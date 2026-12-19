@@ -230,6 +230,11 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
             if hodnota and not str(hodnota).startswith(("https://", "http://")):
                 h.chyba(rel(ky), f"{pole} „{str(hodnota)[:60]}“ musí začínat https:// nebo http://")
         kontrola_indexovano(meta, rel(ky), h)
+        pismo = meta.get("pismo")
+        if pismo is not None and not all(isinstance(v, str) and 0 < len(v) <= 60
+                                         for v in (pismo.values() if isinstance(pismo, dict) else [pismo])):
+            h.chyba(rel(ky), "pismo je krátký text (nejvýš 60 znaků), nebo slovník ruka: písmo, "
+                             "např. „r5: latina 17. st., tabulka“")
     for p in sorted(d.glob("*.tsv")):
         jmeno = ("ocr-pero.tsv" if p.name.startswith("ocr-") else "stranky.tsv" if p.name.startswith("stranky-")
                  else p.name)

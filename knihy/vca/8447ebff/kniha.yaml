@@ -7,6 +7,8 @@ roky: "1641–1714"
 obsah: "N 1641–1714 chronologicky (popis ARON 1635–1714, štítek „von 1. Novembris 1650 bis 1714“; první zápisy 1641); tištěná tabulka BAPTIZATI (Annus, Nomen infantis, Parentum, Patrinorum, Locus, Mensis, Dies, stav otce); sn. 10 = 1641, 11 = 1642, 12 = 1647, 23 = 1655, 25 = 1656–1657, 37 = 1664, 82 = 1685, 86 = XII 1686, 97 = 1691, 100 = 1692, 103 = 1693, 111 = 1696, 125 = 1701, 130 = 1703, 138 = 1706, 160 = 1710; levé strany prvních snímků prázdné; kód zipu 4LPACW2L, 191 snímků; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/8447ebff-f4ea-4bd2-becf-9c552468b22f"
 poznamka: "jen vybrané zápisy"
+pismo:
+  r1656: "tištěná tabulka 17. st."
 ocr:
 - soubor: "ocr-pp6-8447ebff-r1656.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla (výchozí model kraken, max_endpoints 3000); řádek = řádek textu v buňce tabulky; skeny v plném rozlišení (4100 px)"
