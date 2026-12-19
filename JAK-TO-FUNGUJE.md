@@ -113,6 +113,24 @@ prosba je veřejná. O zápisy mladší než 100 let (narození) nebo 75 let (s�
 prohlížeč, prostředník i sestavení webu. Skeny knih z DigiArchivu (SOA Třeboň) žádný automatický krok indexu
 neotevírá.
 
+## Žádost o přečtení celé knihy
+
+Kniha vaší farnosti ještě přečtená není a hledat v ní nejde? Požádejte o přečtení celé knihy nebo jejího úseku.
+Žádosti o tutéž knihu se sčítají; dobrovolníci a správce podle nich vybírají, co číst nebo připravit ke strojovému
+čtení. Termín slíbit nejde.
+
+| krok | kdo | jak dlouho | co se stane |
+|---|---|---|---|
+| žádost | žadatel | | na stránce knihy „Požádat o přečtení celé knihy“, nebo [formulář žádosti](https://pe-pan.github.io/matriky-index/cist.html#kniha-prosba): kniha z indexu nebo odkaz na portál archivu, nepovinně roky, typ zápisů, obec a krátká poznámka; e-mail nepovinně |
+| zveřejnění | prostředník, bot | sekundy | ověří, že odesílá člověk, a založí issue „Žádost o knihu: <archiv>/<kniha>“ se štítkem `žádost o knihu`; další žádost téže knihy jen zvýší počet v tomtéž issue a doplní svůj úsek; tentýž e-mail se u knihy počítá jednou; nejvýš 20 žádostí denně za celý web |
+| seznam | workflow | při nejbližší aktualizaci webu | kniha se objeví v [seznamu knih, o které se žádá](https://pe-pan.github.io/matriky-index/cist.html#knihy-zadosti), seřazená podle počtu žádostí; stránka knihy ukáže, kolik lidí o ni žádá |
+| čtení | čtenář, správce | dny až měsíce | kdokoli knihu přečte [přepisem řádků](#přečtení-celé-knihy-přepis-řádků-v-prohlížeči) nebo [s Claudem či se skripty](#čtení-celé-knihy-s-claudem-nebo-se-skripty); správce ji může připravit ke strojovému čtení |
+| oznámení | workflow, prostředník | minuty po sloučení | když kniha dostane v `main` nové strojové čtení (aspoň 500 řádků) nebo aspoň 20 přečtených zápisů, přibude do žádosti komentář a štítek `přečteno`; kdo nechal e-mail, dostane zprávu s odkazem na knihu |
+| uzavření | správce | | žádost zůstává otevřená, dokud není přečtené, o co se žádalo; zavírá ji správce |
+
+Žadatel je anonymní. Prostředník si kvůli počítání hlasů pamatuje 180 dní jen otisk e-mailu (ne adresu samotnou);
+adresa pro zprávu se po odeslání smaže, nejpozději po 180 dnech. O úseky mladší než 75 let žádat nejde.
+
 ## Kontrola a sloučení
 
 - **Kontrola dat** (`tools/kontrola.py`) běží u každého pull requestu a dá mu štítek:

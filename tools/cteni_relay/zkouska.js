@@ -61,7 +61,11 @@ globalThis.fetch = async (url, volby = {}) => {
     return json(i.labels);
   }
   mm = c.match(/^issues\/(\d+)$/);
-  if (mm) { const i = gh.issues.find(x => x.number === +mm[1]); return i ? json(i) : json({}, 404); }
+  if (mm) {
+    const i = gh.issues.find(x => x.number === +mm[1]);
+    if (i && metoda === "PATCH") Object.assign(i, JSON.parse(volby.body));
+    return i ? json(i) : json({}, 404);
+  }
   mm = c.match(/^issues\/(\d+)\/comments$/);
   if (mm && metoda === "POST") { gh.komentare.push({ issue: +mm[1], ...JSON.parse(volby.body) }); return json({ id: 555 }, 201); }
   throw new Error(`nečekaný dotaz ${metoda} ${url}`);
@@ -198,6 +202,34 @@ over(r.kod === 400, "čtení k issue, které není prosba, se odmítne");
 r = await posli("/oznam", { issue: pi.number, udalost: "prosba" }, { hlavicky: { Authorization: "Bearer tajne" } });
 over(r.data.odeslano === 1 && gh.emaily[gh.emaily.length - 1].to[0] === "zadatel@example.org"
   && gh.emaily[gh.emaily.length - 1].text.includes("matriky-index/#kniha/vca/abc"), "oznámení prosby: e-mail žadateli s odkazem na knihu");
+
+env.KNIHY_ZA_DEN = "3";
+const knihaDat = (dalsi = {}) => ({ kniha: "vca/def", roky: "1750-1800", typ: "NZ", obec: "Lhota",
+  poznamka: "hledám <b>předky</b> @x", turnstile: "ok", ...dalsi });
+pred = pocetIssue();
+r = await posli("/zadost-knihy", knihaDat({ email: "zadatel2@example.org", souhlas: true }));
+const ki = gh.issues[gh.issues.length - 1];
+over(r.kod === 200 && r.data.nova && r.data.pocet === 1 && ki.title === "Žádost o knihu: vca/def"
+  && ki.labels.map(l => l.name).join() === "žádost o knihu", "žádost o celou knihu: nové issue se štítkem");
+over(ki.body.startsWith("<!-- zadost-knihy-web -->\n<!-- kniha-data: {")
+  && ki.body.includes("| 1750–1800 | narození, křest, úmrtí, pohřeb | Lhota |") && !ki.body.includes("<b>")
+  && ki.body.includes("@\u200bx") && !ki.body.includes("zadatel2@"), "žádost o knihu: data, úsek, bez HTML a bez e-mailu");
+r = await posli("/zadost-knihy", knihaDat({ roky: "", typ: "", obec: "", poznamka: "", email: "Zadatel2@example.org", souhlas: true }));
+over(r.data.issue === ki.number && r.data.pocet === 1 && pocetIssue() === pred + 1, "tentýž e-mail u téže knihy se počítá jednou");
+r = await posli("/zadost-knihy", knihaDat({ roky: "1801-1820" }));
+over(r.data.issue === ki.number && r.data.pocet === 2 && ki.body.includes("Počet žádostí: **2**") && ki.body.includes("| 1801–1820 |"),
+  "další žadatel: počet a jeho úsek v témž issue");
+r = await posli("/zadost-knihy", knihaDat({ roky: String(Number(dnes.slice(0, 4)) - 20) }));
+over(r.kod === 400, "úsek mladší než 75 let se odmítne");
+r = await posli("/zadost-knihy", knihaDat({ kniha: "vca/neni" }));
+over(r.kod === 400, "kniha, která v indexu není, se odmítne");
+r = await posli("/zadost-knihy", knihaDat({ kniha: "", url: "https://jinde.example/1" }));
+over(r.kod === 400, "odkaz na neznámý portál se odmítne");
+r = await posli("/zadost-knihy", knihaDat({ kniha: "vca/abc" }));
+over(r.kod === 429 && pocetIssue() === pred + 1, "denní limit žádostí o knihy");
+r = await posli("/oznam", { issue: ki.number, udalost: "kniha" }, { hlavicky: { Authorization: "Bearer tajne" } });
+over(r.data.odeslano === 1 && gh.emaily[gh.emaily.length - 1].to[0] === "zadatel2@example.org"
+  && gh.emaily[gh.emaily.length - 1].text.includes("matriky-index/#kniha/vca/def"), "oznámení o knize: e-mail žadateli s odkazem");
 
 const emailu = gh.emaily.length;
 r = await posli("/oznam", { issue: i.number, udalost: "pripraveno" }, { hlavicky: { Authorization: "Bearer spatne" } });

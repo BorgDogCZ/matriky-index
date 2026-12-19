@@ -1,0 +1,49 @@
+# Žádost o přečtení celé knihy (JAK-TO-FUNGUJE.md): push do main přinesl knize nové strojové čtení (nový soubor
+# ocr-*.tsv aspoň o 500 řádcích) nebo aspoň 20 přečtených zápisů. U otevřené žádosti té knihy workflow napíše komentář,
+# dá štítek „přečteno“ a řekne prostředníkovi (tools/cteni_relay), ať pošle žadatelům e-mail, pokud ho nechali.
+# Žádost zůstává otevřená; zavírá ji správce.
+#
+# Co se změnilo, říká porovnání commitů na GitHubu (tools/cteni_issue.py kniha-precteno); do příkazů jdou jen čísla
+# issue a id knih, ověřené tvarem.
+name: Žádost o knihu – nové čtení
+on:
+  push:
+    branches: [main]
+    paths: ["knihy/**/ocr-*.tsv", "knihy/**/precteno.tsv"]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  kniha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Komentář do žádosti a oznámení žadatelům
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PRED: ${{ github.event.before }}
+          PO: ${{ github.event.after }}
+          CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
+          CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
+        run: |
+          python -I tools/cteni_issue.py kniha-precteno "$PRED" "$PO" --repo "$REPO" > ../zadosti.tsv
+          while IFS="$(printf '\t')" read -r cislo kniha popis; do
+            case "$cislo" in ''|*[!0-9]*) continue ;; esac
+            case "$kniha" in *[!a-zA-Z0-9/._-]*) continue ;; esac
+            printf '<!-- kniha-precteno -->\nKniha `%s` má v indexu nové čtení: %s (commit %s). Hledat v ní jde na stránce knihy: https://pe-pan.github.io/matriky-index/#kniha/%s\n\nŽádost zůstává otevřená; zavře ji správce, až bude přečtené, o co se žádalo.\n' \
+              "$kniha" "$popis" "${PO:0:8}" "$kniha" > ../komentar.md
+            gh api "repos/$REPO/issues/$cislo/comments" -F body=@../komentar.md --silent
+            gh api "repos/$REPO/issues/$cislo/labels" -f "labels[]=přečteno" --silent
+            if [ -n "${CTENI_RELAY:-}" ] && [ -n "${CTENI_OZNAM:-}" ]; then
+              printf '{"issue": %s, "udalost": "kniha"}' "$cislo" > ../oznam.json
+              curl -sS --fail-with-body --max-time 60 -X POST "${CTENI_RELAY%/}/oznam" -H "Authorization: Bearer $CTENI_OZNAM" \
+                -H "Content-Type: application/json" --data @../oznam.json || echo "prostředník oznámení nepřijal"
+            fi
+          done < ../zadosti.tsv

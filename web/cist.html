@@ -180,6 +180,9 @@ function uvod() {
         <a href="#prosby"><b>Přečíst zápis, o který někdo prosí</b>${PROSBY.filter(p => p.stav !== "uzavreno").length
           ? `Čeká ${num(PROSBY.filter(p => p.stav !== "uzavreno").length)} proseb.` : "Seznam proseb."} Kdo našel předka a nepřečte
           ho, požádá; přečtete mu ho vy.</a>
+        <a href="#knihy-zadosti"><b>Knihy, o které se žádá</b>${ZADOSTI_KNIH.filter(z => z.stav !== "uzavreno").length
+          ? `${num(ZADOSTI_KNIH.filter(z => z.stav !== "uzavreno").length)} knih čeká.` : "Seznam žádostí."} Hledající žádají o přečtení
+          celé knihy své farnosti; vyberte si, kterou přečtete.</a>
       </div>
     </div>
     ${mojeKnihy()}
@@ -896,6 +899,7 @@ async function formularZapisu(param) {
 // Kdo zápis sám nepřečte, popíše, kde je, a dobrovolníci ho přečtou formulářem zápisu (JAK-TO-FUNGUJE.md).
 const MOJE_PROSBY = "prosba-moje";
 let PROSBY = [];
+let ZADOSTI_KNIH = [];
 
 async function formularProsby(param) {
   app.innerHTML = `<div class="panel">Načítám knihy…</div>`;
@@ -976,6 +980,90 @@ async function formularProsby(param) {
   };
 }
 
+// Žádost o přečtení celé knihy: hledající bez účtu; žádosti téže knihy sečte prostředník v jednom issue.
+async function formularKnihy(param) {
+  app.innerHTML = `<div class="panel">Načítám knihy…</div>`;
+  if (!(await nactiVsechny())) return;
+  const typy = { N: "narození, křty", O: "sňatky", Z: "úmrtí, pohřby" };
+  app.innerHTML = `
+    <div class="panel"><h2>Požádat o přečtení celé knihy</h2>
+      <p>Kniha vaší farnosti ještě přečtená není a hledat v ní nejde? Požádejte o ni. Žádosti o tutéž knihu se sčítají
+        a dobrovolníci podle nich vybírají, co číst nebo připravit ke strojovému čtení. Slíbit termín nejde; kdo nechá
+        e-mail, dostane zprávu, až kniha nové čtení dostane.</p>
+      <p class="small muted">Žádost se zveřejní na GitHubu jako issue, bez vašeho jména. E-mail je nepovinný; zůstane jen
+        u prostředníka a po zprávě se smaže.</p></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Kniha</h3><div id="kniha"></div>
+      <h3>Co v ní hledáte (nepovinné)</h3>
+      <div class="pole">
+        <label>Roky, např. 1750–1800<input type="text" id="k-roky" placeholder="1750–1800"></label>
+        <label>Obec<input type="text" id="k-obec" maxlength="80"></label>
+      </div>
+      <div class="small">${Object.entries(typy).map(([k, v]) => `<label class="zaskrt" style="margin-right:12px"><input type="checkbox" class="k-typ" value="${k}"> ${v}</label>`).join("")}</div>
+      <label style="display:block;margin-top:8px">Poznámka pro čtenáře (nejvýš 300 znaků)
+        <input type="text" id="k-poznamka" maxlength="300" placeholder="např. hledám rod v obci, rejstřík chybí"></label>
+      <p class="small muted">Do poznámky nepište nic o své rodině ani o žijících lidech: žádost je veřejná.</p>
+      <h3>Zpráva o novém čtení</h3>
+      <label>E-mail (nepovinný)<input type="email" id="k-email" autocomplete="email"></label>
+      <label class="zaskrt small"><input type="checkbox" id="k-souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
+        na tento e-mail; adresa se pak smaže.</label>
+      <div id="k-ts" style="margin:10px 0"></div>
+      <button id="k-poslat">Požádat o přečtení knihy</button>
+      <div id="k-vysledek" aria-live="polite"></div></div>`;
+  const kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === param.kniha) || null, param);
+  const v = document.getElementById("k-vysledek");
+  if (!odesilaniZapnute()) {
+    v.innerHTML = `<div class="zprava chyba">Odesílání ještě není zapnuté. Zkuste to prosím později.</div>`;
+    document.getElementById("k-poslat").disabled = true;
+    return;
+  }
+  let ts = { token: "" };
+  overeni(document.getElementById("k-ts")).then(x => { ts = x; }).catch(e => { v.innerHTML = `<div class="zprava chyba">${esc(e.message)}</div>`; });
+  document.getElementById("k-poslat").onclick = async e => {
+    const hod = id => document.getElementById(id).value.trim();
+    const d = { ...kniha(), roky: hod("k-roky").replace(/\s*[-–]\s*/, "–"), obec: hod("k-obec"), poznamka: hod("k-poznamka"),
+      typ: [...document.querySelectorAll(".k-typ:checked")].map(c => c.value).join("") };
+    const email = hod("k-email"), letos = new Date().getFullYear(), ch = [];
+    if (!d.kniha && !PORTAL.test(d.url)) ch.push("vyberte knihu z indexu, nebo vložte odkaz na knihu na portálu archivu");
+    if (d.roky && !/^1\d{3}(–1\d{3})?$/.test(d.roky)) ch.push("roky napište jako 1750 nebo 1750–1800");
+    else if (d.roky && +d.roky.slice(0, 4) > letos - 75) ch.push(`úsek od roku ${d.roky.slice(0, 4)} je mladší než 75 let; o jeho přečtení tu nejde žádat`);
+    if (/```|\||[<>]/.test(d.obec + d.poznamka + d.nazev)) ch.push("znaky ``` | < > do polí nepatří");
+    if (email && !document.getElementById("k-souhlas").checked) ch.push("zaškrtněte souhlas se zprávou na e-mail, nebo e-mail smažte");
+    if (!ts.token) ch.push("počkejte prosím, až se dokončí ověření nad tlačítkem");
+    if (ch.length) { v.innerHTML = `<div class="zprava chyba"><ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`; return; }
+    e.target.disabled = true;
+    v.innerHTML = "Odesílám…";
+    try {
+      const odp = await odeslat("/zadost-knihy", { ...d, email, souhlas: document.getElementById("k-souhlas").checked, turnstile: ts.token });
+      v.innerHTML = `<div class="zprava ok">Děkujeme! Žádost je zapsaná (issue #${esc(odp.issue)}${odp.pocet > 1 ? `, o knihu žádá už ${num(odp.pocet)} lidí` : ""}).
+        Do <a href="#knihy-zadosti">seznamu knih, o které se žádá</a>, se dostane při nejbližší aktualizaci webu${email ? "; až kniha dostane nové čtení, přijde vám e-mail" : ""}.</div>`;
+    } catch (err) {
+      e.target.disabled = false;
+      v.innerHTML = `<div class="zprava chyba">Žádost se nepodařilo odeslat: ${esc(err.message)}</div>`;
+    }
+  };
+}
+
+function seznamZadostiKnih() {
+  const typy = { N: "narození", O: "sňatky", Z: "úmrtí", P: "převody", S: "soupisy", K: "mapy", J: "jiné" };
+  const usek = u => [u.roky, u.typ ? [...u.typ].map(t => typy[t] || t).join(", ") : "", u.obec, u.poznamka ? `„${u.poznamka}“` : ""]
+    .filter(Boolean).map(esc).join(" · ");
+  const otevrene = ZADOSTI_KNIH.filter(z => z.stav !== "uzavreno");
+  app.innerHTML = `
+    <div class="panel"><h2>Knihy, o které se žádá</h2>
+      <p>Hledající sem žádají o přečtení celé knihy, ve které mají předky. Čím víc žádostí, tím víc lidí v knize hledá.
+        Umíte číst? Vyberte si knihu: přepište řádky písaře (<a href="#vybrat">cesta v prohlížeči</a>), nebo ji přečtěte
+        s Claudem či se skripty (<a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/CTENI-KNIHY.md">CTENI-KNIHY.md</a>).</p>
+      <p><a class="tlacitko ghost" href="#kniha-prosba">Požádat o přečtení knihy</a></p></div>
+    <div class="panel">${otevrene.length ? `<ul class="knihy">${otevrene.map(z => `<li>
+      <b>${esc(z.nazev || z.kniha || z.url)}</b> <span class="stitek">${z.pocet === 1 ? "žádá 1 člověk" : `žádá ${num(z.pocet)} lidí`}</span>
+      ${z.stav === "precteno" ? `<span class="stitek ok">má nové čtení</span>` : ""}
+      ${z.useky && z.useky.length ? `<div class="small">${z.useky.map(usek).join("<br>")}</div>` : ""}
+      <div class="small" style="margin-top:4px">${z.kniha ? `<a href="./#kniha/${esc(z.kniha)}">stránka knihy v indexu</a> · ` : ""}${/^https?:\/\//.test(z.odkaz || "")
+        ? `<a href="${esc(z.odkaz)}" target="_blank" rel="noopener">kniha v archivu ↗</a> · ` : ""}<a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/issues/${esc(z.issue)}">žádost #${esc(z.issue)} ↗</a></div>
+      </li>`).join("")}</ul>` : `<p>Teď žádná kniha nečeká.</p>`}</div>`;
+}
+
 function seznamProseb() {
   const otevrene = PROSBY.filter(p => p.stav !== "uzavreno");
   const zapisUrl = p => "#zapis?" + new URLSearchParams(Object.entries({ kniha: p.kniha, url: p.url, nazev: p.kniha ? "" : p.nazev,
@@ -1026,6 +1114,8 @@ function route() {
   if (h === "zapis" || h.startsWith("zapis?")) return formularZapisu(dotaz());
   if (h === "prosba" || h.startsWith("prosba?")) return formularProsby(dotaz());
   if (h === "prosby") return seznamProseb();
+  if (h === "kniha-prosba" || h.startsWith("kniha-prosba?")) return formularKnihy(dotaz());
+  if (h === "knihy-zadosti") return seznamZadostiKnih();
   uvod();
 }
 
@@ -1037,6 +1127,7 @@ const NOVE = { cache: "no-cache" };
       .map(n => fetch(`data/${n}.json`, NOVE).then(r => r.json())));
     ZAPISY_STAV = await fetch("data/zapisy-web.json", NOVE).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     PROSBY = await fetch("data/prosby.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
+    ZADOSTI_KNIH = await fetch("data/zadosti-knih.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
     window.onhashchange = route;
     route();
   } catch (e) {

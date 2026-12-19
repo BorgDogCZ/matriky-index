@@ -22,9 +22,10 @@ a jméno očištěné na písmena. Spouštět s python -I.
     pr <stav.json> <výstup> --issue N --repo R        název a popis pull requestu
     formular <pracovní složka> <ruka> <výstup.json> --kniha K    podklady formuláře na webu (výřezy, snímky)
     kontrola <pracovní složka> <ruka> <výstup.json> --kniha K    kontrolní řádky po tréninku pro stránku výsledku
-    web <_site> --repo R [--vydani <složka>]          cist.html a data cesty 3 pro web indexu, i stav zápisů z webu
-                                                      a prosby o přečtení
+    web <_site> --repo R [--vydani <složka>]          cist.html a data cesty 3 pro web indexu, i stav zápisů z webu,
+                                                      prosby o přečtení, žádosti o knihy a počty z GitHubu
     prosba-z-pr <událost pull_request (JSON)>         číslo prosby, kterou sloučený pull request čte (prosba-precteno.yml)
+    kniha-precteno <před> <po> --repo R               žádosti o knihu, jejichž kniha dostala nové čtení (kniha-precteno.yml)
 
 Přepis přijde jako příloha komentáře (.tsv, .txt, .zip), nebo vložený do komentáře jako blok ```tsv: tak ho posílá
 formulář na webu přes prostředníka (tools/cteni_relay/), protože čtenář z webu nemá účet na GitHubu.
@@ -1160,6 +1161,97 @@ def prosba_z_issue(i, letos=None):
     return p
 
 
+ZNACKA_KNIHY = "<!-- zadost-knihy-web -->"  # tělo žádosti o přečtení celé knihy (tools/cteni_relay/worker.js)
+DATA_KNIHY = re.compile(r"^<!-- kniha-data: (\{.*\}) -->$", re.M)
+POLE_USEKU = {"roky": re.compile(r"^1\d{3}(–1\d{3})?$"), "typ": re.compile(r"^[NOZPSKJ]{1,7}$")}
+TEXT_USEKU = {"obec": 80, "poznamka": 300}
+
+
+def zadost_knihy_z_issue(i):
+    """Žádost o přečtení celé knihy pro web (cist.html#knihy-zadosti) z issue od prostředníka, nebo None."""
+    telo = str(i.get("body") or "")
+    m = DATA_KNIHY.search(telo)
+    if not telo.startswith(ZNACKA_KNIHY) or not m:
+        return None
+    try:
+        d = json.loads(m[1])
+    except ValueError:
+        return None
+    if not isinstance(d, dict):
+        return None
+    z = {"issue": i["issue"]}
+    for pole in ("kniha", "url"):
+        v = str(d.get(pole) or "")
+        if v and POLE_PROSBY[pole].match(v):
+            z[pole] = v
+    if ("kniha" in z) == ("url" in z):
+        return None
+    try:
+        z["pocet"] = max(1, min(int(d.get("pocet") or 1), 100000))
+    except (TypeError, ValueError):
+        z["pocet"] = 1
+    useky = []
+    for u in d.get("useky") or []:
+        if not isinstance(u, dict):
+            continue
+        us = {k: str(u[k]) for k, vzor in POLE_USEKU.items() if u.get(k) and vzor.match(str(u[k]))}
+        us.update({k: " ".join(str(u[k]).split())[:n] for k, n in TEXT_USEKU.items() if u.get(k)})
+        if us:
+            useky.append(us)
+    z["useky"] = useky[:30]
+    if "kniha" in z:
+        ky = KNIHY / z["kniha"] / "kniha.yaml"
+        if not ky.exists():
+            return None
+        import yaml
+        meta = yaml.safe_load(ky.read_text(encoding="utf-8")) or {}
+        z["nazev"] = str(meta.get("nazev") or z["kniha"])[:150]
+        z["odkaz"] = str(meta.get("url") or "")
+    else:
+        z["nazev"] = " ".join(str(d.get("nazev") or "").split())[:150]
+        z["odkaz"] = z["url"]
+    z["stav"] = ("precteno" if "přečteno" in i.get("labels", []) else "ceka") if i.get("state") == "open" else "uzavreno"
+    return z
+
+
+# Nové čtení, které žádost o celou knihu splní: nový strojový text aspoň o tolika řádcích (asi 15 stran), nebo tolik
+# nových přečtených zápisů. Zkouška nástroje na pár stranách žádost nesplní.
+NOVE_CTENI_RADKU = 500
+NOVYCH_ZAPISU = 20
+
+
+def knihy_s_novym_ctenim(soubory):
+    """{kniha: popis} z files porovnání dvou commitů (GitHub compare): kniha s novým strojovým čtením nebo zápisy."""
+    out = {}
+    for f in soubory:
+        m = re.match(r"^knihy/([a-z]+/[A-Za-z0-9][A-Za-z0-9._-]{0,79})/(ocr-[^/]+\.tsv|precteno\.tsv)$", f.get("filename") or "")
+        if not m:
+            continue
+        pridano = int(f.get("additions") or 0)
+        if m[2] == "precteno.tsv" and pridano >= NOVYCH_ZAPISU:
+            out.setdefault(m[1], []).append(f"{pridano} nových přečtených zápisů")
+        elif m[2] != "precteno.tsv" and f.get("status") == "added" and pridano >= NOVE_CTENI_RADKU:
+            out.setdefault(m[1], []).append(f"nové strojové čtení `{m[2]}` ({pridano} řádků)")
+    return {k: "; ".join(v) for k, v in out.items()}
+
+
+def cmd_kniha_precteno(a):
+    """Pro kniha-precteno.yml: otevřené žádosti o knihu, jejichž kniha dostala v pushi nové čtení, po řádcích
+    „<issue>\t<kniha>\t<popis>“."""
+    token = os.environ.get("GH_TOKEN", "")
+    if not token or not re.fullmatch(r"[0-9a-f]{40}", a.pred) or not re.fullmatch(r"[0-9a-f]{40}", a.po) or set(a.pred) == {"0"}:
+        return 0
+    soubory = gh_api(f"repos/{a.repo}/compare/{a.pred}...{a.po}", token).get("files") or []
+    nove = knihy_s_novym_ctenim(soubory)
+    if not nove:
+        return 0
+    for i in issues_se_stitkem(a.repo, token, "žádost o knihu"):
+        z = zadost_knihy_z_issue(i) if i.get("state") == "open" else None
+        if z and z.get("kniha") in nove:
+            print(f"{z['issue']}\t{z['kniha']}\t{nove[z['kniha']]}")
+    return 0
+
+
 def cmd_prosba_z_pr(a):
     """Číslo prosby, ke které patří sloučený pull request (značka z tools/z_issue.py), pro prosba-precteno.yml."""
     udalost = cti_json(a.udalost, {})
@@ -1188,7 +1280,7 @@ def cmd_web(a):
     elif os.environ.get("GH_TOKEN"):
         token = os.environ["GH_TOKEN"]
         issues = (stavy_z_githubu(a.repo, token) + issues_se_stitkem(a.repo, token, "nové čtení")
-                  + issues_se_stitkem(a.repo, token, "prosba"))
+                  + issues_se_stitkem(a.repo, token, "prosba") + issues_se_stitkem(a.repo, token, "žádost o knihu"))
         try:
             github = github_statistiky(a.repo, token)
         except (OSError, ValueError, KeyError) as e:
@@ -1243,9 +1335,13 @@ def cmd_web(a):
     pis(site / "data" / "zapisy-web.json", json.dumps(zapisy, ensure_ascii=False, separators=(",", ":")))
     prosby = [p for i in issues if "prosba" in i.get("labels", []) and (p := prosba_z_issue(i))]
     pis(site / "data" / "prosby.json", json.dumps(prosby, ensure_ascii=False, separators=(",", ":")))
+    zadosti = sorted((z for i in issues if "žádost o knihu" in i.get("labels", []) and (z := zadost_knihy_z_issue(i))),
+                     key=lambda z: (z["stav"] == "uzavreno", -z["pocet"], z["issue"]))
+    pis(site / "data" / "zadosti-knih.json", json.dumps(zadosti, ensure_ascii=False, separators=(",", ":")))
     stavy_proseb = collections.Counter(p["stav"] for p in prosby)
     pis(site / "data" / "statistiky-github.json", json.dumps({
         **github, "prosby": dict(stavy_proseb), "zapisu_z_webu": len(zapisy),
+        "zadosti_knih": dict(collections.Counter(z["stav"] for z in zadosti)),
         "cte_se": sum(1 for i in issues if "čtu" in i.get("labels", []) and i.get("state") == "open")},
         ensure_ascii=False, separators=(",", ":")))
     relay = os.environ.get("CTENI_RELAY", "")
@@ -1350,6 +1446,7 @@ def main():
     p("vysledky", cmd_vysledky, "stav", "slozka", "vystup", issue={"required": True}, run={"required": True},
       repo={"required": True})
     p("pr", cmd_pr, "stav", "vystup", issue={"required": True}, repo={"required": True})
+    p("kniha-precteno", cmd_kniha_precteno, "pred", "po", repo={"required": True})
     p("prosba-z-pr", cmd_prosba_z_pr, "udalost")
     a = ap.parse_args()
     try:

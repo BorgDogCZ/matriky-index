@@ -10,10 +10,12 @@ hotové přepisy a přečtené zápisy sem, na malý program u Cloudflare ([`wor
 | `POST /prepis` | formulář, krok 2 | ověří člověka a tvar přepisu; vloží do issue knihy komentář se značkou `<!-- cteni-prepis-web -->`, řádkem `Jméno:` a blokem ```` ```tsv ````; dál ho převezme `cteni-prepis.yml` |
 | `POST /zapis` | formulář zápisu (`cist.html#zapis`) | ověří člověka, tvar zápisů (nejvýš 50 v dávce, 10 knih), lhůty 100 a 75 let a že kniha je v indexu, nebo že odkaz vede na známý portál archivu; založí issue se štítkem `nové čtení` ve tvaru formuláře „Nové čtení“ (značka `<!-- zapis-web -->`), dál ho převezme `cteni-z-issue.yml`; nejvýš `ZAPISY_ZA_DEN` dávek denně |
 | `POST /prosba` | formulář prosby (`cist.html#prosba`) | ověří člověka, místo zápisu, typ a rok (lhůty 100 a 75 let), délku textu a že kniha je v indexu, nebo že odkaz vede na známý portál archivu; založí issue „Prosba: <archiv>/<kniha> sn. <snímek>“ se štítkem `prosba` (data pro web ve skrytém řádku `<!-- prosba-data: … -->`), žadatel je anonymní; nejvýš `PROSBY_ZA_DEN` proseb denně |
-| `POST /oznam` | workflow (`cteni-priprava.yml`, `cteni-zverejneno.yml`, `prosba-precteno.yml`) s tajemstvím | pošle čekající e-maily čtenářů a žadatelů („kniha je připravená“, „kniha je přečtená“, „zápis z prosby je přečtený“) a adresy smaže |
+| `POST /zadost-knihy` | formulář žádosti o celou knihu (`cist.html#kniha-prosba`) | ověří člověka, knihu v indexu nebo odkaz na známý portál, roky (ne mladší než 75 let) a délky polí; první žádost knihy založí issue „Žádost o knihu: <archiv>/<kniha>“ se štítkem `žádost o knihu`, další žádost téže knihy jen zvýší počet a doplní úsek ve skrytém řádku `<!-- kniha-data: … -->` těla; tentýž e-mail se u knihy počítá jednou (v KV jen otisk adresy, 180 dní); nejvýš `KNIHY_ZA_DEN` žádostí denně |
+| `POST /oznam` | workflow (`cteni-priprava.yml`, `cteni-zverejneno.yml`, `prosba-precteno.yml`, `kniha-precteno.yml`) s tajemstvím | pošle čekající e-maily čtenářů a žadatelů („kniha je připravená“, „kniha je přečtená“, „zápis z prosby je přečtený“, „kniha má nové čtení“) a adresy smaže |
 
 E-mail čtenáře zůstává jen v úložišti KV prostředníka (ne na GitHubu, ne v datech indexu) a po odeslání zprávy se
-smaže; nejpozději po 180 dnech (žádost, prosba) nebo roce (přepis) vyprší sám. Bez nastavené rozesílací služby se e-maily
+smaže; nejpozději po 180 dnech (žádost, prosba, žádost o knihu) nebo roce (přepis) vyprší sám. U žádosti o knihu
+zůstane 180 dní ještě otisk adresy (SHA-256 s id knihy), aby se tentýž žadatel nepočítal dvakrát. Bez nastavené rozesílací služby se e-maily
 neposílají a vše ostatní funguje.
 
 Zkouška bez Cloudflare a GitHubu: `node tools/cteni_relay/zkouska.js`.
@@ -60,6 +62,7 @@ Pořadí je důležité: GitHub App → Cloudflare → proměnné repozitáře. 
    | `ZADOSTI_ZA_DEN` | Text | `20` |
    | `ZAPISY_ZA_DEN` | Text | `20` (dávek zápisů z webu za den) |
    | `PROSBY_ZA_DEN` | Text | `20` (proseb o přečtení za den) |
+   | `KNIHY_ZA_DEN` | Text | `20` (žádostí o přečtení celé knihy za den) |
    | `GH_APP_KEY` | Secret | celý obsah souboru `.pem` včetně řádků `-----BEGIN …` a `-----END …` |
    | `TURNSTILE_SECRET` | Secret | Secret Key z kroku 2 |
    | `OZNAM_TAJEMSTVI` | Secret | dlouhý náhodný řetězec ✎ (viz níže), stejný jako tajemství `CTENI_OZNAM` na GitHubu |
@@ -82,13 +85,14 @@ Repozitář → Settings → Secrets and variables → Actions:
   (`…[bot]`).
 - Secrets: `CTENI_OZNAM` = stejný řetězec jako `OZNAM_TAJEMSTVI` u workeru.
 
-Štítky `připravit`, `trénovat`, `prosba` a `přečteno` (jednou; každý příkaz zvlášť):
+Štítky `připravit`, `trénovat`, `prosba`, `přečteno` a `žádost o knihu` (jednou; každý příkaz zvlášť):
 
 ```
 gh label create "připravit" --repo pe-pan/matriky-index --color 5319E7 --description "Správce: GitHub stáhne knihu a připraví podklady k přepisu (cesta 3 v CTENI-KNIHY.md)"
 gh label create "trénovat" --repo pe-pan/matriky-index --color 006B75 --description "Správce: GitHub doladí model na převzatých přepisech a přečte knihu (cesta 3 v CTENI-KNIHY.md)"
 gh label create "prosba" --repo pe-pan/matriky-index --color FBCA04 --description "Prosba o přečtení zápisu z webu (JAK-TO-FUNGUJE.md)"
 gh label create "přečteno" --repo pe-pan/matriky-index --color 0E8A16 --description "Zápis z prosby je přečtený a v indexu; čeká na druhé čtení nebo uzavření"
+gh label create "žádost o knihu" --repo pe-pan/matriky-index --color C5DEF5 --description "Hledající žádá o přečtení celé knihy nebo úseku; počet žádostí je v těle"
 ```
 
 Pak spusťte workflow **Webová stránka (GitHub Pages)** ručně (Actions → Run workflow): `cist.html` dostane adresu

@@ -495,6 +495,8 @@ function odkazProsby(k, r) {
   return `<a class="pr" href="cist.html#prosba?${esc(p)}" title="Nepřečtete tento řádek? Požádejte o přečtení zápisu">požádat o přečtení</a>`;
 }
 
+let ZADOSTI_KNIH;  // data/zadosti-knih.json, načtené až na stránce knihy
+
 async function book(id, tab, param) {
   const i = BYID.get(id);
   if (i === undefined) { app.innerHTML = `<div class="panel">Kniha ${esc(id)} v indexu není.</div>`; return; }
@@ -514,9 +516,15 @@ async function book(id, tab, param) {
         <a href="${REPO}/tree/main/knihy/${esc(k.id)}" target="_blank" rel="noopener">Data na GitHubu ↗</a>
         ${k.ocr_cteni && k.ocr_cteni.length ? `<span class="muted">Strojové čtení: ${esc(k.ocr_cteni[0].popis.replace(/ \(sn\. .*\)$/, ""))}${k.ocr_cteni.length > 1 ? ` a ${k.ocr_cteni.length - 1} další` : ""} (<a href="${REPO}/blob/main/docs/STROJOVE-CTENI.md">co to je</a>)</span>` : ""}
         ${k.precteno_od ? `<span class="muted">přečteno ${k.precteno_od}–${k.precteno_do}</span>` : ""}
+        <span id="zadost-knihy"><a href="cist.html#kniha-prosba?kniha=${encodeURIComponent(k.id)}">Požádat o přečtení celé knihy</a></span>
       </div>
       <div class="tabs">${tabs.map(([t, l]) => `<button class="${t === tab ? "on" : ""}" onclick="location.hash='kniha/${esc(k.id)}/${t}'">${l}</button>`).join("")}</div>
     </div><div id="obsah" class="panel">Načítám…</div>`;
+  (ZADOSTI_KNIH ??= fetch("data/zadosti-knih.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []))
+    .then(z => {
+      const x = z.find(x => x.kniha === k.id && x.stav !== "uzavreno"), el = document.getElementById("zadost-knihy");
+      if (x && el) el.insertAdjacentHTML("beforeend", ` <span class="muted">(žádá ${x.pocet === 1 ? "1 člověk" : `${num(x.pocet)} lidí`})</span>`);
+    });
   const box = document.getElementById("obsah");
   if (tab === "precteno") {
     const rows = PRECTENO.filter(r => r[0] === i);
@@ -975,7 +983,9 @@ async function statistiky() {
         <h3>Další</h3>${tab(["", ""], [["knih s přečtenými zápisy", S.knihy.s_zapisy], ["knih se strojovým textem", S.knihy.se_strojovym],
           ["knih s modelem doladěným na ruku", S.knihy.s_doladenym], ["knih indexovaných jinde", S.knihy.jinde], ["oprav strojového čtení", S.oprav],
           ["výkladů chyb písaře", S.vykladu], ...(G.prosby ? [["prosby o přečtení čekají", G.prosby.ceka || 0], ["prosby přečtené", (G.prosby.precteno || 0) + (G.prosby.uzavreno || 0)],
-          ["zápisů poslaných z webu", G.zapisu_z_webu || 0], ["knih se právě čte", G.cte_se || 0]] : [])])}</div>
+          ["zápisů poslaných z webu", G.zapisu_z_webu || 0], ["knih se právě čte", G.cte_se || 0],
+          ["knih, o jejichž přečtení se žádá", (G.zadosti_knih || {}).ceka || 0],
+          ["žádostí o knihu s novým čtením", ((G.zadosti_knih || {}).precteno || 0) + ((G.zadosti_knih || {}).uzavreno || 0)]] : [])])}</div>
     </div></div>`;
   bublinyGrafu(app.querySelector(".graf"), S.tydny);
 }

@@ -448,6 +448,41 @@ try:
         cislo = subprocess.run([sys.executable, "-I", str(SKRIPT), "prosba-z-pr", str(tmp / "udalost-pr.json")],
                                capture_output=True, text=True, encoding="utf-8").stdout.strip()
         over(cislo == "", "pull request bez prosby: prosba-z-pr nic nevypíše")
+
+        # žádost o přečtení celé knihy: tělo issue od prostředníka → seznam na webu
+        skript = ("import { overZadostKnihy, teloZadostiKnihy } from './tools/cteni_relay/worker.js';"
+                  "const z = overZadostKnihy(JSON.parse(process.argv[1]), 2026);"
+                  "process.stdout.write(teloZadostiKnihy({ kniha: z.kniha, url: z.url, nazev: z.nazev, pocet: 3,"
+                  " useky: [z.usek] }, 'https://web/'));")
+        def telo_knihy(d):
+            return subprocess.run(["node", "--input-type=module", "-e", skript, json.dumps(d, ensure_ascii=False)], cwd=INDEX,
+                                  capture_output=True, text=True, encoding="utf-8").stdout
+        zadost = {"kniha": KNIHA, "roky": "1750-1800", "typ": "NZ", "obec": "Lhota", "poznamka": "hledám kmotry"}
+        (tmp / "issues-knihy.json").write_text(json.dumps([
+            {"issue": 130, "title": "Žádost", "state": "open", "labels": ["žádost o knihu"], "body": telo_knihy(zadost)},
+            {"issue": 131, "title": "Žádost", "state": "open", "labels": ["žádost o knihu", "přečteno"],
+             "body": telo_knihy({"kniha": "", "url": "https://aron.vychodoceskearchivy.cz/apu/0c5e6f1a-1234-4abc-8def-0123456789ab", "nazev": "Lhota N"})},
+            {"issue": 132, "title": "Žádost", "state": "closed", "labels": ["žádost o knihu"], "body": telo_knihy(zadost)},
+            {"issue": 133, "title": "Žádost", "state": "open", "labels": ["žádost o knihu"],
+             "body": telo_knihy(zadost).replace(KNIHA, "../etc")}], ensure_ascii=False), encoding="utf-8")
+        site3 = tmp / "_site3"
+        spust("web", site3, "--repo", REPO, "--issues", tmp / "issues-knihy.json")
+        zadosti = json.loads((site3 / "data" / "zadosti-knih.json").read_text(encoding="utf-8"))
+        over([z["issue"] for z in zadosti] == [130, 131, 132] and zadosti[0]["pocet"] == 3
+             and zadosti[0]["useky"] == [{"roky": "1750–1800", "typ": "NZ", "obec": "Lhota", "poznamka": "hledám kmotry"}]
+             and zadosti[0]["nazev"] == "Zkouška cteni_issue" and zadosti[1]["stav"] == "precteno"
+             and zadosti[1]["odkaz"].startswith("https://aron.") and zadosti[2]["stav"] == "uzavreno",
+             "web: žádosti o knihy z issues, otevřené první, poškozená data vynechaná")
+        sys.path.insert(0, str(INDEX / "tools"))
+        import cteni_issue
+        nove = cteni_issue.knihy_s_novym_ctenim([
+            {"filename": f"knihy/{KNIHA}/ocr-pp6-x-r1.tsv", "status": "added", "additions": 4000},
+            {"filename": "knihy/vca/abc/ocr-trocr-x.tsv", "status": "added", "additions": 120},
+            {"filename": "knihy/vca/abc/precteno.tsv", "status": "modified", "additions": 5},
+            {"filename": "knihy/vca/def/precteno.tsv", "status": "modified", "additions": 40},
+            {"filename": "knihy/vca/ghi/ocr-pero.tsv", "status": "modified", "additions": 9000}])
+        over(nove == {KNIHA: "nové strojové čtení `ocr-pp6-x-r1.tsv` (4000 řádků)", "vca/def": "40 nových přečtených zápisů"},
+             "nové čtení knihy: nový strojový text nebo aspoň 20 zápisů; zkouška nástroje a úprava čtení ne")
     else:
         print("node chybí: zkouška zápisu z webu a prosby přeskočena")
 finally:
