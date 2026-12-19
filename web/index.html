@@ -618,6 +618,15 @@ function hledacJmen(text) {
 }
 const TEXTY_RADKU = [];  // osoby a ostatní zápisu sjednocené na tvar(), počítané až při prvním hledání jména
 const textRadku = i => TEXTY_RADKU[i] ??= tvar(`${PRECTENO[i][5]} ${PRECTENO[i][6]}`);
+// Texty zápisů pro filtr příjmení se připraví po kouscích, když prohlížeč nemá co dělat; první hledání pak nečeká.
+function pripravTextyRadku(od = 0) {
+  if (od >= PRECTENO.length) return;
+  (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => {
+    const doo = Math.min(PRECTENO.length, od + 5000);
+    for (let i = od; i < doo; i++) textRadku(i);
+    pripravTextyRadku(doo);
+  });
+}
 let klavesaZoom = false;  // Ctrl nebo ⌘ je držená
 const sledujKlavesu = e => { if (e.key === "Control" || e.key === "Meta") klavesaZoom = e.type === "keydown"; };
 addEventListener("keydown", sledujKlavesu);
@@ -655,7 +664,7 @@ async function mapa(param, cil = app) {
         <input type="number" id="mod" placeholder="od roku"><input type="number" id="mdo" placeholder="do roku">
         <label><input type="checkbox" id="mpero"> knihy se strojovým textem</label>
       </form>
-      <p class="small muted" style="margin:4px 0 0">Příjmení: víc jmen oddělte čárkou; stačí začátek jména (Novák najde i Nováková a Nováka,
+      <p class="small muted" style="margin:4px 0 0">Příjmení: víc jmen oddělte čárkou; stačí začátek jména, aspoň dvě písmena (Novák najde i Nováková a Nováka,
       Svobod najde Svoboda i Svobodová). Hledá se ve jménech v zápisech bez ohledu na diakritiku a starý pravopis
       (Dvořák najde i Dworzak, Svoboda i Swoboda).</p>
       <div id="mlegenda" class="legend"></div>
@@ -734,7 +743,9 @@ async function mapa(param, cil = app) {
     if (pero) vrstvaPero.addTo(mapaL); else vrstvaPero.remove();
 
     const vybrany = f.kdo === "" ? null : +f.kdo, od = f.od ? +f.od : null, doo = f.do ? +f.do : null;
-    const hledac = hledacJmen(f.jmeno), poJmenu = f.jmeno ? "?jmeno=" + encodeURIComponent(f.jmeno) : "";
+    // Jedno písmeno vyhoví skoro všem zápisům a jen by zdrželo překreslení.
+    const jmeno = f.jmeno.trim().length >= 2 ? f.jmeno : "";
+    const hledac = hledacJmen(jmeno), poJmenu = jmeno ? "?jmeno=" + encodeURIComponent(jmeno) : "";
     const paleta = ["--s1", "--s2", "--s3", "--s4", "--s5"].map(barvaMapy), prsten = barvaMapy("--ring"), text = barvaMapy("--text");
     const sedaSpravce = barvaMapy("--s-spravce"), sedaOstatni = barvaMapy("--s0"), spravce = C.indexOf(SPRAVCE);
     const prstenSpravce = barvaMapy("--ring-spravce");
@@ -846,8 +857,15 @@ async function mapa(param, cil = app) {
       ${tab.map(x => `<tr><td><a href="#misto/${x.idx}${poJmenu}">${esc(x.b.nazev)}</a></td><td>${esc(x.b.okres)}</td><td class="num">${num(x.n)}</td><td>${esc(x.popis)}</td><td>${x.pribl === x.n ? "přibližně" : x.pribl ? "obec, část přibližně" : "obec"}</td></tr>`).join("")}
       </tbody></table>${mista.length > tab.length ? `<p class="small muted">Prvních ${tab.length} míst podle počtu zápisů.</p>` : ""}`;
   }
-  document.getElementById("mf").oninput = kresli;
+  // Překreslení všech míst trvá desetiny sekundy: u textových polí až po chvíli bez psaní.
+  let odklad;
+  document.getElementById("mf").oninput = e => {
+    clearTimeout(odklad);
+    if (["search", "number"].includes(e.target.type)) odklad = setTimeout(kresli, 300);
+    else kresli();
+  };
   kresli();
+  pripravTextyRadku();
 }
 
 // Zápisy jednoho bodu mapy: přesně ty řádky, které web.py do bodu dal (b.r = indexy do precteno.json).
