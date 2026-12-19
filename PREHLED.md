@@ -3,8 +3,8 @@
 Stav k 19. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2713 knih** (matrika 2564, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
-- **28 466 stran** převedených strojově (PERO OCR), **5 870 741 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **158 179 zápisů přečtených očima**: narození 65134, sňatky 26966, úmrtí 57851, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2246
+- **28 466 stran** převedených strojově (PERO OCR), **5 873 299 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **158 200 zápisů přečtených očima**: narození 65137, sňatky 26978, úmrtí 57857, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2246
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -680,7 +680,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 145-1 (poř.č. 10216), 1787-1834](https://aron.vychodoceskearchivy.cz/apu/8cafd00a-dd5e-4fdb-9b46-145dfe09e85d) | matrika | 1787–1834 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 90-1 (poř.č. 6322), 1784-1809 – římskokatolická matrika NAROZENÍ, Lično (5.1784-3.1809), Hoděčín (7.1784-1.1809), Ježkovice (9.1784-1.1786), Třebešov (6.1784-1.1787), Ostašovice (8.1784-1.1809)](https://aron.vychodoceskearchivy.cz/apu/8cfe4670-794c-4682-9e4e-aa6a020345d1) | matrika | 1784–1809 |  |  | 24 (J 1 N 23) |
 | [Státní oblastní archiv v Hradci Králové: Sbírka matrik Východočeského kraje, sign.: 4389 (poř.č. 818), 1785-1894](https://aron.vychodoceskearchivy.cz/apu/8daef968-1b8a-4a8a-8aaa-eb03aa14c341) | matrika | 1785-1894 |  |  | 1 (J 1) |
-| [Sbírka matrik Východočeského kraje, sign.: 117-1 (poř.č. 8086), 1721-1771 – Nový Hrádek NZO (farnost Nový Hrádek a filiální obvod Slavoňov)](https://aron.vychodoceskearchivy.cz/apu/8df4dc98-f935-4dda-87d2-15cfcb26dd4a) | matrika | 1721–1771 | 319 | 106097 | 336 (J 2 N 159 O 82 Z 93) |
+| [Sbírka matrik Východočeského kraje, sign.: 117-1 (poř.č. 8086), 1721-1771 – Nový Hrádek NZO (farnost Nový Hrádek a filiální obvod Slavoňov)](https://aron.vychodoceskearchivy.cz/apu/8df4dc98-f935-4dda-87d2-15cfcb26dd4a) | matrika | 1721–1771 | 319 | 108655 | 357 (J 2 N 162 O 94 Z 99) |
 | [Sbírka matrik Východočeského kraje, sign.: 129 (poř.č. 9487), 1784-1815](https://aron.vychodoceskearchivy.cz/apu/8dfdfd48-ea0c-430e-b263-2d63d4d7ed2a) | matrika | 1784–1815 |  |  | 1 (N 1) |
 | [Horní Roveň Z 1785–1835, sign. 527](https://aron.vychodoceskearchivy.cz/apu/8e10fffd-3f46-474f-a8cf-6083ea66551d) | matrika | 1785–1835 |  |  | 2 (Z 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 3083 – rejstřík N Česká Třebová 1784–1873 (kód WJWYT2C3)](https://aron.vychodoceskearchivy.cz/apu/8e14df70-025a-4b65-8b2a-eabf15f17bc4) | matrika | 1784–1873 |  |  | 2 (J 2) |
