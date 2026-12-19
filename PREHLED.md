@@ -2,9 +2,9 @@
 
 Stav k 19. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2686 knih** (matrika 2537, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **2696 knih** (matrika 2547, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **28 466 stran** převedených strojově (PERO OCR), **5 870 741 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **158 114 zápisů přečtených očima**: narození 65093, sňatky 26947, úmrtí 57846, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2246
+- **158 139 zápisů přečtených očima**: narození 65109, sňatky 26953, úmrtí 57849, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2246
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1186,7 +1186,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (341)
+## SOA Praha – eBadatelna (351)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1303,8 +1303,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Poděbrady okresní úřad 05, O 1925–1929 (civilní matrika)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13791) | matrika | 1925–1929 |  |  | 1 (O 1) |
 | [Ovčáry 25 – N 1868–1909](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13812) | matrika | 1868–1909 |  |  | 2 (N 2) |
 | [Čestlice 17, kniha narozených 1871–1907 a oddaných 1869–1907 (Petrovice a Dolní Křeslice; rejstříky N a O)](https://ebadatelna.soapraha.cz/d/13841/) | matrika | 1869–1907 |  |  | 3 (N 1 O 2) |
+| [Hořovice-oú 04, O 1923–1929 (civilní sňatky Okresního úřadu)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14178) | matrika |  |  |  | 1 (O 1) |
 | [Chotusice 39, O 1892–1935](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14183) | matrika |  |  |  | 1 (O 1) |
 | [Lysá nad Labem 52, Z 1860–1932, Zi 1860–1932](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14382) | matrika |  |  |  | 1 (Z 1) |
+| [Zdice 21, N 1905–1915 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14462) | matrika |  |  |  | 1 (N 1) |
 | [Mladá Boleslav okresní úřad 12, O 1940–1948 (civilní matrika)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14844) | matrika | 1940–1948 |  |  | 1 (O 1) |
 | [Dobrovice 54, O 1921–1949](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14908) | matrika | 1921–1949 |  |  | 1 (O 1) |
 | [Dobrovice 56, Z 1928–1949](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14916) | matrika | 1928–1949 |  |  | 1 (Z 1) |
@@ -1506,6 +1508,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Mšec 27 – Z 1878–1914 (Mšec; v rejstříku Mšec 21 značeno „B2“)](https://ebadatelna.soapraha.cz/d/8959/) | matrika |  |  |  | 4 (Z 4) |
 | [Zbraslavice 11, Z 1778–1807 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8960) | matrika | 1778–1807 |  |  | 2 (Z 2) |
 | [Zdebuzeves 03 – N 1812–1829 (Kniha narozených, III.)](https://ebadatelna.soapraha.cz/d/9077/) | matrika | 1812–1829 |  |  | 6 (N 6) |
+| [Zdice 02, N/O/Z 1785–1813 (s rejstříky)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9096) | matrika |  |  |  | 2 (N 1 O 1) |
+| [Zdice 07, N 1855–1869 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9101) | matrika |  |  |  | 5 (N 5) |
+| [Zdice 09, O 1814–1835 (s neúplným rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9103) | matrika |  |  |  | 1 (O 1) |
+| [Zdice 10, O 1836–1865 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9104) | matrika |  |  |  | 1 (O 1) |
+| [Zdice 14, N 1884–1895 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9108) | matrika |  |  |  | 5 (N 5) |
+| [Zdice 15, O 1866–1889 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9109) | matrika |  |  |  | 2 (O 2) |
+| [Zdice 17, N 1896–1904 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9111) | matrika |  |  |  | 4 (N 4) |
+| [Zdice 19, Z 1883–1912](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9113) | matrika |  |  |  | 3 (Z 3) |
 | [Kovanec-ev 01, N 1784–1807, O 1785–1849, Z 1784–1835, evangelický farní úřad Kovanec (id 9173)](https://ebadatelna.soapraha.cz/d/9173/) | matrika |  |  |  | 2 (N 1 O 1) |
 | [Mukařov-PH 05 – N 1806–1827 s rejstříkem (Buda, Mukařov, Babice, Žernovka, Svojetice, Tehovec, Strašín, Srbín, Louňovice)](https://ebadatelna.soapraha.cz/d/9175/) | matrika | 1806–1827 |  |  | 2 (N 2) |
 | [Mukařov-PH 08 – O 1815–1851](https://ebadatelna.soapraha.cz/d/9190/) | matrika | 1815–1851 |  |  | 1 (O 1) |
