@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 86	1785–1834	Z	Pohoří	(přehled rejstříku B oddílu Pohoří: Baškové 1785–1834 – mj. Jan 1787 (p. 3), 1788 (p. 4), 1790 (p. 6), 1791 (p. 7), 1792 (p. 9), 1799 (p. 15), 1800 (p. 16), 1806 (p. 22), 1814 (p. 26), 1834 (p. 38); Jiří 12. 10. 1791 (p. 7), 1817, 1821, 1822, 1823; Václav 1789, 1796, 1798, 1811, 1814; pod čarou Blažek 1806–1829)	přehled	střední	claude-opus-5-5/xhigh 2026-11-09	
 6	1787	Z	Pohoří	zemřelý: Jan, syn Jana Baška sedláka, 5 let	pag. 3, č. 20; čteno ze zmenšeniny	střední	claude-opus-5-5/xhigh 2026-11-09	
 7	1788-04-23	Z	Pohoří	zemřelý: Jan, syn Jiřího Baška sedláka, 11 neděl	pag. 4, č. 55	střední	claude-opus-5-5/xhigh 2026-11-09	
@@ -8,3 +8,4 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 9	1792-04-12	Z	Pohoří	zemřelý: Jan, syn Jiřího Baška, podruha	pag. 9, č. 24	střední	claude-opus-5-5/xhigh 2026-11-09	
 12	1799-02-24	Z	Pohoří	zemřelý: Jan Bašek, sedlák, 52 [?] let	pag. 15, č. 20; „souchotiny“	střední	claude-opus-5-5/xhigh 2026-11-09	
 18	1806-09-10	Z	Pohoří	zemřelý: Jan Bašek, výměnkář [?], 67 let	pag. 22, č. 10; jméno vlevo, věk a příčina („vnitřní katar“ [?]) vpravo	vysoká	claude-opus-5-5/xhigh 2026-11-09	
+44	1791-04-02	Z		zemřelý: Jan Tomek, sedlák, věk 100 let	datum 2. dubna 1791; číslo domu 33; místo v zápisu neuvedeno; katolík, mužské pohlaví; nemoc: stářím; opatřen a pohřben (Prov. et Sep.): Jan Kühlowský [?], farář; pag. 6	střední (nejisté jméno faráře)	Luděk Michera + claude-opus-5-5/medium 2026-12-19		1791 April 2.|33.|Jan Tomek, Sedlák.|1 – — – 1 – —|100. Let|Stařím.|Prov. et Sep. Jan Kühlowský[?] Farář.
