@@ -1162,21 +1162,28 @@ async function statistiky() {
         <div><h4>Pokrytí (každá strana jednou)</h4>${tab(["hlavní čtení", "stran", "řádků"], pk.hlavni.map(r => [odkazCteni(r[0]), r[1], r[2]]), ["celkem", pk.stran, pk.radku])}</div>
       </div>
       <h4>Co z pokusů zatím vyplývá</h4>
+      <p class="small">Doladěný model je podle písma knihy buď PP-OCRv6, nebo TrOCR. Číst knihu modelem, o kterém víme, že
+        její písmo čte špatně, nemá smysl.</p>
       <ul class="small">
-        <li><b>${odkazCteni("PERO OCR")}</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Nejlépe čte modelem Czech
-          Handwritten latinu (75–82 % znaků), českou kurzívu 17.–18. století jen na 56–62 %.</li>
-        <li><b>${odkazCteni("Transkribus")}</b> (Czech Handwriting M1) najde na české kurzívě víc jmen než PERO (Opočno 71 % znaků), ale
-          strany se platí kredity, proto jen úzké úseky. Jeho modely pro starou češtinu a němčinu na našich knihách
-          neuspěly.</li>
-        <li><b>${odkazCteni("PP-OCRv6 bez doladění")}</b> je obecný model; úhlednou ruku čte dobře (Deštné 90 %), jiné ruce
-          na 55–83 % podle písma.</li>
-        <li><b>${odkazCteni("PP-OCRv6 doladěný na ruku písaře")}</b> čte nejlépe českou kurzívu (78–90 %) i latinu (81–89 %) a najde
-          o třetinu až dvakrát víc vzácných slov než PERO. Čte ale jen ruku, na kterou se ladil; na jiné ruce někdy hůř
-          než PERO.</li>
+        <li><b>${odkazCteni("PP-OCRv6 doladěný na ruku písaře")}</b> čte nejlépe česky psané ruce 17.–18. století, kurent
+          i latinku (76–90 % znaků), a latinu 18. století (81–89 %). Najde
+          o třetinu až dvakrát víc vzácných slov než PERO. Bez doladění stačí jen na úhlednou ruku (Deštné 90 %), jinde
+          čte na 55–83 %.</li>
         <li><b>${odkazCteni("TrOCR bez doladění").replace("TrOCR bez doladění", "TrOCR")}</b> z Univerzity v Bernu nejlépe
-          zvládne německý kurent (po doladění na ruku 72,7 %, bez doladění 62,2 %, proti 65,8 % PERO), který nezvládá
-          PP-OCRv6 ani po doladění (63 %). Na české kurzívě čte TrOCR hůř než PERO.</li>
-        <li><b><a href="https://github.com/moravianlibrary/TuzkaOCR" target="_blank" rel="noopener">TužkaOCR ↗</a></b> slouží k dělení stran na řádky a ke srovnání (na kurzívě a latině 67–80 %), do indexu se jeho text nedává.</li>
+          zvládne německý kurent 19. století (po doladění na ruku 72,7 %, bez doladění 62,2 %, proti 65,8 % PERO), který
+          nezvládá PP-OCRv6 ani po doladění (63 %). Zkoušený je zatím na jedné ruce. Doladěný TrOCR na česky psaných
+          rukou nikdo nezkoušel; bez doladění na nich našel jmen asi jako PERO, ale místo českých slov dosazuje německá.</li>
+        <li><b>Kterým modelem:</b> česká ruka nebo latina PP-OCRv6, německý kurent 19. století TrOCR. Každý doladěný
+          model čte jen ruku, na kterou se ladil, a jeho čtení se do indexu zapíše, jen když na kontrolních řádcích vede
+          aspoň o 2 body. U písma, které ještě nikdo nezkoušel, se vyplatí doladit oba na týchž přepsaných řádcích
+          a nechat lepší: hlavní práce je přepis, učení trvá desítky minut.</li>
+        <li><b>${odkazCteni("PERO OCR")}</b> přečte zdarma celou knihu a je prvním čtením skoro všech knih. Modelem Czech
+          Handwritten čte latinu na 75–82 % znaků, česky psané ruce 17.–18. století jen na 56–62 %.</li>
+        <li><b>${odkazCteni("Transkribus")}</b> (Czech Handwriting M1) najde na česky psaných rukou 17.–18. století víc
+          jmen než PERO (Opočno 71 % znaků), ale strany se platí kredity, proto jen úzké úseky. Jeho modely pro starou
+          češtinu a němčinu na našich knihách neuspěly.</li>
+        <li><b><a href="https://github.com/moravianlibrary/TuzkaOCR" target="_blank" rel="noopener">TužkaOCR ↗</a></b> slouží
+          k dělení stran na řádky a ke srovnání (na českých rukou a latině 67–80 %), do indexu se jeho text nedává.</li>
         <li><b>Nejvíc jmen najde hledání ve všech čteních naráz:</b> doladěné čtení PERO doplňuje, nenahrazuje.</li>
         <li><b>Claude</b> přepisuje řádky, na kterých se modely učí, a čte celé zápisy. Opus s effortem xhigh čte jména
           přesněji než Sonnet s medium; Opus high a xhigh se shodují na 95 % znaků; Fable nečte lépe než Opus

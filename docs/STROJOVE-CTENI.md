@@ -26,8 +26,8 @@ se nepřepisuje ani nemaže, další se přidá vedle.
 
 | nástroj | kdo ho dělá | jak ho index používá | soubory |
 |---|---|---|---|
-| [PERO OCR](https://pero-ocr.fit.vutbr.cz/) | FIT VUT Brno | první čtení většiny knih, na webu služby; modely Czech Handwritten (latinka, česká kurzíva), Kurrent (German, Czech), Czech Fraktur Printed; postup v [PERO.md](../PERO.md) | `ocr-pero.tsv`, `ocr-pero-<model>.tsv` |
-| [Transkribus](https://www.transkribus.org/) | READ-COOP | úzké úseky české kurzívy 17.–18. století (model Czech Handwriting M1); platí se kredity za stranu | `ocr-transkribus-<model>.tsv` |
+| [PERO OCR](https://pero-ocr.fit.vutbr.cz/) | FIT VUT Brno | první čtení většiny knih, na webu služby; modely Czech Handwritten (latinka, česky psané ruce), Kurrent (German, Czech), Czech Fraktur Printed; postup v [PERO.md](../PERO.md) | `ocr-pero.tsv`, `ocr-pero-<model>.tsv` |
+| [Transkribus](https://www.transkribus.org/) | READ-COOP | úzké úseky česky psaných rukou 17.–18. století (model Czech Handwriting M1); platí se kredity za stranu | `ocr-transkribus-<model>.tsv` |
 | [TužkaOCR](https://github.com/moravianlibrary/TuzkaOCR) | Moravská zemská knihovna | běží na vlastním počítači; dělení na řádky a druhé čtení při dělení knihy na písaře; do indexu se jeho text nedává | – |
 | [kraken](https://kraken.re/) | Inria, EPHE | běží na vlastním počítači; čte modely PP-OCRv6 a dělí na řádky (blla) | – |
 | [PP-OCRv6](https://zenodo.org/records/21788405) | model pro kraken (Apache-2.0) | startovní model pro doladění; úhlednou ruku čte dobře i bez něj | `ocr-pp6start-<kniha>-<ruka>.tsv` |
@@ -38,6 +38,10 @@ se nepřepisuje ani nemaže, další se přidá vedle.
 Kolik knih a stran má které čtení, ukazují [statistiky](https://pe-pan.github.io/matriky-index/#statistiky).
 
 ## Jak funguje doladěný model
+
+Doladěný model je podle písma knihy buď PP-OCRv6 (česky psané ruce 17.–18. století, kurent i latinka, a latina), nebo
+TrOCR (německý kurent 19. století, který PP-OCRv6 nečte ani po doladění). Postup je u obou stejný; popsaný je na
+PP-OCRv6.
 
 **PP-OCRv6** je obecný model pro rozpoznávání textu ve 44 jazycích (PaddleOCR, verze small, převedený pro kraken).
 Staré rukopisy se neučil, matriky bez doladění čte na 55–90 % znaků podle ruky. Ve srovnáních je to **startovní
@@ -68,11 +72,11 @@ bodů). Vzorem je většinou přepis Clauda, který člověk nekontroloval. Dva 
 
 | písmo | doladěný PP-OCRv6 | startovní PP-OCRv6 | TužkaOCR | PERO | jiné | knihy |
 |---|---|---|---|---|---|---|
-| česká kurzíva 17.–18. století | 78–90 | 64–77 | 67–79 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5 |
+| čeština 17.–18. století, kurent i latinka | 76–90 | 64–77 | 67–79 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5 |
 | latina 18. století, souvislý text | 81–89 | 75–83 | 74–80 | Kurrent 59–71, Czech Handwritten 75–82 | – | Deštné 24-4 88,4 a 88,6; Nový Hrádek 117-1 88,5 (PERO 71,0), 87,8, 81,2 |
 | úhledná ruka v latinské tabulce | 90,6 | 89,8 | 88,0 | – | – | Deštné 24-4: doladění přidalo 0,8 bodu |
-| kurzíva v latinské tabulce | 86,8 | 71,6 | – | – | – | Nové Město n. M. 114-1 |
-| tištěná tabulka s ručními údaji | 83–86 | 74–81 | – | – | – | Litomyšl 1944, Ústí nad Orlicí 2061 |
+| latina v tabulce, 17. století | 86,8 | 71,6 | – | – | – | Nové Město n. M. 114-1 |
+| tištěná tabulka s ručními údaji | 83–86 | 74–81 | – | – | – | Česká Třebová 1944, Ústí nad Orlicí 2061 |
 | německý kurent 19. století, rychlý, v tabulce | 63,1 (nevede) | 55,5 | 63,8 | 65,8 | **TrOCR doladěný 72,7** (bez doladění 62,2); kraken german_handwriting doladěný 60,0; rec_bohemica doladěný 47,2 | Rokytnice v Orl. h. 138-11 |
 
 ### Nalezená slova
@@ -82,7 +86,7 @@ bodů). Vzorem je většinou přepis Clauda, který člověk nekontroloval. Dva 
   u startovního modelu.
 - **Nejvíc najde hledání ve všech čteních naráz:** doladěné čtení PERO doplňuje, nenahrazuje (Malý Bor 02: doladěný
   62,5 %, s PERO 70,7 %, i s TužkouOCR 73,9 % slov; Horažďovice 05 s PERO 52,9 %; Litomyšl 1314 všechna čtení 67,6 %).
-- **Transkribus Czech Handwriting M1** našel na české kurzívě víc než PERO (Horažďovice 05: 35,8 proti 24,1 %;
+- **Transkribus Czech Handwriting M1** našel na česky psaných rukou víc než PERO (Horažďovice 05: 35,8 proti 24,1 %;
   Opočno: 27 proti 15 slovům ze 37), méně než doladěný model; s ním dohromady 52,6 %.
 - Část zásahů je náhodná (totéž slovo jinde na straně): 12–32 % u všech čtení, v české části Opočna až 60 %.
 
@@ -113,14 +117,15 @@ Claude je ve všech měřeních vzorem; jeho přesnost proti člověku změřen�
 ### Co nečte nic a co se nezkoušelo
 
 - **Hebrejštinu** nečte žádný z nástrojů.
-- **Nezkoušeno:** latinka 19. století, tisk (fraktura), další ruce německého kurentu.
+- **Nezkoušeno:** doladěný TrOCR na česky psaných rukou (bez doladění na nich dosazuje německá slova), latinka
+  19. století, tisk (fraktura), další ruce německého kurentu.
 
 ### Doporučení podle písma
 
 | písmo | jednorázové hledání v knize | kniha, ve které se hledá opakovaně | nevyplatí se |
 |---|---|---|---|
-| česká kurzíva 17.–18. století | PERO Czech Handwritten; úzký úsek Transkribem Czech M1 | PP-OCRv6 doladěný na každou ruku, hledat ve všech čteních naráz | model jiné ruky bez kontroly; PERO Kurrent; Transkribus Old Czech; TrOCR; kraken German |
-| latina 18. století | PERO Czech Handwritten | PP-OCRv6 doladěný; úhlednou ruku startovní model | TrOCR |
+| čeština 17.–18. století, kurent i latinka | PERO Czech Handwritten; úzký úsek Transkribem Czech M1 | PP-OCRv6 doladěný na každou ruku, hledat ve všech čteních naráz | model jiné ruky bez kontroly; PERO Kurrent; Transkribus Old Czech; TrOCR bez doladění; kraken German |
+| latina 18. století | PERO Czech Handwritten | PP-OCRv6 doladěný; úhlednou ruku startovní model | TrOCR bez doladění |
 | německý kurent 19. století | PERO Kurrent | TrOCR doladěný na ruku (PP-OCRv6 nevede) | modely Transkribu pro němčinu |
 | latinka 19. století | PERO Czech Handwritten | nezkoušeno | – |
 | tisk, fraktura | PERO Czech Fraktur Printed | nezkoušeno | – |

@@ -9,7 +9,7 @@ url: "https://aron.vychodoceskearchivy.cz/apu/fabf2203-328d-482f-a534-1fb43cdac3
 import:
   prefix: "n1299"
   delitel: 1
-pismo: "česká kurzíva 18. st., tabulka"
+pismo: "čeština, latinka 18. st., tabulka"
 ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

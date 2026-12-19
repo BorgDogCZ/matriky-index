@@ -116,7 +116,7 @@ skenu je jiná práce než jmenný rejstřík. `tools/kontrola.py` obě pole ov�
 
 Volitelné pole `pismo` v `kniha.yaml` říká, jakým písmem je kniha psaná: jeden krátký text pro celou knihu, nebo
 písmo každé ruky (označení ruky jako v `doladeni.tsv`). Statistiky ho ukazují u pokusů o doladění, aby šlo srovnat
-výsledky podle písma. Nejvýš 60 znaků; jazyk, století, souvislý text nebo tabulka:
+výsledky podle písma. Nejvýš 60 znaků; jazyk, písmo (kurent, latinka), století, souvislý text nebo tabulka:
 
 ```yaml
 pismo: "latina 18. st., text"
@@ -124,7 +124,7 @@ pismo: "latina 18. st., text"
 
 ```yaml
 pismo:
-  r8: "česká kurzíva 17. st., text"
+  r8: "čeština, kurent 17. st., text"
   r5: "latina 17. st., tabulka"
 ```
 

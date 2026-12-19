@@ -10,7 +10,7 @@ import:
   prefix: "rokytnice13811"
   delitel: 1
 pismo:
-  r4: "německý kurent 19. st., tabulka"
+  r4: "němčina, kurent 19. st., tabulka"
 ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"

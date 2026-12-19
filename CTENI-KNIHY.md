@@ -245,7 +245,7 @@ všechny pokusy jsou v `doladeni.tsv` knih):
 | česká kurzíva 17.–18. století, souvislý text | 80–90 % | 64–83 % | Nový Hrádek 117-1 88,5 % (PERO 71,0 %), Nové Město n. M. 114-1 89,8 %, 114-4 87,7 %, Opočno 120-1 80,8 % (Transkribus 71,1 %) |
 | latina 18. století, souvislý text | 88–89 % | 75–83 % | Deštné 24-4: 88,4 a 88,6 %, jmen 50–54 % proti 9–38 % u startu |
 | kurzíva v latinské tabulce | 86,8 % | 71,6 % | Nové Město n. M. 114-1, křty 1652 |
-| tištěná tabulka s ručně psanými údaji | 83–86 % | 74–81 % | Litomyšl 1944, Ústí nad Orlicí 2061 |
+| tištěná tabulka s ručně psanými údaji | 83–86 % | 74–81 % | Česká Třebová 1944, Ústí nad Orlicí 2061 |
 | úhledná ruka, kterou už čte startovní model | 89–91 % | 81–90 % | Deštné 24-4 (latinská tabulka) +0,8 bodu, Ústí nad Orlicí (latina) jen vyrovnal TužkuOCR |
 | německý kurent, rychlý a skloněný, v tabulce | 63,1 % | 55,5 % | Rokytnice v Orlických horách 138-11: TužkaOCR 63,8 %, PERO 65,8 %, doladěný model kurentu 60,0 % |
 | totéž, start TrOCR pro kurent 19. století | 72,7 % | 62,2 % | Rokytnice 138-11, jako jediné čtení kurentu předběhlo PERO |

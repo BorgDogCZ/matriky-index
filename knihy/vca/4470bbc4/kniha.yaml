@@ -7,8 +7,8 @@ obsah: "římskokatolická matrika NAROZENÝCH, ODDANÝCH, farnost (Městec, Nov
 url: "https://aron.vychodoceskearchivy.cz/apu/4470bbc4-9b33-47da-9f8b-53fcca3a8a8a"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
 pismo:
-  r1713: "česká kurzíva 18. st., text"
-  r1: "česká kurzíva 18. st., text"
+  r1713: "čeština, kurent 18. st., text"
+  r1: "čeština, kurent 18. st., text"
 ocr:
 - soubor: "ocr-pp6-4470bbc4-r1713.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"

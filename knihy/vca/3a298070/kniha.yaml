@@ -8,9 +8,9 @@ obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost 
 url: "https://aron.vychodoceskearchivy.cz/apu/3a298070-1dca-4820-bbef-5996df0065d1"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
 pismo:
-  r1727: "česká kurzíva 18. st., text"
-  r1742: "česká kurzíva 18. st., text"
-  z1727: "česká kurzíva 18. st., text"
+  r1727: "čeština, kurent 18. st., text"
+  r1742: "čeština, kurent i latinka 18. st., text"
+  z1727: "čeština, kurent 18. st., text"
   o1747: "latina 18. st., text"
 ocr:
 - soubor: "ocr-pp6-3a298070-r1727.tsv"

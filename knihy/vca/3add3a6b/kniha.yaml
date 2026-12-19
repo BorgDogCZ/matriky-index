@@ -10,7 +10,7 @@ import:
   prefix: "lit1295"
   delitel: 1
 pismo:
-  p1622: "česká kurzíva 17. st., tabulka"
+  p1622: "čeština, kurent 17. st., tabulka"
 ocr:
 - soubor: "ocr-pero-czech.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
