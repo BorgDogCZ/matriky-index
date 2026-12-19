@@ -31,6 +31,7 @@ formulář na webu přes prostředníka (tools/cteni_relay/), protože čtenář
 """
 import argparse
 import base64
+import collections
 import csv
 import datetime
 import hashlib
@@ -1043,6 +1044,23 @@ def gh_api(cesta, token):
         return json.load(r)
 
 
+def github_statistiky(repo, token):
+    """Počty pro stránku statistik webu: commity v main, sloučené pull requesty a jejich autoři."""
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/commits?per_page=1", headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "matriky-index"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        posledni = re.search(r'[?&]page=(\d+)>; rel="last"', r.headers.get("Link") or "")
+        commitu = int(posledni[1]) if posledni else len(json.load(r))
+    autori, pr = set(), 0
+    for strana in range(1, 11):
+        v = gh_api(f"search/issues?q=repo:{repo}+is:pr+is:merged&per_page=100&page={strana}", token)
+        pr = v.get("total_count", 0)
+        autori |= {i["user"]["login"] for i in v.get("items") or [] if (i.get("user") or {}).get("type") == "User"}
+        if len(v.get("items") or []) < 100:
+            break
+    return {"commitu": commitu, "pr_slouceno": pr, "autoru_pr": len(autori)}
+
+
 def stavy_z_githubu(repo, token):
     """[{issue, title, state, labels, stav}] issues se štítkem „čtu“ a jejich stav z komentáře workflow."""
     out = []
@@ -1164,12 +1182,17 @@ def cmd_web(a):
     čtenáře, výsledky, podklady formulářů a kontrolní řádky z vydání podkladů, adresa prostředníka."""
     site = Path(a.site)
     (site / "data").mkdir(parents=True, exist_ok=True)
+    github = {}
     if a.issues:
         issues = cti_json(a.issues, [])
     elif os.environ.get("GH_TOKEN"):
         token = os.environ["GH_TOKEN"]
         issues = (stavy_z_githubu(a.repo, token) + issues_se_stitkem(a.repo, token, "nové čtení")
                   + issues_se_stitkem(a.repo, token, "prosba"))
+        try:
+            github = github_statistiky(a.repo, token)
+        except (OSError, ValueError, KeyError) as e:
+            print(f"počty z GitHubu: {e}", file=sys.stderr)
     else:
         issues = []
     vydani = Path(a.vydani) if a.vydani else None
@@ -1220,6 +1243,11 @@ def cmd_web(a):
     pis(site / "data" / "zapisy-web.json", json.dumps(zapisy, ensure_ascii=False, separators=(",", ":")))
     prosby = [p for i in issues if "prosba" in i.get("labels", []) and (p := prosba_z_issue(i))]
     pis(site / "data" / "prosby.json", json.dumps(prosby, ensure_ascii=False, separators=(",", ":")))
+    stavy_proseb = collections.Counter(p["stav"] for p in prosby)
+    pis(site / "data" / "statistiky-github.json", json.dumps({
+        **github, "prosby": dict(stavy_proseb), "zapisu_z_webu": len(zapisy),
+        "cte_se": sum(1 for i in issues if "čtu" in i.get("labels", []) and i.get("state") == "open")},
+        ensure_ascii=False, separators=(",", ":")))
     relay = os.environ.get("CTENI_RELAY", "")
     pis(site / "data" / "cteni-config.json", json.dumps({
         "relay": relay if relay.startswith("https://") else "",

@@ -17,6 +17,7 @@ several readers carries the state of its readings (cteni.py): "shoda" or "rozpor
 import argparse
 import collections
 import csv
+import datetime as dt
 import json
 import math
 import re
@@ -641,14 +642,112 @@ def cteni(d, ocr):
     return [x[2] for x in out]
 
 
-def pokryti(d, cteni_knihy):
-    """(stran, řádků) strojového textu, každá strana jednou: řádky z nejlepšího čtení, které ji má."""
-    radky = {}
+def hlavni_cteni_stran(d, cteni_knihy):
+    """{snímek: (nástroj, řádků)} podle hlavního čtení strany: nejlepšího čtení, které stranu má."""
+    strany = {}
     for c in reversed(cteni_knihy):
         for s in read_tsv(d / c["stranky"]):
             if s and len(s) > 4 and s[4].isdigit():
-                radky[s[0]] = int(s[4])
-    return len(radky), sum(radky.values())
+                strany[s[0]] = (c["nastroj"], int(s[4]))
+    return strany
+
+
+def kratky_nazev(k):
+    """Místo a signatura knihy do úzké tabulky: „Nový Hrádek NZO, sign. 117-1“."""
+    if " – " in k["nazev"]:
+        misto = re.sub(r"\s*\(.*$", "", re.split(r"\s+–\s+", k["nazev"])[-1])
+    elif k["nazev"].startswith("Sbírka"):
+        misto = re.sub(r"\s*\(.*$", "", k["farnost"])
+    else:
+        misto = k["nazev"]
+    misto = misto.strip()[:40]
+    if k.get("signatura") and k["signatura"] not in misto:
+        return f"{misto}, sign. {k['signatura']}" if misto else f"sign. {k['signatura']}"
+    return misto
+
+
+def tyden(datum):
+    """Pondělí týdne data YYYY-MM-DD."""
+    den = dt.date.fromisoformat(datum)
+    return (den - dt.timedelta(days=den.weekday())).isoformat()
+
+
+def statistiky(knihy, precteno, vyklad):
+    """Data stránky statistik (#statistiky): knihy, zápisy, kdo četl, strojové čtení součtem i pokrytím, pokusy
+    o doladění, přispěvatelé a přírůstek po týdnech. Počty z GitHubu doplní tools/cteni_issue.py web."""
+    datum = re.compile(r"\d{4}-\d{2}-\d{2}")
+    kdo, modely, typy, stoleti = (collections.Counter() for _ in range(4))
+    prispevatele = collections.defaultdict(lambda: [0, 0])
+    tydny = collections.defaultdict(lambda: [0, 0])
+    archivy = collections.defaultdict(lambda: [0, 0, 0])
+    for r in precteno:
+        cetl = r[8]
+        jmeno = kdo_cetl(cetl)
+        model = bool(MODEL_EFFORT.search(cetl) or PRODUKT.search(cetl))
+        kdo["clovek_model" if jmeno and model else "clovek" if jmeno else "model_spravce" if model else "spravce"] += 1
+        modely[MODELY[model_cteni(cetl)]] += 1
+        typy[r[3] if r[3] in ("N", "O", "Z", "P", "S", "K") else "J"] += 1
+        rok = re.search(r"(?<!\d)(1[4-9]\d\d)(?!\d)", r[2])
+        stoleti[int(rok[1]) // 100 + 1 if rok else 0] += 1
+        prispevatele[jmeno or SPRAVCE][0] += 1
+        if m := datum.search(cetl):
+            tydny[tyden(m[0])][0] += 1
+    nastroje = collections.defaultdict(lambda: [0, set(), 0, 0])  # čtení, knihy, strany, řádky
+    hlavni = collections.defaultdict(lambda: [0, 0])
+    doladeni, rukou = [], set()
+    for k in knihy:
+        d = REPO / "knihy" / k["id"]
+        a = archivy[k["archiv_nazev"]]
+        a[0] += 1
+        a[1] += k["precteno"]
+        a[2] += k["ocr_stran"]
+        for c in k["ocr_cteni"]:
+            n = nastroje[c["nastroj"]]
+            n[0] += 1
+            n[1].add(k["id"])
+            for s in read_tsv(d / c["stranky"]):
+                if s and len(s) > 4 and s[4].isdigit():
+                    n[2] += 1
+                    n[3] += int(s[4])
+        for nastroj, radku in hlavni_cteni_stran(d, k["ocr_cteni"]).values():
+            hlavni[nastroj][0] += 1
+            hlavni[nastroj][1] += radku
+        prepisy = d / "prepisy-radku.tsv"
+        if prepisy.exists():
+            with open(prepisy, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f, delimiter="\t"):
+                    prepsal = r.get("prepsal") or ""
+                    prispevatele[kdo_cetl(prepsal) or SPRAVCE][1] += 1
+                    rukou.add((k["id"], r.get("ruka") or ""))
+                    if m := datum.search(prepsal):
+                        tydny[tyden(m[0])][1] += 1
+        if (d / "doladeni.tsv").exists():
+            with open(d / "doladeni.tsv", encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f, delimiter="\t"):
+                    doladeni.append([r.get(x) or "" for x in ("datum", "ruka", "trenink", "kontrola", "doladeny",
+                                                             "startovni", "tuzka", "jina_cteni", "naskok", "vysledek",
+                                                             "prepsal")] + [k["id"], kratky_nazev(k)])
+    s_cteni = [k for k in knihy if k["ocr_cteni"]]
+    return {
+        "knihy": {"celkem": len(knihy), "s_zapisy": sum(1 for k in knihy if k["precteno"]),
+                  "se_strojovym": len(s_cteni), "s_doladenym": sum(1 for k in s_cteni if any(c["doladeno"] for c in k["ocr_cteni"])),
+                  "jinde": sum(1 for k in knihy if k.get("indexovano"))},
+        "archivy": sorted(([n, *v] for n, v in archivy.items()), key=lambda x: (-x[2], -x[1], x[0])),
+        "zapisy": {"celkem": len(precteno), "typy": dict(typy.most_common()),
+                   "stoleti": sorted(stoleti.items()), "kdo": dict(kdo), "modely": dict(modely.most_common()),
+                   "shod": sum(1 for r in precteno if len(r) > 10 and r[10] == "shoda"),
+                   "rozporu": sum(1 for r in precteno if len(r) > 10 and r[10] == "rozpor")},
+        "vykladu": len(vyklad), "oprav": sum(k["opravy"] for k in knihy),
+        "prepsanych_radku": sum(v[1] for v in prispevatele.values()), "rukou": len(rukou),
+        "strojove": {
+            "cteni": sorted(([n, v[0], len(v[1]), v[2], v[3]] for n, v in nastroje.items()), key=lambda x: -x[3]),
+            "pokryti": {"knih": len(s_cteni), "stran": sum(v[0] for v in hlavni.values()),
+                        "radku": sum(v[1] for v in hlavni.values()),
+                        "hlavni": sorted(([n, *v] for n, v in hlavni.items()), key=lambda x: -x[1])}},
+        "doladeni": sorted(doladeni, key=lambda r: (r[0], r[11], r[1]), reverse=True),
+        "prispevatele": sorted(([n, *v] for n, v in prispevatele.items()), key=lambda x: (-x[1] - x[2], x[0])),
+        "tydny": sorted([t, *v] for t, v in tydny.items()),
+    }
 
 
 def main():
@@ -706,7 +805,7 @@ def main():
             "mapa": str(meta.get("mapa") or ""), "url_snimku": url_snimku(archiv, kniha, url),
             "precteno": len(rows), "vyklad": sum(1 for v in vyklad if v[0] == i), "rozpory": rozpory,
             "ocr_stran": len({s[0] for s in stranky if s}), "ocr_radku": sum(int(s[4]) for s in stranky if len(s) > 4 and s[4].isdigit()),
-            "ocr_radku_pokryti": pokryti(d, cteni_knihy)[1],
+            "ocr_radku_pokryti": sum(n for _, n in hlavni_cteni_stran(d, cteni_knihy).values()),
             "opravy": len(read_tsv(d / "opravy.tsv")),
             "ocr_cteni": cteni_knihy,
             "precteno_od": min(roky) if roky else None, "precteno_do": max(roky) if roky else None,
@@ -789,6 +888,7 @@ def main():
                                        for v in sorted(vyskyty.values(), key=lambda v: (-v["zapisu"], v["farnost"]))]
     dump("obce.json", seznam)
     dump("mapa.json", mapa.json())
+    dump("statistiky.json", {"datum": dt.date.today().isoformat(), **statistiky(knihy, precteno, vyklad)})
     shutil.copy(REPO / "web" / "index.html", out / "index.html")
     shutil.copytree(REPO / "knihy", out / "knihy", ignore=shutil.ignore_patterns("testy"))
     (out / ".nojekyll").write_text("", encoding="utf-8")

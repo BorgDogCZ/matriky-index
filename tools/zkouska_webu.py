@@ -1,0 +1,69 @@
+"""Zkouška výpočtů pro web (tools/web.py) bez sestavení celého webu: pořadí strojových čtení knihy, hlavní čtení
+strany a pokrytí, krátký název knihy do tabulky.
+
+    python tools/zkouska_webu.py
+"""
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import web  # noqa: E402
+
+chyb = 0
+
+
+def over(podminka, popis):
+    global chyb
+    print(("ok   " if podminka else "CHYBA") + " " + popis)
+    chyb += 0 if podminka else 1
+
+
+def pis(cesta, radky):
+    cesta.write_text("\n".join("\t".join(map(str, r)) for r in radky) + "\n", encoding="utf-8")
+
+
+STRANKY = ["snimek", "soubor", "sirka_obrazku", "vyska_obrazku", "radku"]
+DOLADENI = ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni", "naskok",
+            "vysledek", "cteni", "start", "prepsal", "poznamka"]
+
+with tempfile.TemporaryDirectory() as tmp:
+    d = Path(tmp)
+    for soubor in ("ocr-pero.tsv", "ocr-pp6-x-r1.tsv", "ocr-pp6-x-r2.tsv", "ocr-transkribus-czech-m1.tsv",
+                   "ocr-trocr-kurrent.tsv"):
+        (d / soubor).write_text("snimek\n", encoding="utf-8")
+    # PERO čte strany 1–4, r1 strany 2–3, r2 stranu 4, Transkribus stranu 1, zkušební TrOCR stranu 1.
+    pis(d / "stranky.tsv", [STRANKY] + [[s, f"s{s}", 100, 100, 30] for s in (1, 2, 3, 4)])
+    pis(d / "stranky-pp6-x-r1.tsv", [STRANKY] + [[s, f"s{s}", 100, 100, 40] for s in (2, 3)])
+    pis(d / "stranky-pp6-x-r2.tsv", [STRANKY, [4, "s4", 100, 100, 35]])
+    pis(d / "stranky-transkribus-czech-m1.tsv", [STRANKY, [1, "s1", 100, 100, 28]])
+    pis(d / "stranky-trocr-kurrent.tsv", [STRANKY, [1, "s1", 100, 100, 31]])
+    pis(d / "doladeni.tsv", [DOLADENI,
+                             ["2026-12-10", "r1", "2–3", 49, 20, 80.5, 70, "", "", 10, "zapsáno", "ocr-pp6-x-r1.tsv", "", "", ""],
+                             ["2026-12-11", "r2", "4", 49, 20, 88.4, 75, "", "", 13, "zapsáno", "ocr-pp6-x-r2.tsv", "", "", ""],
+                             ["2026-12-09", "r2", "4", 49, 20, 91.0, 75, "", "", 16, "nevede", "ocr-pp6-x-r2.tsv", "", "", ""]])
+    ocr = [{"soubor": "ocr-pero.tsv", "nastroj": "PERO OCR (pero-ocr.fit.vutbr.cz)", "model": "Czech Handwritten",
+            "datum": "2026-11-01", "snimky": "1–4"},
+           {"soubor": "ocr-transkribus-czech-m1.tsv", "nastroj": "Transkribus",
+            "model": "Transkribus Czech Handwriting M1", "datum": "2026-11-05"}]
+    cteni = web.cteni(d, ocr)
+    poradi = [c["soubor"] for c in cteni]
+    over(poradi == ["ocr-pp6-x-r2.tsv", "ocr-pp6-x-r1.tsv", "ocr-transkribus-czech-m1.tsv", "ocr-pero.tsv",
+                    "ocr-trocr-kurrent.tsv"],
+         "pořadí čtení: změřená podle přesnosti (jen zapsané pokusy), pak Transkribus, PERO, ostatní")
+    over(cteni[0].get("presnost") == 88.4, "přesnost čtení je nejlepší zapsaný pokus, ne lepší nezapsaný")
+    over(cteni[0]["popis"].startswith("PP-OCRv6 doladěný na ruku písaře · 88,4 % znaků"), "popis doladěného čtení")
+    over(cteni[2]["popis"] == "Transkribus – Czech Handwriting M1", "popis bez zdvojeného názvu nástroje")
+    over(cteni[3]["popis"] == "PERO OCR – Czech Handwritten (sn. 1–4)", "popis PERO s modelem a snímky")
+    strany = web.hlavni_cteni_stran(d, cteni)
+    over(strany == {"1": ("Transkribus", 28), "2": ("PP-OCRv6", 40), "3": ("PP-OCRv6", 40), "4": ("PP-OCRv6", 35)},
+         "hlavní čtení strany: nejlepší čtení, které stranu má")
+    over(sum(n for _, n in strany.values()) == 143, "pokrytí počítá každou stranu jednou (součet čtení by byl 264)")
+
+    k = {"nazev": "Sbírka matrik Východočeského kraje, sign.: 117-1 (poř.č. 8086), 1721-1771 – Nový Hrádek NZO (farnost)",
+         "farnost": "", "signatura": "117-1"}
+    over(web.kratky_nazev(k) == "Nový Hrádek NZO, sign. 117-1", "krátký název: místo a signatura")
+    over(web.kratky_nazev({"nazev": "Kotouň 02", "farnost": "Kotouň"}) == "Kotouň 02", "krátký název bez signatury")
+
+print("všechno prošlo" if not chyb else f"chyb: {chyb}")
+sys.exit(1 if chyb else 0)
