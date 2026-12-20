@@ -2,9 +2,9 @@
 
 Stav k 20. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2719 knih** (matrika 2570, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **2741 knih** (matrika 2592, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **28 466 stran** převedených strojově (PERO OCR), **5 873 299 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **158 659 zápisů přečtených očima**: narození 65454, sňatky 27006, úmrtí 57964, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2253
+- **158 739 zápisů přečtených očima**: narození 65483, sňatky 27049, úmrtí 57972, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2253
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2345,7 +2345,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (140)
+## FamilySearch – digitalizované fondy českých archivů (158)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2360,6 +2360,24 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Římskokatolická fara Čadca (Csacza), matrika zemřelých 1742–1840; FamilySearch DGS 004945163](https://www.familysearch.org/search/film/004945163) | matrika | 1742–1840 |  |  | 73 (Z 73) |
 | [Římskokatolická fara Turzovka (Turzófalva), matriky 1716–1777 (sv. 1716–1746 a 1741–1777); FamilySearch DGS 004946365](https://www.familysearch.org/search/film/004946365) | matrika | 1716–1777 |  |  | 1204 (N 422 O 525 Z 257) |
 | [Zliechov (fara, okr. Ilava, Slovensko) – římskokatolické matriky N 1816–1895, O+Z 1814–1895, Z 1884–1896; film DGS 004946471](https://www.familysearch.org/search/film/004946471) | matrika | 1816–1896 |  |  | 37 (N 23 O 8 Z 6) |
+| [Topoľčianky ř.k., křty (sv. s r. 1839); FamilySearch DGS 005218534](https://www.familysearch.org/search/film/005218534) | matrika | 1839–1839 |  |  | 1 (N 1) |
+| [Bory ref. (kalvínská) fara, křty (sv. s r. 1840); FamilySearch DGS 005219333](https://www.familysearch.org/search/film/005219333) | matrika | 1840–1840 |  |  | 1 (N 1) |
+| [Veľké Chrašťany (Nagyherestény) ř.k., křty, sňatky, úmrtí 1756–1853; FamilySearch DGS 005219622](https://www.familysearch.org/search/film/005219622) | matrika | 1756–1853 |  |  | 5 (N 1 O 2 Z 2) |
+| [Zlaté Moravce (Aranyos-Maróth) ř.k., křty 1842–1869; FamilySearch DGS 005223202](https://www.familysearch.org/search/film/005223202) | matrika | 1842–1869 |  |  | 1 (N 1) |
+| [Zlaté Moravce (Aranyos-Maróth) ř.k., sňatky 1842–1896; FamilySearch DGS 005223203](https://www.familysearch.org/search/film/005223203) | matrika | 1842–1896 |  |  | 1 (O 1) |
+| [Zlaté Moravce (Aranyos-Maróth) ř.k., úmrtí 1881–1895; FamilySearch DGS 005223204](https://www.familysearch.org/search/film/005223204) | matrika | 1881–1895 |  |  | 1 (Z 1) |
+| [Levice ř.k., křty 1838–1864; FamilySearch DGS 005223291](https://www.familysearch.org/search/film/005223291) | matrika | 1838–1864 |  |  | 1 (N 1) |
+| [Levice ř.k., sňatky 1837–1895; FamilySearch DGS 005223293](https://www.familysearch.org/search/film/005223293) | matrika | 1837–1895 |  |  | 1 (O 1) |
+| [Nemčiňany ř.k., křty, sňatky, úmrtí 1716–1746; Nemčiňany ř.k., křty (sv. s lety 1758–1760); Veľké Vozokany (Nagy Vezekény) ř.k. fara, křty, sňatky, úmrtí 1787–1807, 1812–1813; FamilySearch DGS 005223406](https://www.familysearch.org/search/film/005223406) | matrika | 1716–1813 |  |  | 8 (N 5 O 3) |
+| [Nemčiňany ř.k., křty 1806–1866 (film 686 sn.); Nemčiňany ř.k., křty 1843–1866; Nemčiňany ř.k., sňatky 1747–1764 a úmrtí 1747–1771 (Liber III); Nemčiňany ř.k., sňatky 1765–1843 (Copulat. IV); Nemčiňany ř.k., úmrtí 1772–1817; FamilySearch DGS 005223407](https://www.familysearch.org/search/film/005223407) | matrika | 1747–1866 |  |  | 31 (N 4 O 27) |
+| [Nemčiňany ř.k., křty 1866–1876; Nemčiňany ř.k., úmrtí 1843–1875; FamilySearch DGS 005223408](https://www.familysearch.org/search/film/005223408) | matrika | 1843–1876 |  |  | 3 (N 1 Z 2) |
+| [Nevidzany ř.k., křty 1788–1849; FamilySearch DGS 005223412](https://www.familysearch.org/search/film/005223412) | matrika | 1788–1849 |  |  | 2 (N 2) |
+| [Nevidzany ř.k., sňatky 1789–1849, úmrtí 1789–1849; FamilySearch DGS 005223413](https://www.familysearch.org/search/film/005223413) | matrika | 1789–1849 |  |  | 3 (O 2 Z 1) |
+| [Starý Tekov (Ó-Bars) ř.k., křty 1820–1856; Starý Tekov (Ó-Bars) ř.k., křty 1820–1859 (sv. s lety 1856–1858); FamilySearch DGS 005225474](https://www.familysearch.org/search/film/005225474) | matrika | 1820–1859 |  |  | 4 (N 4) |
+| [Starý Tekov (Ó-Bars) ř.k., křty 1860–1890; Starý Tekov (Ó-Bars) ř.k., křty 1891–1895; Starý Tekov (Ó-Bars) ř.k., sňatky 1812–1896; FamilySearch DGS 005225475](https://www.familysearch.org/search/film/005225475) | matrika | 1812–1896 |  |  | 8 (N 4 O 4) |
+| [Tesáre nad Žitavou (Thasár) ř.k., křty 1842–1868; FamilySearch DGS 005225479](https://www.familysearch.org/search/film/005225479) | matrika | 1842–1868 |  |  | 1 (N 1) |
+| [Tesáre nad Žitavou (Thasár) ř.k., sňatky 1868–1885; Tesáre nad Žitavou (Thasár) ř.k., úmrtí 1868–1881; FamilySearch DGS 005225576](https://www.familysearch.org/search/film/005225576) | matrika | 1868–1885 |  |  | 3 (O 2 Z 1) |
+| [Tesáre nad Žitavou (Thasár) ř.k., úmrtí (sv. s r. 1878); FamilySearch DGS 005225577](https://www.familysearch.org/search/film/005225577) | matrika | 1868–1881 |  |  | 1 (Z 1) |
 | [Uničov (fara), N Uničov 1795–1833, FS vol. 7986 – snímky ZA Opava na FamilySearch, film DGS 005386901](https://www.familysearch.org/search/film/005386901) | matrika | 1795–1833 |  |  | 1 (N 1) |
 | [Uničov (fara), N Uničov 1851–1862, sign. U I 8, inv. č. 7989 – snímky ZA Opava na FamilySearch, film DGS 005386905](https://www.familysearch.org/search/film/005386905) | matrika | 1851–1862 |  |  | 3 (N 3) |
 | [Uničov (fara), O Uničov 1836–1890, sign. U I 18, inv. č. 7999 – snímky ZA Opava na FamilySearch, film DGS 005386916](https://www.familysearch.org/search/film/005386916) | matrika | 1836–1890 |  |  | 3 (O 3) |
@@ -2794,6 +2812,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
 
 ## soalitomerice (2)
 
