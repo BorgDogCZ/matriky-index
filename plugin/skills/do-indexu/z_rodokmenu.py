@@ -32,10 +32,13 @@ WEB = os.environ.get("MATRIKY_WEB", "https://pe-pan.github.io/matriky-index").rs
 HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
 LHUTA = {"N": 100, "O": 75, "Z": 75}   # jako tools/kontrola.py indexu (rok zápisu proti letošku)
 JISTOTA = ("vysoká", "střední", "nízká")
+ZNACKA_DATA = "COMMITDATE "   # řádek s datem v git log -p; žádný řádek diffu takhle nezačíná
 MODEL = re.compile(r"^[a-z][a-z0-9.-]+/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d+)$")
 
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-# Stejné vzory jako PORTALY v tools/z_issue.py indexu: (archiv, vzor odkazu, složka z id, kanonická url).
+XID = r"[0-9a-f]{16}(?::-?[0-9a-f]+){3}"   # id knihy v digitální badatelně ZA Opava u části knih
+# (archiv, vzor odkazu, složka z id nebo None, kanonická url). Vzory jako PORTALY v tools/z_issue.py indexu; ZA Opava
+# je širší. Složka None: id ji neurčuje, vezme se z názvu knihy (slozka_z_nazvu).
 PORTALY = [
     ("soapraha", re.compile(r"ebadatelna\.soapraha\.cz/(?:d/|pages/MatrikaPage/matrikaId/)(\d+)"),
      lambda i: i, "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/{}"),
@@ -49,8 +52,9 @@ PORTALY = [
      lambda i: i, "https://digi.ceskearchivy.cz/{}"),
     ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/apu/({UUID})", re.I),
      lambda i: i[:8].lower(), "https://aron.vychodoceskearchivy.cz/apu/{}"),
-    ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/)({UUID})", re.I),
-     lambda i: i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
+    ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/|entityDetail/)"
+                           rf"({UUID}|{XID})", re.I),
+     lambda i: None if ":" in i else i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
     ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
 ]
@@ -68,6 +72,32 @@ def id_z_odkazu(text):
             ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
             return archiv, ident, slozka(m[1]), url.format(ident)
     return None
+
+
+def slozka_z_nazvu(nazev):
+    """Složka knihy podle signatury z názvu („sign. VM I 59“ → vm-i-59), nebo None."""
+    nazev = str(nazev or "")
+    m = re.search(r"\bsign\.:?\s+(.+?)(?=\s*(?:[,;()]|\s[–—-]\s|$))", nazev) \
+        or re.search(r"\(([A-ZČŠŽ]{1,3} [IVXLC]+ \d+[a-z]?)\s*[,)]", nazev)
+    if not m:
+        return None
+    slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", m[1].lower()).encode("ascii", "ignore").decode())
+    return slug.strip("-") or None
+
+
+def roky_knihy(nazev, roky=None):
+    """Rozsah let knihy „od–do“ z jejího názvu. Nepočítají se čísla, která roky nejsou (signatura, inventární číslo,
+    číslo knihy), ani roky rejstříku za názvem knihy. Má-li název roky jen v poli `roky` svazku, vezmou se z něj."""
+    t = re.sub(r"(?i)sign\.:?\s+[^\s,(]+|(?:poř\.\s?)?č\.(?: knihy)?\s*\d+|\bkn(?:\.|iha)\s*(?:č\.?\s*)?\d+"
+               r"|\binv\.(?: č\.)?\s*\d+|\bid\s+\d+|\bkód\s+\w+", " ", str(nazev or ""))
+    vzor = r"(?<!\d)(1[5-9]\d{2})(?!\d)"
+    nalezene = re.findall(vzor, re.split(r"(?i)\b(?:rejstřík|index)", t)[0]) or re.findall(vzor, t)
+    if not nalezene and roky:
+        nalezene = re.findall(vzor, " ".join(map(str, roky.values() if isinstance(roky, dict) else [roky])))
+    if not nalezene:
+        return ""
+    od, do = min(nalezene), max(nalezene)
+    return od if od == do else f"{od}–{do}"
 
 
 def stahni_json(cesta):
@@ -140,15 +170,15 @@ def ctenar(cetl):
 def data_cteni(projekt):
     """{klíč zápisu: datum, kdy přibyl do zaznamy.json} podle historie gitu projektu (je-li v gitu)."""
     try:
-        log = subprocess.run(["git", "-C", str(projekt), "log", "--reverse", "-p", "--format=@@%ad", "--date=short",
+        log = subprocess.run(["git", "-C", str(projekt), "log", "--reverse", "-p", f"--format={ZNACKA_DATA}%ad", "--date=short",
                               "--", "data/zaznamy.json"], capture_output=True, text=True, encoding="utf-8",
                              errors="replace", timeout=120).stdout
     except (OSError, subprocess.SubprocessError):
         return {}
     data, den = {}, None
     for r in log.splitlines():
-        if r.startswith("@@"):
-            den = r[2:].strip()
+        if r.startswith(ZNACKA_DATA):
+            den = r[len(ZNACKA_DATA):].strip()
         elif r.startswith("+") and den:
             for k in re.findall(r'"klic"\s*:\s*"([^"]+)"', r):
                 data.setdefault(k, den)
@@ -225,7 +255,13 @@ def cmd_navrh(a):
             vynechane["kniha z archivu, který index nerozpozná"] += 1
             continue
         archiv, ident, slozka, url = odkaz
-        kniha = znamo.get((archiv, ident), slozka)
+        kniha = znamo.get((archiv, ident)) or slozka or slozka_z_nazvu(sv.get("svazek"))
+        if not kniha:
+            vynechane["kniha bez signatury v názvu (složku knihy určuje signatura)"] += 1
+            continue
+        if (archiv, ident) not in znamo and kniha in {k for (a, _), k in znamo.items() if a == archiv}:
+            vynechane["složka knihy je v indexu obsazená jinou knihou"] += 1
+            continue
         datum = datum_iso(z.get("datum"))
         rok = int(re.findall(r"1\d{3}", datum)[-1]) if datum else None
         if rok is None or rok > letos - LHUTA[typ]:
@@ -301,9 +337,8 @@ def cmd_zapis(a):
                 print(f"{d['klic']}: kniha {d['archiv']}/{d['kniha']} v klonu není a navrh ji nezná; spusť navrh znovu s --index")
                 continue
             slozka.mkdir(parents=True, exist_ok=True)
-            roky = sorted(set(re.findall(r"1\d{3}", " ".join(map(str, (k.get("roky") or {}).values())) or k["nazev"])))
             pole = {"archiv": k["archiv"], "kniha": k["kniha"], "nazev": k["nazev"] or k["kniha"],
-                    "roky": f"{roky[0]}–{roky[-1]}" if len(roky) > 1 else (roky[0] if roky else ""), "url": k["url"],
+                    "roky": roky_knihy(k["nazev"], k.get("roky")), "url": k["url"],
                     "obsah": "snímek = číslo snímku na portálu",
                     "poznamka": "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"}
             ky.write_text("".join(f"{p}: {json.dumps(h, ensure_ascii=False)}\n" for p, h in pole.items() if h),
