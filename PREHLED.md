@@ -4,7 +4,7 @@ Stav k 20. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2718 knih** (matrika 2569, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **28 466 stran** převedených strojově (PERO OCR), **5 873 299 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **158 471 zápisů přečtených očima**: narození 65403, sňatky 26979, úmrtí 57857, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2250
+- **158 633 zápisů přečtených očima**: narození 65438, sňatky 26996, úmrtí 57964, převody gruntů 163, soupisy 5777, katastrální mapy 42, jiné 2253
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -131,7 +131,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kvášňovice 24](https://www.portafontium.eu/register/soap-pn/kvasnovice-24) | matrika |  |  |  | 1 (O 1) |
 | [Letiny 05](https://www.portafontium.eu/register/soap-pn/letiny-05) | matrika | 1784–1883 |  |  | 3 (O 1 Z 2) |
 | [Letiny 07](https://www.portafontium.eu/register/soap-pn/letiny-07) | matrika |  |  |  | 6 (N 1 O 3 Z 2) |
-| [Letiny 08](https://www.portafontium.eu/register/soap-pn/letiny-08) | matrika |  | 267 | 29685 | 435 (J 6 N 429) |
+| [Letiny 08](https://www.portafontium.eu/register/soap-pn/letiny-08) | matrika |  | 267 | 29685 | 597 (J 9 N 464 O 17 Z 107) |
 | [Letiny 11](https://www.portafontium.eu/register/soap-pn/letiny-11) | matrika | 1790–1883 |  |  | 22 (J 22) |
 | [Letiny 12](https://www.portafontium.eu/register/soap-pn/letiny-12) | matrika | 1689–1789 |  |  | 10 (J 10) |
 | [Liblín 01 (Liblín, Bujesily, Chockov, Olešná: N 1822–1843)](https://www.portafontium.eu/register/soap-pn/liblin-01) | matrika | 1822–1843 |  |  | 1 (N 1) |
