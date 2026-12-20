@@ -8,6 +8,9 @@ import datetime
 import importlib.util
 import io
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -113,6 +116,93 @@ with tempfile.TemporaryDirectory() as tmp:
     spust("navrh", projekt, "--model", "claude-opus-5-5/high", "--index", klon)
     over((projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8") == "",
          "navrh po odeslání: nic znovu")
+
+# ZA Opava: odkazy s xid, složka podle signatury, roky z názvu knihy
+XID_A = "29e3f91ac933f2f4:-2641c770:149084a24a7:-7f65"
+XID_B = "29e3f91ac933f2f4:-6467383a:14a3e495562:-7f90"
+r1 = z.id_z_odkazu(f"https://digi.archives.cz/da/permalink?xid={XID_A}")
+r2 = z.id_z_odkazu(f"https://digi.archives.cz/da/permalink/{XID_B}/12345")
+r3 = z.id_z_odkazu(f"https://digi.archives.cz/da/entityDetail/{XID_A}?actualDetailTab=attachmentsImg")
+over(r1 and r1[:2] == ("zaopava", XID_A) and r2 and r2[:2] == ("zaopava", XID_B) and r3 and r3[1] == XID_A
+     and r1[2] is None and r1[3] == f"https://digi.archives.cz/da/permalink?xid={XID_A}",
+     "odkaz ZA Opava s xid: id je celé xid, složku id neurčuje")
+over(z.id_z_odkazu("https://digi.archives.cz/da/permalink?xid=be876c18-f13c-102f-8255-0050568c0263")[2] == "be876c18",
+     "odkaz ZA Opava s UUID: složka z id")
+over(z.slozka_z_nazvu("Valašské Meziříčí (fara), N, I-N Krhová 1886–1912, sign. VM I 59, inv. č. 11982") == "vm-i-59"
+     and z.slozka_z_nazvu("Rychaltice (fara), N, O, Z 1845–1870, sign. P XI 1 O 3 – opisy pro konzistoř") == "p-xi-1-o-3"
+     and z.slozka_z_nazvu("Lužná O 1864–1949 s indexem (VK VII 19, inv. č. 18344)") == "vk-vii-19"
+     and z.slozka_z_nazvu("Holice N 1880–1900") is None, "složka z názvu knihy: signatura")
+over(z.roky_knihy("N Nové Veselí 1747–1784, kniha č. 15951") == "1747–1784"
+     and z.roky_knihy("Prace, kn. 1598, N 1852–1914 (s indexem)") == "1852–1914"
+     and z.roky_knihy("O Brno-Husovice 1919–1928, kniha č. 17485; rejstřík O 1911–1949") == "1919–1928"
+     and z.roky_knihy("sign. VM I 59, inv. č. 1998, N 1886") == "1886"
+     and z.roky_knihy("Holice, sign. X 1", {"N": "1700–1710", "O": "1705"}) == "1700–1710"
+     and z.roky_knihy("Holice") == "", "roky knihy z názvu: bez signatury, inventárního čísla a čísla knihy")
+
+# datum čtení z historie gitu: hlavičky hunků diffu nejsou datum
+def git(slozka, *a, datum=None):
+    env = {**os.environ, "GIT_AUTHOR_DATE": f"{datum}T12:00:00", "GIT_COMMITTER_DATE": f"{datum}T12:00:00"} if datum else None
+    return subprocess.run(["git", "-C", str(slozka), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                          capture_output=True, text=True, encoding="utf-8", env=env)
+
+
+def zaznam(klic, svazek="op", snimek=3):
+    return {"klic": klic, "svazek": svazek, "snimek": snimek, "druh": "N", "datum": "1. 2. 1790"}
+
+
+if shutil.which("git"):
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        projekt, klon = tmp / "rodokmen", tmp / "index"
+        (projekt / "data").mkdir(parents=True)
+        zaznamy = projekt / "data" / "zaznamy.json"
+        git(projekt, "init", "-q")
+        zapis = [zaznam(f"k{i}") for i in range(1, 13)]
+        for n, den in ((4, "2026-01-05"), (8, "2026-02-06"), (12, "2026-03-07")):
+            zaznamy.write_text(json.dumps(zapis[:n], indent=1), encoding="utf-8")
+            git(projekt, "add", "-A")
+            git(projekt, "commit", "-q", "-m", f"zapisy do {n}", datum=den)
+        kdy = z.data_cteni(projekt)
+        over(kdy.get("k1") == "2026-01-05" and kdy.get("k5") == "2026-02-06" and kdy.get("k12") == "2026-03-07"
+             and len(kdy) == 12 and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) for v in kdy.values()),
+             "data_cteni: datum commitu, ne hlavička hunku (@@ -1 +1,12 @@)")
+        (projekt / "data" / "svazky.json").write_text(json.dumps({"op": {
+            "svazek": "Valašské Meziříčí (fara), N, I-N Krhová 1886–1912, sign. VM I 59, inv. č. 11982, kniha č. 15951",
+            "url": f"https://digi.archives.cz/da/permalink/{XID_A}/987"}}), encoding="utf-8")
+        (projekt / "data" / "prepisy.json").write_text(
+            json.dumps({f"k{i}": {"orig": f"[Datum] 1. 2. 1790\n[Dítě] Jan{i}"} for i in range(1, 13)}), encoding="utf-8")
+        (klon / "tools").mkdir(parents=True)
+        (klon / "tools" / "kontrola.py").write_text("", encoding="utf-8")
+
+        def spust2(*a):
+            return subprocess.run([sys.executable, "-I", str(SKILLY / "do-indexu" / "z_rodokmenu.py"), *map(str, a)],
+                                  capture_output=True, text=True, encoding="utf-8")
+
+        r = spust2("navrh", projekt, "--jmeno", "Jan Novák", "--model", "claude-opus-5-5/high", "--index", klon)
+        zapisy = [json.loads(x) for x in (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8").splitlines()]
+        over(r.returncode == 0 and len(zapisy) == 12 and "@@" not in json.dumps(zapisy)
+             and zapisy[0]["cetl"] == "Jan Novák + claude-opus-5-5/high 2026-01-05"
+             and zapisy[11]["cetl"] == "Jan Novák + claude-opus-5-5/high 2026-03-07", "navrh: cetl s datem čtení z gitu")
+        over(all(d["archiv"] == "zaopava" and d["kniha"] == "vm-i-59" and d["snimek"] == "3" for d in zapisy),
+             "navrh: kniha ZA Opava s xid bez knihy v indexu, složka podle signatury")
+        for d in zapisy:
+            d.update(osoby="dítě: Jan", jistota="vysoká")
+        (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").write_text(
+            "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in zapisy), encoding="utf-8")
+        r = spust2("zapis", projekt, "--index", klon)
+        ky = klon / "knihy" / "zaopava" / "vm-i-59" / "kniha.yaml"
+        over(r.returncode == 0 and ky.exists() and 'roky: "1886–1912"' in ky.read_text(encoding="utf-8")
+             and f"permalink?xid={XID_A}" in ky.read_text(encoding="utf-8"), "zapis: kniha.yaml s roky z názvu, ne z čísel v něm")
+
+        # kniha už v indexu pod složkou podle signatury, url v jiném tvaru: najde se podle url
+        (klon / "knihy" / "zaopava" / "vm-i-59").rename(klon / "knihy" / "zaopava" / "jina-slozka")
+        (klon / "knihy" / "zaopava" / "jina-slozka" / "kniha.yaml").write_text(
+            f'archiv: "zaopava"\nkniha: "jina-slozka"\nurl: "https://digi.archives.cz/da/permalink?xid={XID_A}"\n', encoding="utf-8")
+        shutil.rmtree(projekt / "pracovni")
+        spust2("navrh", projekt, "--model", "claude-opus-5-5/high", "--index", klon)
+        zapisy = [json.loads(x) for x in (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8").splitlines()]
+        over(len(zapisy) == 12 and all(d["kniha"] == "jina-slozka" for d in zapisy),
+             "navrh: kniha s xid už v indexu se najde podle url")
 
 # kontrola přepisu ve formular.py
 def prepis(radky):

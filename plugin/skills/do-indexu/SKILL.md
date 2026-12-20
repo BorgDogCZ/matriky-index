@@ -16,7 +16,8 @@ rodokmen už přečtené zápisy má: `data/zaznamy.json` (kniha, snímek, druh,
 `data/prepisy.json`. Tento skill je převede do formátu indexu.
 
 Skript: `python -I "${CLAUDE_SKILL_DIR}/z_rodokmenu.py" <příkaz> <projekt>`, kde `<projekt>` je složka projektu
-rodokmenu (ta s `data/zaznamy.json`). Stačí Python bez dalších balíků.
+rodokmenu (ta s `data/zaznamy.json`). Skript samotný potřebuje jen Python bez dalších balíků (kontrola indexu
+v kroku 5 PyYAML).
 
 ## Co jde do indexu a co ne
 
@@ -52,7 +53,10 @@ rodokmenu (ta s `data/zaznamy.json`). Stačí Python bez dalších balíků.
      složku si zapamatuj), v klonu `git fetch upstream`, nová větev z `upstream/main`, pak
      `z_rodokmenu.py zapis <projekt> --index <klon>`, v klonu `python tools/kontrola.py --zmeny upstream/main`
      („chyb: 0“; „k posouzení“ u nového čtenáře je v pořádku), commit, push do forku a pull request do
-     pe-pan/matriky-index podle `AGENTS.md` v klonu. Text pull requestu ukaž uživateli předem.
+     pe-pan/matriky-index podle `AGENTS.md` v klonu. Text pull requestu ukaž uživateli předem. `kontrola.py`
+     potřebuje PyYAML; chybí-li v systémovém Pythonu (`ModuleNotFoundError: No module named 'yaml'`), vytvoř venv
+     a nainstaluj ho (`python -m venv .venv`, `.venv/bin/pip install pyyaml`, na Windows `.venv\Scripts\pip`),
+     kontrolu pak spusť jeho Pythonem.
    - **Bez gitu, s účtem GitHub:** `z_rodokmenu.py formular <projekt>` napíše `nove_cteni.txt`; uživatel ho vloží
      do formuláře „Nové čtení“ (odkaz vypíše skript), pole „Kdo a čím četl“ vyplní, jak skript vypíše, a odešle.
    Po odeslání `z_rodokmenu.py hotovo <projekt>`: odeslané se příště nepošlou znovu.
