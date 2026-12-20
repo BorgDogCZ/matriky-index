@@ -375,6 +375,12 @@ def model_bez_id(cetl):
     return JAZYKOVY_MODEL.search(zbytek)
 
 
+def cetl_model(cetl):
+    """Četl zápis jazykový model? Model, který čtení jen ověřil („… ověřil claude-opus-5-5/medium“), se nepočítá."""
+    cteni = re.split(r"\bověřil", cetl)[0]
+    return bool(MODEL_EFFORT.search(cteni) or JAZYKOVY_MODEL.search(cteni))
+
+
 def kontrola_kdo(kde, kdo, h, pole):
     if not kdo.strip():
         h.chyba(kde, f"chybí {pole} (kdo a kdy)")
@@ -534,7 +540,11 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
         if i in pridane:
             kontrola_pridaneho(kde, typ, datum, obec, jistota, h)
             text = r[9] if len(r) > 9 else ""
-            if len(text) > 100 and "|" not in text:
+            # Jen u přidaných řádků: většina zápisů v indexu doslovný text nemá a celý index by touto kontrolou neprošel.
+            if not text.strip() and cetl_model(cetl):
+                h.chyba(kde, "u čtení jazykovým modelem je sloupec text povinný: celý zápis doslovně, konec každého "
+                             "řádku zápisu „|“ (docs/FORMAT.md)")
+            elif len(text) > 100 and "|" not in text:
                 h.varuj(kde, "doslovný text bez konců řádků – konec každého řádku zápisu se značí „|“")
         elif jistota and not jistota.startswith(JISTOTA):
             h.varuj(kde, f"jistota „{jistota}“ nezačíná vysoká/střední/nízká")
