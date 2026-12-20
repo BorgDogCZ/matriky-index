@@ -1,0 +1,25 @@
+archiv: "vca"
+kniha: "730cda15"
+nazev: "Sobotka O 1784–1841, sign. 5236"
+url: "https://aron.vychodoceskearchivy.cz/apu/730cda15-9c14-4730-81bb-848caa50cd39"
+roky: "1784–1841"
+druh: "matrika"
+farnost: "Sobotka"
+obsah: "O; snímek = pořadí snímku v ARON; soubor snimek_NNNN = archivní snímek NNNNN"
+signatura: "5236"
+snimku: 351
+import:
+  prefix: "snimek"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "d24c185c-777b-4f0a-a77c-d41890c2df7e"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný (NONE)"
+  datum: "2026-12-20"
+  export: "normalizovany_export.zip"
+  snimky: "1–351"
+  stranek: 351
+  radku: 53554
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
