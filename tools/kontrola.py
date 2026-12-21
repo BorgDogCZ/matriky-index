@@ -215,8 +215,11 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
             elif not prisne:
                 h.varuj(rel(ky), f"stejnou url má i {', '.join(jinde)}")
         # U MZA je složka id knihy z adresy matrika/detail/<id>, aby se stejná kniha nezaložila dvakrát.
-        if archiv == "mza" and (m := re.search(r"/detail/(\d+)", str(url or ""))) and m[1] != kniha:
-            h.chyba(rel(ky), f"složka knihy MZA má být id z url ({m[1]}), ne „{kniha}“")
+        # Stejné číslo mají i sčítací sady (scitacioperaty/digisada/detail/<id>); matrika s kolidujícím
+        # číslem nese příponu za pomlčkou (10024-matrika).
+        if (archiv == "mza" and (m := re.search(r"/detail/(\d+)", str(url or "")))
+                and kniha != m[1] and not kniha.startswith(m[1] + "-")):
+            h.chyba(rel(ky), f"složka knihy MZA má být id z url ({m[1]}), případně s příponou za pomlčkou, ne „{kniha}“")
         if meta.get("archiv") not in (None, archiv):
             h.chyba(rel(ky), f"archiv „{meta.get('archiv')}“ nesouhlasí se složkou „{archiv}“")
         if meta.get("kniha") not in (None, kniha):
