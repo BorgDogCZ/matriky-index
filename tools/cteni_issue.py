@@ -1171,8 +1171,25 @@ POLE_USEKU = {"roky": re.compile(r"^1\d{3}(–1\d{3})?$"), "typ": re.compile(r"^
 TEXT_USEKU = {"obec": 80, "poznamka": 300}
 
 
+def kniha_z_odkazu(url):
+    """<archiv>/<kniha> knihy z indexu, na kterou vede odkaz na portál archivu, jinak None."""
+    import yaml
+    from z_issue import id_z_odkazu
+    portal = id_z_odkazu(url)
+    if not portal:
+        return None
+    kniha = f"{portal[0]}/{portal[2]}"
+    ky = KNIHY / kniha / "kniha.yaml"
+    if not POLE_PROSBY["kniha"].match(kniha) or not ky.exists():
+        return None
+    meta = yaml.safe_load(ky.read_text(encoding="utf-8")) or {}
+    v_indexu = id_z_odkazu(str(meta.get("url") or ""))
+    return kniha if v_indexu and v_indexu[:2] == portal[:2] else None
+
+
 def zadost_knihy_z_issue(i):
-    """Žádost o přečtení celé knihy pro web (cist.html#knihy-zadosti) z issue od prostředníka, nebo None."""
+    """Žádost o přečtení celé knihy pro web (cist.html#knihy-zadosti) z issue od prostředníka, nebo None. Žádost
+    s odkazem na knihu, která už v indexu je, dostane `kniha` místo `url`."""
     telo = str(i.get("body") or "")
     m = DATA_KNIHY.search(telo)
     if not telo.startswith(ZNACKA_KNIHY) or not m:
@@ -1190,6 +1207,9 @@ def zadost_knihy_z_issue(i):
             z[pole] = v
     if ("kniha" in z) == ("url" in z):
         return None
+    if "url" in z and (kniha := kniha_z_odkazu(z["url"])):
+        z["kniha"] = kniha
+        del z["url"]
     try:
         z["pocet"] = max(1, min(int(d.get("pocet") or 1), 100000))
     except (TypeError, ValueError):

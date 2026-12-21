@@ -483,6 +483,29 @@ try:
             {"filename": "knihy/vca/ghi/ocr-pero.tsv", "status": "modified", "additions": 9000}])
         over(nove == {KNIHA: "nové strojové čtení `ocr-pp6-x-r1.tsv` (4000 řádků)", "vca/def": "40 nových přečtených zápisů"},
              "nové čtení knihy: nový strojový text nebo aspoň 20 zápisů; zkouška nástroje a úprava čtení ne")
+
+        # žádost z webu o knihu, která v indexu byla až po podání (prázdné `kniha`, vyplněné `url`): kniha se určí z odkazu
+        uuid_v_indexu = "0c5e6f1a-1234-4abc-8def-0123456789ab"
+        (tmp / "knihy" / "vca" / "0c5e6f1a").mkdir(parents=True)
+        (tmp / "knihy" / "vca" / "0c5e6f1a" / "kniha.yaml").write_text(
+            f'archiv: "vca"\nkniha: "0c5e6f1a"\nnazev: "Lhota N"\nurl: "https://aron.vychodoceskearchivy.cz/apu/{uuid_v_indexu}"\n',
+            encoding="utf-8")
+        puvodni_knihy, cteni_issue.KNIHY = cteni_issue.KNIHY, tmp / "knihy"
+        try:
+            def z_url(url, nazev="Lhota N"):
+                return cteni_issue.zadost_knihy_z_issue({"issue": 140, "state": "open", "labels": ["žádost o knihu"],
+                    "body": telo_knihy({"kniha": "", "url": url, "nazev": nazev})})
+            z = z_url(f"https://aron.vychodoceskearchivy.cz/apu/{uuid_v_indexu}")
+            over(z and z.get("kniha") == "vca/0c5e6f1a" and "url" not in z and z["nazev"] == "Lhota N",
+                 "žádost z webu s odkazem na knihu z indexu: kniha se určí z odkazu")
+            z = z_url("https://aron.vychodoceskearchivy.cz/apu/" + uuid_v_indexu.upper())
+            over(z and z.get("kniha") == "vca/0c5e6f1a", "odkaz s velkými písmeny se určí stejně")
+            z = z_url("https://aron.vychodoceskearchivy.cz/apu/11111111-1234-4abc-8def-0123456789ab")
+            over(z and "kniha" not in z and z["url"].endswith("11111111-1234-4abc-8def-0123456789ab"),
+                 "odkaz na knihu, která v indexu není, zůstane odkazem")
+            over(cteni_issue.kniha_z_odkazu("https://example.org/neco") is None, "odkaz mimo známé portály nedá knihu")
+        finally:
+            cteni_issue.KNIHY = puvodni_knihy
     else:
         print("node chybí: zkouška zápisu z webu a prosby přeskočena")
 finally:
