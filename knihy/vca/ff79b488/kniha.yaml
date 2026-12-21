@@ -1,0 +1,24 @@
+archiv: "vca"
+kniha: "ff79b488"
+nazev: "Všeň O 1715–1841, sign. 5291"
+url: "https://aron.vychodoceskearchivy.cz/apu/ff79b488-bdde-4afa-971c-6f0831de8852"
+roky: "1715–1841"
+druh: "matrika"
+farnost: "Všeň"
+obsah: "O; snímek = pořadí snímku v ARON"
+signatura: "5291"
+import:
+  prefix: ""
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "987b93b3-7bef-47e0-af45-f4c07ec68d91"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný (NONE)"
+  datum: "2026-12-21"
+  export: "vsen-o-5291.pagexml.zip"
+  snimky: "1–232"
+  stranek: 232
+  radku: 37771
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
