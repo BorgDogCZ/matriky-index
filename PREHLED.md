@@ -2,9 +2,9 @@
 
 Stav k 21. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4163 knih** (matrika 4014, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4259 knih** (matrika 4110, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 708 stran** převedených strojově (PERO OCR), **6 090 260 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **163 691 zápisů přečtených očima**: narození 67919, sňatky 28356, úmrtí 59177, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
+- **164 142 zápisů přečtených očima**: narození 68084, sňatky 28490, úmrtí 59329, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1900,7 +1900,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (444)
+## SOA Praha – eBadatelna (477)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1911,6 +1911,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Tachlovice 04 – NOZ 1719–1754](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10214) | matrika | 1719–1754 |  |  | 1 (N 1) |
 | [Tachlovice 27 (Vysoký Újezd, okr. Beroun: N 1818–1856, O 1819–1891, Z 1818–1880)](https://ebadatelna.soapraha.cz/d/10237/) | matrika | 1818–1891 |  |  | 6 (N 1 O 1 Z 4) |
 | [Tachlovice 28 (Vysoký Újezd, okr. Beroun: N 1857–1882)](https://ebadatelna.soapraha.cz/d/10238/) | matrika | 1857–1882 |  |  | 1 (N 1) |
+| [Těchnice 03 – N 1838–1855](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10259) | matrika | 1838–1855 |  |  | 1 (N 1) |
+| [Těchnice 05 – O 1785–1843 (matrika „I“ rejstříku Těchnice 12; řazeno po obcích, pag. ≈ sn. + 2: Chlum pag. 16 = sn. 19, Solenice pag. 34–35 = sn. 36–37)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10261) | matrika | 1785–1843 |  |  | 1 (O 1) |
 | [Nové Strašecí 04 (I.), fara Nové Strašecí: N 1745–1784 s rejstříkem (id 10263)](https://ebadatelna.soapraha.cz/d/10263/) | matrika |  |  |  | 2 (N 2) |
 | [Nové Strašecí 07 (IV.), město Nové Strašecí: N 1784–1811, O 1784–1830, Z 1784–1817, s rejstříky (id 10266)](https://ebadatelna.soapraha.cz/d/10266/) | matrika |  |  |  | 1 (O 1) |
 | [Nové Strašecí 16, N Pecínov 1841–1854 s rejstříkem (id 10275)](https://ebadatelna.soapraha.cz/d/10275/) | matrika |  |  |  | 1 (N 1) |
@@ -1925,6 +1927,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Ovčáry 11, O 1784–1867, oddíl Býchory](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10798) | matrika | 1784–1867 |  |  | 1 (O 1) |
 | [Ovčáry 23 – Z 1852–1922](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10810) | matrika | 1852–1922 |  |  | 5 (Z 5) |
 | [Panoší Újezd 02 (10813, bez rejstříku)](https://ebadatelna.soapraha.cz/d/10813/) | matrika |  |  |  | 3 (N 1 O 1 Z 1) |
+| [Třebsko 01 – N 1660–1715](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10877) | matrika | 1660–1715 |  |  | 2 (N 2) |
+| [Třebsko 02 – O 1661–1715, Z 1690–1715](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10878) | matrika | 1661–1715 |  |  | 1 (O 1) |
+| [Třebsko 03 – N O Z 1715–1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10879) | matrika | 1715–1784 |  |  | 11 (N 3 O 2 Z 6) |
+| [Třebsko 04 – N 1785–1816](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10880) | matrika | 1785–1816 |  |  | 1 (N 1) |
+| [Třebsko 10 – Z 1785–1815](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10886) | matrika | 1785–1815 |  |  | 1 (Z 1) |
+| [Třebsko 11 – Z 1816–1851](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10887) | matrika | 1816–1851 |  |  | 2 (Z 2) |
 | [Panoší Újezd 03 (Panoší Újezd, Malinová, Příčina, Lubná, Pavlíkov, Skryje aj.: N 1741–1760, Z 1748–1760)](https://ebadatelna.soapraha.cz/d/10926/) | matrika | 1741–1760 |  |  | 2 (N 2) |
 | [Panoší Újezd 08 (Malinová: N 1785–1857)](https://ebadatelna.soapraha.cz/d/10931/) | matrika | 1785–1857 |  |  | 1 (N 1) |
 | [Panoší Újezd 21 (Malinová: Z 1784–1860)](https://ebadatelna.soapraha.cz/d/10944/) | matrika | 1784–1860 |  |  | 2 (Z 2) |
@@ -2025,19 +2033,27 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Úmyslovice 05, O 1785–1858 (římskokatolická fara Úmyslovice)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13273) | matrika | 1785–1858 |  |  | 2 (O 2) |
 | [Veleliby 01, N 1798–1864](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13539) | matrika | 1798–1864 |  |  | 2 (N 2) |
 | [Veleliby 03, O 1799–1860](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13541) | matrika | 1799–1860 |  |  | 1 (O 1) |
+| [Višňová 03 – N 1807–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13635) | matrika | 1807–1821 |  |  | 1 (N 1) |
+| [Višňová 06 – N 1834–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13638) | matrika | 1834–1846 |  |  | 1 (N 1) |
+| [Višňová 10 – O 1826–1850](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13642) | matrika | 1826–1850 |  |  | 1 (O 1) |
+| [Višňová 11 – O 1851–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13643) | matrika | 1851–1863 |  |  | 1 (O 1) |
+| [Višňová 19 – N 1859–1892](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13651) | matrika | 1859–1892 |  |  | 1 (N 1) |
 | [Veleliby 07, N 1845–1883](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13707) | matrika | 1845–1883 |  |  | 1 (N 1) |
 | [Vlašim 18, Z 1759–1823](https://ebadatelna.soapraha.cz/d/13749/) | matrika | 1759–1823 |  |  | 10 (J 2 Z 8) |
 | [Poděbrady okresní úřad 05, O 1925–1929 (civilní matrika)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13791) | matrika | 1925–1929 |  |  | 1 (O 1) |
 | [Ovčáry 25 – N 1868–1909](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13812) | matrika | 1868–1909 |  |  | 2 (N 2) |
 | [Čestlice 17, kniha narozených 1871–1907 a oddaných 1869–1907 (Petrovice a Dolní Křeslice; rejstříky N a O)](https://ebadatelna.soapraha.cz/d/13841/) | matrika | 1869–1907 |  |  | 3 (N 1 O 2) |
+| [Dolní Hbity 19 – Z 1896–1934](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14098) | matrika | 1896–1934 |  |  | 1 (Z 1) |
 | [Hořovice-oú 04, O 1923–1929 (civilní sňatky Okresního úřadu)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14178) | matrika |  |  |  | 1 (O 1) |
 | [Chotusice 39, O 1892–1935](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14183) | matrika |  |  |  | 1 (O 1) |
 | [Semtěš-ev 14 – O 1921–1941 (evangelický sbor Semtěš, svazek VII)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14189) | matrika | 1921–1941 |  |  | 1 (O 1) |
 | [Lysá nad Labem 52, Z 1860–1932, Zi 1860–1932](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14382) | matrika |  |  |  | 1 (Z 1) |
 | [Zdice 21, N 1905–1915 (s rejstříkem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14462) | matrika |  |  |  | 1 (N 1) |
+| [Kamýk nad Vltavou 26 – Z 1872–1930](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14585) | matrika | 1872–1930 |  |  | 1 (Z 1) |
 | [Semtěš-ev 16 – N 1793–1810 (evangelický sbor Semtěš, řazeno po obcích)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14696) | matrika | 1793–1810 |  |  | 1 (N 1) |
 | [Semtěš-ev 21 – rejstřík N 1878–1950, O 1859–1881, Z 1877–1950 (evangelický sbor Semtěš)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14701) | matrika | 1859–1950 |  |  | 2 (Z 2) |
 | [Borek 20 (O 1869–1945)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14711) | matrika | 1869–1945 |  |  | 1 (O 1) |
+| [Višňová 25 – N 1893–1922](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14723) | matrika | 1893–1922 |  |  | 1 (N 1) |
 | [Mladá Boleslav okresní úřad 12, O 1940–1948 (civilní matrika)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14844) | matrika | 1940–1948 |  |  | 1 (O 1) |
 | [Bělá pod Bezdězem 33 – O 1937–1949 (římskokatolická farnost Bělá pod Bezdězem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14861) | matrika | 1937–1949 |  |  | 1 (O 1) |
 | [Dobrovice 54, O 1921–1949](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/14908) | matrika | 1921–1949 |  |  | 1 (O 1) |
@@ -2087,6 +2103,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Beroun 09 (kaple Hudlice, N/O/Z 1771–1784)](https://ebadatelna.soapraha.cz/d/3911/) | matrika |  |  |  | 1 (Z 1) |
 | [Beroun 18 (O 1758–1784)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3919) | matrika | 1758–1784 |  |  | 2 (O 2) |
 | [Beroun 17 (O 1734–1757)](https://ebadatelna.soapraha.cz/d/3921/) | matrika |  |  |  | 1 (O 1) |
+| [Bohutín 02 – N 1832–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3992) | matrika | 1832–1846 |  |  | 1 (N 1) |
 | [Bohdaneč 03, N 1807–1832](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4011) | matrika | 1807–1832 |  |  | 10 (N 10) |
 | [Bohdaneč 07, O 1807–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4015) | matrika | 1807–1863 |  |  | 3 (O 3) |
 | [Bohdaneč 13, Z 1807–1889 (C III)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4021) | matrika | 1807–1889 |  |  | 3 (Z 3) |
@@ -2105,9 +2122,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Březina 08, N 1860–1880](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4224) | matrika | 1860–1880 |  |  | 3 (N 3) |
 | [Březina 9, O 1848–1899](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4225) | matrika | 1848–1899 |  |  | 1 (O 1) |
 | [Boseň 14, Oi 1845–1871](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4254) | matrika | 1845–1871 |  |  | 1 (O 1) |
+| [Březové Hory 06 – O 1898–1916](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4271) | matrika | 1898–1916 |  |  | 1 (O 1) |
 | [Březnice 27 (N 1861–1902)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4273) | matrika | 1861–1902 |  |  | 1 (N 1) |
 | [Bubovice 01 (N 1639–1686, O 1658–1687, Z 1676–1688)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4328) | matrika | 1639–1688 |  |  | 1 (N 1) |
 | [Bubovice 02 (N 1689–1725, O 1688–1722, Z 1688–1721)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4329) | matrika | 1688–1725 |  |  | 1 (O 1) |
+| [Bubovice 05 – N 1757–1783](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4332) | matrika | 1757–1783 |  |  | 1 (N 1) |
+| [Bubovice 12 – N 1788–1856](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4404) | matrika | 1788–1856 |  |  | 1 (N 1) |
+| [Bubovice 15 – O 1788–1873](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4407) | matrika | 1788–1873 |  |  | 2 (O 2) |
 | [Bykáň 35 – N 1784–1883](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4478) | matrika | 1784–1883 |  |  | 8 (N 8) |
 | [Bykáň 47 – O 1784–1898](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4490) | matrika | 1784–1898 |  |  | 1 (O 1) |
 | [Bykáň 61 – Z 1784–1898](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4504) | matrika | 1784–1898 |  |  | 5 (Z 5) |
@@ -2148,6 +2169,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Dobrovice 46, O 1906–1931](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4992) | matrika | 1906–1931 |  |  | 1 (O 1) |
 | [Dobřichovice 02 – N 1704–1765](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5037) | matrika | 1704–1765 |  |  | 1 (N 1) |
 | [Dobřichovice 05 – Lety N/O/Z 1770–1799](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5040) | matrika | 1770–1799 |  |  | 1 (O 1) |
+| [Dolní Hbity 01 – N 1783–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5123) | matrika | 1783–1821 |  |  | 1 (N 1) |
+| [Dolní Hbity 03 – N 1827–1843](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5125) | matrika | 1827–1843 |  |  | 1 (N 1) |
+| [Dolní Hbity 05 – O 1783–1839 (řazeno po obcích; Jelence sn. 26–34 a 78–79, Luhy sn. 56–68 a 92–93, Smolotely sn. 95–115)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5127) | matrika | 1783–1839 |  |  | 1 (O 1) |
+| [Dolní Hbity 16 – O 1871–1918](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5138) | matrika | 1871–1918 |  |  | 1 (O 1) |
 | [Dolní Jirčany 05, kniha narozených asi 1785–1807 po vsích](https://ebadatelna.soapraha.cz/d/5143/) | matrika | 1785–1807 |  |  | 1 (N 1) |
 | [Dolní Jirčany 06 (kniha III), kniha narozených 1807–1826 (Dolní a Horní Jirčany, Jesenice, Psáry, Štědřík)](https://ebadatelna.soapraha.cz/d/5144/) | matrika | 1807–1826 |  |  | 2 (N 2) |
 | [Dolní Jirčany 10 (kniha V), kniha narozených 1840–1860 s rejstříkem (Dolní a Horní Jirčany, Jesenice, Psáry, Štědřík)](https://ebadatelna.soapraha.cz/d/5148/) | matrika | 1840–1860 |  |  | 1 (N 1) |
@@ -2172,6 +2197,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Chotusice 10, N 1865–1879](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5980) | matrika |  |  |  | 2 (N 2) |
 | [Chotusice 17, O 1837–1891](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5987) | matrika |  |  |  | 1 (O 1) |
 | [Chraštice 05 – N 1827–1864](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6024) | matrika | 1827–1864 |  |  | 4 (N 4) |
+| [Chraštice 07 – O 1819–1847](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6026) | matrika | 1819–1847 |  |  | 1 (O 1) |
+| [Chraštice 18 – N 1865–1886 (Kozárovice, Mýšlovice, Na Čmíně, Řeteč, Sedlečko)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6037) | matrika | 1865–1886 |  |  | 1 (N 1) |
+| [Chraštice 21 – O 1875–1923](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6040) | matrika | 1875–1923 |  |  | 1 (O 1) |
 | [Kaňk 03, N 1784–1877, Dolany, Kaňk, Libenice, Grunta, Hořany](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6121) | matrika | 1784–1877 |  |  | 1 (N 1) |
 | [Jirny 08, N 1836–1869](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6181) | matrika |  |  |  | 2 (N 2) |
 | [Jirny 16, O 1810–1830](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6189) | matrika |  |  |  | 1 (O 1) |
@@ -2182,6 +2210,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kácov 08, N 1784–1812](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6217) | matrika | 1784–1812 |  |  | 1 (N 1) |
 | [Kácov 12, Z 1763–1784, O 1763–1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6221) | matrika | 1763–1784 |  |  | 5 (Z 5) |
 | [Kácov 16, Z 1784–1816](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6225) | matrika | 1784–1816 |  |  | 1 (Z 1) |
+| [Kamýk nad Vltavou 06 – N 1797–1831 (rejstřík na konci, sn. 241 E, 242 F, 246 H …; pag. 255 = sn. 127)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6274) | matrika | 1797–1831 |  |  | 2 (N 2) |
+| [Kamýk nad Vltavou 07 – N 1832–1860](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6275) | matrika | 1832–1860 |  |  | 1 (N 1) |
+| [Kamýk nad Vltavou 24 – N 1861–1891](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6292) | matrika | 1861–1891 |  |  | 1 (N 1) |
 | [Kladno 11, N 1854–1859](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6377) | matrika |  |  |  | 1 (N 1) |
 | [Klučenice 05, N 1818–1840](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6506) | matrika |  |  |  | 2 (N 2) |
 | [Kněževes 02, narození 1735–1809](https://ebadatelna.soapraha.cz/d/6567/) | matrika |  |  |  | 5 (J 1 N 4) |
@@ -2231,6 +2262,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Lysá nad Labem 21, O 1811–1835](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8251) | matrika |  |  |  | 1 (O 1) |
 | [Lysá nad Labem 22, O 1835–1875, Oi 1835–1875](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8252) | matrika |  |  |  | 1 (O 1) |
 | [Lysá nad Labem 27, Z 1844–1859](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8257) | matrika |  |  |  | 2 (Z 2) |
+| [Maková 01 – N 1856–1874 (Smolotely, Dalskabáty)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8290) | matrika | 1856–1874 |  |  | 1 (N 1) |
+| [Maková 02 – O 1856–1889](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8291) | matrika | 1856–1889 |  |  | 1 (O 1) |
 | [Maršovice 06, kniha narozených asi 1825–1842 (fara Maršovice, po vsích)](https://ebadatelna.soapraha.cz/d/8349/) | matrika | 1825–1842 |  |  | 2 (N 2) |
 | [Maršovice 07, kniha narozených 1842–1856 (fara Maršovice)](https://ebadatelna.soapraha.cz/d/8350/) | matrika | 1842–1856 |  |  | 2 (N 2) |
 | [Maršovice 10, kniha oddaných asi 1816–1866 (fara Maršovice, po vsích)](https://ebadatelna.soapraha.cz/d/8353/) | matrika | 1816–1866 |  |  | 2 (O 2) |
@@ -2790,7 +2823,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Deštná 14A (O 1924–1949)](https://digi.ceskearchivy.cz/9702) | matrika | 1924–1949 |  |  | 1 (O 1) |
 | [Horní Slatina 10A, zemřelí 1865–1934](https://digi.ceskearchivy.cz/9968) | matrika | 1865–1934 |  |  | 1 (Z 1) |
 
-## Archiv hlavního města Prahy (103)
+## Archiv hlavního města Prahy (104)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2805,6 +2838,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [BŘV N15 1891–1898 – narození, Břevnov, kostel sv. Markéty (farní číslování tom XII)](https://katalog.ahmp.cz/pragapublica/permalink?xid=1D2ABCA3C9AC4EC68BF81AC722843769) | matrika | 1891–1898 |  |  | 2 (N 2) |
 | [Michle (MCH) O36, kniha oddaných 1877–1887 (fara Michle)](https://katalog.ahmp.cz/pragapublica/permalink?xid=1D644199D59247D18F7F7A7CDF340602) | matrika |  |  |  | 1 (O 1) |
 | [BŘV N19 1911–1917 – narození, Břevnov, kostel sv. Markéty](https://katalog.ahmp.cz/pragapublica/permalink?xid=1d98c46cd3fd4debaa3d92a27f61cef5) | matrika | 1911–1917 |  |  | 1 (N 1) |
+| [TRP O7 – oddaní 1896–1901](https://katalog.ahmp.cz/pragapublica/permalink?xid=1f1a863f451f4d62890d7a0d83926838) | matrika | 1896–1901 |  |  | 1 (O 1) |
 | [Kunratice (KUN) N2 O2 Z2, 1747–1789 (fara Kunratice; obec Libuš)](https://katalog.ahmp.cz/pragapublica/permalink?xid=2337B822AC4742FBB7F59B4402038B5A&scan=1) | matrika |  |  |  | 1 (O 1) |
 | [UH N7O7Z7, Uhříněves – Všech svatých, N+O+Z 1762–1774 (oddaní fol. 116–124 = sn. 124–132)](https://katalog.ahmp.cz/pragapublica/permalink?xid=28CD6F8C32C44E4CA5698947482E99D9&scan=1) | matrika |  |  |  | 1 (O 1) |
 | [Sbírka matrik, JAK O6 (sv. Jakub, oddaní 1835–1850)](https://katalog.ahmp.cz/pragapublica/permalink?xid=2a5e986167d44431a9b040f902e14dad) | matrika | 1835–1850 |  |  | 1 (O 1) |
@@ -2898,7 +2932,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (695)
+## Moravský zemský archiv – Acta Publica (757)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2931,6 +2965,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žďár nad Sázavou O 1867–1894, kniha 16603, Acta Publica id 1034](https://www.mza.cz/actapublica/matrika/detail/1034) | matrika | 1867–1894 |  |  | 1 (O 1) |
 | [E 67, matrika 17174, oddaní 1932–1936, svazek XV](https://www.mza.cz/actapublica/matrika/detail/10355) | matrika | 1717–1936 |  |  | 1 (O 1) |
 | [Z Nové Město na Moravě, evangelický sbor helvetského vyznání 1858–1924, kniha č. 16720](https://www.mza.cz/actapublica/matrika/detail/1038) | matrika | 1858–1924 |  |  | 2 (Z 2) |
+| [N Dolní Bojanovice 1783–1817, opis (kniha „opis12“, ročně výpisy D. Bojanovice + Josefov; bez rejstříku)](https://www.mza.cz/actapublica/matrika/detail/10380) | matrika | 1783–1817 |  |  | 3 (N 3) |
 | [Opis N Nětčice (MZA kniha id 10396, „Consignatio Baptizatorum ex Pago Nětčice“)](https://www.mza.cz/actapublica/matrika/detail/10396) | matrika |  |  |  | 1 (N 1) |
 | [Opis matrik Nivnice 1688–1715 (opis33)](https://www.mza.cz/actapublica/matrika/detail/10400) | matrika | 1688–1715 |  |  | 4 (N 4) |
 | [Nová Říše, opis34, roční výpisy narozených, oddaných a zemřelých 1778–1799](https://www.mza.cz/actapublica/matrika/detail/10401) | matrika | 1778–1799 |  |  | 1 (O 1) |
@@ -2943,12 +2978,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika, MZA Acta Publica detail 10640 (vybrané přečtené zápisy)](https://www.mza.cz/actapublica/matrika/detail/10640) | matrika | 1899–1905 |  |  | 3 (N 3) |
 | [N Holešov 1902–1913, kniha č. 7544 (s rejstříkem na sn. 1–23)](https://www.mza.cz/actapublica/matrika/detail/10676) | matrika | 1902–1913 |  |  | 3 (N 3) |
 | [N Tečovice 1885–1914, kniha 4130 (fara Malenovice)](https://www.mza.cz/actapublica/matrika/detail/10698) | matrika | 1885–1914 |  |  | 1 (N 1) |
+| [O Dolní Bojanovice 1914–1939, kniha č. 5236](https://www.mza.cz/actapublica/matrika/detail/10759) | matrika | 1914–1939 |  |  | 1 (O 1) |
+| [Z Dolní Bojanovice 1850–1939, kniha č. 5243](https://www.mza.cz/actapublica/matrika/detail/10775) | matrika | 1850–1939 |  |  | 8 (Z 8) |
 | [O Nové Veselí 1875–1936, kniha č. 15959 (řazeno po obcích; Nové Veselí díl VI)](https://www.mza.cz/actapublica/matrika/detail/10780) | matrika | 1875–1936 |  |  | 1 (O 1) |
 | [N 1893 - 1914, kniha č. 4217, sv. V, původce Halenkovice](https://www.mza.cz/actapublica/matrika/detail/10816) | matrika |  |  |  | 1 (N 1) |
 | [Slavičín, kniha č. 4630 – Z 1878–1937 (Slavičín, Mladotice)](https://www.mza.cz/actapublica/matrika/detail/10822) | matrika | 1878–1937 |  |  | 1 (Z 1) |
 | [Z Milonice 1899–1939, sign. 12843](https://www.mza.cz/actapublica/matrika/detail/10827) | matrika | 1899–1939 |  |  | 2 (Z 2) |
 | [Břeclav (Stará Břeclav) N 1890–1912, kniha č. 2433](https://www.mza.cz/actapublica/matrika/detail/10861) | matrika | 1890–1912 |  |  | 2 (N 2) |
 | [Matriky, kniha č. 582 (fara Lomnice), 1905-1915](https://www.mza.cz/actapublica/matrika/detail/11008) | matrika |  |  |  | 2 (N 2) |
+| [Z Mikulčice 1853–1939, kniha č. 5625](https://www.mza.cz/actapublica/matrika/detail/11083) | matrika | 1853–1939 |  |  | 1 (Z 1) |
 | [E 67, kniha 13143, oddaní 1861–1942](https://www.mza.cz/actapublica/matrika/detail/11115) | matrika | 1314–1942 |  |  | 1 (O 1) |
 | [Velké Meziříčí, kniha 16472, oddaní 1914–1942](https://www.mza.cz/actapublica/matrika/detail/11152) | matrika | 1647–1942 |  |  | 1 (O 1) |
 | [Dyjákovice (fara), N, O, Z 1697–1722, kniha č. 13536 (Acta Publica id 1122)](https://www.mza.cz/actapublica/matrika/detail/1122) | matrika | 1697–1722 |  |  | 1 (N 1) |
@@ -2970,6 +3008,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [E 67, matrika 4338, oddaní 1908–1945 (s indexem), Luhačovice](https://www.mza.cz/actapublica/matrika/detail/11920) | matrika | 1908–1945 |  |  | 1 (O 1) |
 | [Z Kroměříž – Církev československá 1939–1946, sign. 8697](https://www.mza.cz/actapublica/matrika/detail/11953) | matrika | 1939–1946 |  |  | 1 (Z 1) |
 | [O 1902 - 1946, kniha č. 5659, sv. III, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/11981) | matrika |  |  |  | 2 (O 2) |
+| [Z Hovorany 1922–1946, kniha č. 6171](https://www.mza.cz/actapublica/matrika/detail/11986) | matrika | 1922–1946 |  |  | 1 (Z 1) |
 | [O Nivnice 1926–1945, kniha č. 11753](https://www.mza.cz/actapublica/matrika/detail/11994) | matrika | 1926–1945 |  |  | 3 (O 3) |
 | [Letovice, kniha č. 493 – O 1873–1931 (vesnice fary, oddíly po obcích)](https://www.mza.cz/actapublica/matrika/detail/12) | matrika | 1873–1931 |  |  | 1 (O 1) |
 | [N Nedvědice 1891–1922, kniha č. 15829](https://www.mza.cz/actapublica/matrika/detail/12019) | matrika | 1582–1922 |  |  | 1 (N 1) |
@@ -2981,11 +3020,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bítov O 1874–1949, kniha 13407, Acta Publica id 12350 (část Vysočany 1878–1900 = sn. 54–67)](https://www.mza.cz/actapublica/matrika/detail/12350) | matrika |  |  |  | 2 (O 2) |
 | [N/O/Z fara Dědice 1671–1718 (MZA kniha id 1237, sv. č. 12470)](https://www.mza.cz/actapublica/matrika/detail/1237) | matrika |  |  |  | 2 (N 2) |
 | [N fara Dědice (MZA kniha id 1239, sv. č. 12471)](https://www.mza.cz/actapublica/matrika/detail/1239) | matrika |  |  |  | 2 (N 2) |
+| [Z Mutěnice 1918–1949, kniha č. 5700](https://www.mza.cz/actapublica/matrika/detail/12438) | matrika | 1918–1949 |  |  | 4 (Z 4) |
 | [N 1784–1808 (?), původce Dědice / Lhota u Vyškova (MZA kniha id 1245)](https://www.mza.cz/actapublica/matrika/detail/1245) | matrika |  |  |  | 1 (N 1) |
+| [Z Dolní Bojanovice 1940–1949, kniha č. 5244](https://www.mza.cz/actapublica/matrika/detail/12453) | matrika | 1940–1949 |  |  | 1 (Z 1) |
+| [O Dolní Bojanovice 1940–1949, kniha č. 5237](https://www.mza.cz/actapublica/matrika/detail/12454) | matrika | 1940–1949 |  |  | 1 (O 1) |
 | [E 67, kniha 13156, zemřelí Hodějice (tomus III/VII)](https://www.mza.cz/actapublica/matrika/detail/12648) | matrika | 1898–1904 |  |  | 3 (Z 3) |
 | [O Dědice 1810–1839, kniha č. 12488](https://www.mza.cz/actapublica/matrika/detail/1265) | matrika | 1810–1839 |  |  | 1 (O 1) |
 | [N Nové Město na Moravě 1900–1923, kniha č. 15926 (po obcích; Petrovice snímky 157–192)](https://www.mza.cz/actapublica/matrika/detail/12652) | matrika | 1900–1923 |  |  | 1 (N 1) |
 | [E 67, kniha 6303, zemřelí 1900–1949](https://www.mza.cz/actapublica/matrika/detail/12773) | matrika | 1900–1949 |  |  | 3 (Z 3) |
+| [Z Hovorany 1920–1949, kniha č. 5353](https://www.mza.cz/actapublica/matrika/detail/12779) | matrika | 1920–1949 |  |  | 1 (Z 1) |
 | [Novosedly (fara), Z Novosedly 1897–1949, kniha č. 3112, tomus V, německy (Acta Publica id 12789)](https://www.mza.cz/actapublica/matrika/detail/12789) | matrika | 1897–1949 |  |  | 6 (Z 6) |
 | [O Otrokovice 1937–1947, kniha 4505, římskokatolická fara Otrokovice (okr. Zlín); rejstřík na konci knihy](https://www.mza.cz/actapublica/matrika/detail/12803) | matrika | 1937–1947 |  |  | 1 (O 1) |
 | [Z Bukovany 1890–1949, kniha č. 5544 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/12877) | matrika | 1890–1949 |  |  | 10 (Z 10) |
@@ -3180,6 +3223,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z Kroměříž – Panny Marie 1911–1930 (Veřejná nemocnice Kroměříž), sign. 8020](https://www.mza.cz/actapublica/matrika/detail/369) | matrika | 1911–1930 |  |  | 1 (Z 1) |
 | [N 1785–1820 Brumov a 9 dalších obcí, ř.-kat. fara Brumov na Vláře, kniha č. 4013](https://www.mza.cz/actapublica/matrika/detail/3807) | matrika | 1785–1820 |  |  | 1 (N 1) |
 | [Dubňany O 1856–1910, kniha č. 5292 (detail/382, 271 sn.)](https://www.mza.cz/actapublica/matrika/detail/382) | matrika | 1856–1910 |  |  | 2 (O 2) |
+| [O Hovorany 1845–1911, kniha č. 5348](https://www.mza.cz/actapublica/matrika/detail/385) | matrika | 1845–1911 |  |  | 6 (O 6) |
+| [Z Hovorany 1850–1919, kniha č. 5352](https://www.mza.cz/actapublica/matrika/detail/386) | matrika | 1850–1919 |  |  | 10 (Z 10) |
 | [O Kvasice 1921–1930, sign. 8069](https://www.mza.cz/actapublica/matrika/detail/390) | matrika | 1921–1930 |  |  | 1 (O 1) |
 | [N Těšnovice 1859–1904, sign. 8421](https://www.mza.cz/actapublica/matrika/detail/392) | matrika | 1859–1904 |  |  | 2 (N 2) |
 | [O Těšnovice 1885–1929 (obce Těšnovice, Trávník, Vrbka aj.), sign. 8440](https://www.mza.cz/actapublica/matrika/detail/393) | matrika | 1885–1929 |  |  | 2 (O 2) |
@@ -3199,6 +3244,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, kniha č. 452 (fara Kunštát), 1833-1913](https://www.mza.cz/actapublica/matrika/detail/43) | matrika |  |  |  | 2 (Z 2) |
 | [Z 1868 - 1923, kniha č. 5665, sv. III, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/430) | matrika |  |  |  | 11 (Z 11) |
 | [N Žlutava 1833–1875 (fara Napajedla), sign. 4441](https://www.mza.cz/actapublica/matrika/detail/4318) | matrika | 1833–1875 |  |  | 1 (N 1) |
+| [Z Mutěnice 1863–1917, kniha č. 5699](https://www.mza.cz/actapublica/matrika/detail/434) | matrika | 1863–1917 |  |  | 6 (Z 6) |
 | [N Střelice 1842–1894, kniha č. 1800 (tom. V)](https://www.mza.cz/actapublica/matrika/detail/4358) | matrika | 1800–1894 |  |  | 2 (N 2) |
 | [O Střelice 1847–1892, tomus IV (?), kniha č. 1804](https://www.mza.cz/actapublica/matrika/detail/4360) | matrika | 1804–1892 |  |  | 3 (O 3) |
 | [Z Střelice 1784–1873, kniha č. 1807](https://www.mza.cz/actapublica/matrika/detail/4361) | matrika | 1784–1873 |  |  | 1 (Z 1) |
@@ -3253,11 +3299,31 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Archlebov 1784–1804, kniha č. 5098 (kód B10002, 49 snímků; tištěný formulář „Geburtsbuch“, stránkováno; sn. 17 = str. 28–29 (1791), sn. 18 = str. 30–31 (1791–IV/1792), sn. 28 = str. 50–51 (1796); sn](https://www.mza.cz/actapublica/matrika/detail/4884) | matrika | 1000–1804 |  |  | 1 (N 1) |
 | [Bzenec N 1775–1818, Acta Publica id 4914 (Bzenec, Domanín, Moravský Písek, Olšovec …)](https://www.mza.cz/actapublica/matrika/detail/4914) | matrika |  |  |  | 1 (N 1) |
 | [Bzenec index N 1722–1818, index O 1723–1779, index Z 1722–1777, Acta Publica id 4927](https://www.mza.cz/actapublica/matrika/detail/4927) | matrika |  |  |  | 1 (J 1) |
+| [N O Z Čejkovice 1743–1784, kniha č. 5177](https://www.mza.cz/actapublica/matrika/detail/4929) | matrika | 1743–1784 |  |  | 2 (N 1 Z 1) |
+| [N O 1774–1785, Z 1775–1785 Čejkovice, kniha č. 5178](https://www.mza.cz/actapublica/matrika/detail/4930) | matrika | 1774–1785 |  |  | 2 (O 1 Z 1) |
 | [N, O, Z Čejkovice 1798–1812, ř.-kat. fara Čejkovice, kniha č. 5180 (oddaní sn. 86–110); rejstřík oddaných 1784–1949 = kniha 5197 (K sn. 24)](https://www.mza.cz/actapublica/matrika/detail/4932) | matrika | 1798–1812 |  |  | 1 (O 1) |
 | [N, O, Z Čejkovice 1813–1842, ř.-kat. fara Čejkovice, kniha č. 5181 (narození sn. 98–320)](https://www.mza.cz/actapublica/matrika/detail/4933) | matrika | 1813–1842 |  |  | 1 (N 1) |
+| [N O Z Starý a Nový Poddvorov (fara Čejkovice) 1784–1798, kniha č. 5187](https://www.mza.cz/actapublica/matrika/detail/4935) | matrika | 1784–1798 |  |  | 2 (N 1 Z 1) |
+| [N O Z Čejkovice 1813–1858, kniha č. 5189](https://www.mza.cz/actapublica/matrika/detail/4937) | matrika | 1813–1858 |  |  | 4 (N 1 O 2 Z 1) |
+| [Dolní Bojanovice N 1818–1841 (kniha 5223)](https://www.mza.cz/actapublica/matrika/detail/4949) | matrika | 1818–1841 |  |  | 3 (N 3) |
+| [Dolní Bojanovice N 1842–1892 (kniha 5224)](https://www.mza.cz/actapublica/matrika/detail/4950) | matrika | 1842–1892 |  |  | 3 (N 3) |
 | [Dolní Bojanovice N 1819–1874, kniha č. 5229 (oddíl Josefov / Josephsdorf)](https://www.mza.cz/actapublica/matrika/detail/4952) | matrika | 1819–1874 |  |  | 1 (N 1) |
+| [O Dolní Bojanovice 1754–1818, kniha č. 5232](https://www.mza.cz/actapublica/matrika/detail/4953) | matrika | 1754–1818 |  |  | 9 (O 9) |
+| [O Dolní Bojanovice 1819–1838, kniha č. 5233](https://www.mza.cz/actapublica/matrika/detail/4954) | matrika | 1819–1838 |  |  | 2 (O 2) |
+| [O Dolní Bojanovice 1839–1885, kniha č. 5234](https://www.mza.cz/actapublica/matrika/detail/4955) | matrika | 1839–1885 |  |  | 3 (O 3) |
+| [Z Dolní Bojanovice 1754–1817, kniha č. 5241](https://www.mza.cz/actapublica/matrika/detail/4957) | matrika | 1754–1817 |  |  | 2 (Z 2) |
+| [Z Dolní Bojanovice 1818–1850, kniha č. 5242](https://www.mza.cz/actapublica/matrika/detail/4958) | matrika | 1818–1850 |  |  | 1 (Z 1) |
+| [Dubňany kn. 5281 – N 1754–1828 (s indexem)](https://www.mza.cz/actapublica/matrika/detail/4974) | matrika | 1754–1828 |  |  | 7 (N 7) |
 | [Dubňany N 1871–1887, kniha č. 5284 (detail/4977, 189 sn., bez rejstříku)](https://www.mza.cz/actapublica/matrika/detail/4977) | matrika | 1871–1887 |  |  | 2 (N 2) |
+| [Dubňany kn. 5290 – O 1754–1827, Z 1754–1801 (s indexem)](https://www.mza.cz/actapublica/matrika/detail/4978) | matrika | 1754–1827 |  |  | 9 (O 4 Z 5) |
 | [Dubňany Z 1800–1892, kniha č. 5295 (detail/4980, 393 sn.)](https://www.mza.cz/actapublica/matrika/detail/4980) | matrika | 1800–1892 |  |  | 4 (Z 4) |
+| [N Hodonín 1690–1719 (kniha 5303)](https://www.mza.cz/actapublica/matrika/detail/4983) | matrika | 1690–1719 |  |  | 13 (N 13) |
+| [N Hodonín 1720–1781, kniha č. 5304](https://www.mza.cz/actapublica/matrika/detail/4984) | matrika | 1720–1781 |  |  | 4 (N 4) |
+| [Hodonín O 1690–1792 (kniha 5318)](https://www.mza.cz/actapublica/matrika/detail/4992) | matrika | 1690–1792 |  |  | 10 (O 10) |
+| [Hodonín O 1839–1875 (kniha 5320)](https://www.mza.cz/actapublica/matrika/detail/4994) | matrika | 1839–1875 |  |  | 1 (O 1) |
+| [N O Z Hovorany 1752–1804, kniha č. 5339](https://www.mza.cz/actapublica/matrika/detail/5002) | matrika | 1752–1804 |  |  | 62 (N 25 O 16 Z 21) |
+| [N O Z Hovorany 1805–1849, kniha č. 5340](https://www.mza.cz/actapublica/matrika/detail/5003) | matrika | 1805–1849 |  |  | 28 (N 7 O 3 Z 18) |
+| [N Hovorany 1850–1873, kniha č. 5341 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/5004) | matrika | 1850–1873 |  |  | 2 (N 2) |
 | [O Trstěnice 1864–1927 (tom IX), kniha č. 14740 (218 sn., soubor = n*10; části: Trstěnice 1864 – 4. 2. 1920 sn. 1–69, Višňové 1864–1869 sn. 69–79, Trstěnice 1920–1927 sn. 80–97, Morašice, Džbánice; rej](https://www.mza.cz/actapublica/matrika/detail/502) | matrika | 1474–1927 |  |  | 2 (O 2) |
 | [N fara Ježov (MZA kniha id 5020, č. 5386)](https://www.mza.cz/actapublica/matrika/detail/5020) | matrika |  |  |  | 1 (N 1) |
 | [Z 1790 - 1884, kniha č. 5413, původce Ježov](https://www.mza.cz/actapublica/matrika/detail/5033) | matrika |  |  |  | 1 (Z 1) |
@@ -3284,7 +3350,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N fara Lovčice 1857–1881, kniha č. 5575](https://www.mza.cz/actapublica/matrika/detail/5113) | matrika | 1857–1881 |  |  | 1 (N 1) |
 | [O fara Lovčice 1857–1893 (Lovčice, Nechvalín, Ostrovánky), kniha č. 5581](https://www.mza.cz/actapublica/matrika/detail/5115) | matrika | 1857–1893 |  |  | 2 (O 2) |
 | [Mikulčice N 1728–1792, O 1722–1792, Z 1722–1792, kniha č. 5608](https://www.mza.cz/actapublica/matrika/detail/5121) | matrika | 1722–1792 |  |  | 1 (N 1) |
+| [N Mikulčice 1793–1852, kniha č. 5610](https://www.mza.cz/actapublica/matrika/detail/5123) | matrika | 1793–1852 |  |  | 1 (N 1) |
 | [Mikulčice O 1793–1852, kniha č. 5617](https://www.mza.cz/actapublica/matrika/detail/5127) | matrika | 1793–1852 |  |  | 1 (O 1) |
+| [O Mikulčice 1793–1852, kniha č. 5618](https://www.mza.cz/actapublica/matrika/detail/5128) | matrika | 1793–1852 |  |  | 1 (O 1) |
 | [Brtnice, kniha 6293, oddaní 1870–1919](https://www.mza.cz/actapublica/matrika/detail/513) | matrika | 1870–1919 |  |  | 1 (O 1) |
 | [Matriky, N 1690 - 1759, O 1691 - 1759, Z 1691 - 1759, kniha č. 5630, sv. I, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5135) | matrika |  |  |  | 17880 (N 8587 O 2097 Z 7196) |
 | [Matriky, N 1760 - 1845, kniha č. 5631, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5136) | matrika |  |  |  | 7540 (J 2 N 7538) |
@@ -3298,7 +3366,24 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, O 1836 - 1901, kniha č. 5656, sv. II, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5147) | matrika |  |  |  | 429 (O 429) |
 | [Matriky, Z 1785 - 1811, kniha č. 5661, sv. I, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5148) | matrika |  |  |  | 1297 (Z 1297) |
 | [Matriky, Z 1812 - 1867, kniha č. 5662, sv. II, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5149) | matrika |  |  |  | 3061 (Z 3061) |
+| [Mutěnice kn. 5682 – N 1718–1785](https://www.mza.cz/actapublica/matrika/detail/5156) | matrika | 1718–1785 |  |  | 26 (N 26) |
+| [Mutěnice kn. 5683 – N 1786–1804, O 1786–1822](https://www.mza.cz/actapublica/matrika/detail/5157) | matrika | 1786–1822 |  |  | 12 (N 4 O 8) |
+| [Mutěnice kn. 5684 – N 1805–1837](https://www.mza.cz/actapublica/matrika/detail/5158) | matrika | 1805–1837 |  |  | 8 (N 8) |
+| [Mutěnice kn. 5685 – N 1837–1858](https://www.mza.cz/actapublica/matrika/detail/5159) | matrika | 1837–1858 |  |  | 4 (N 4) |
+| [Mutěnice N 1858–1877 (kniha 5686)](https://www.mza.cz/actapublica/matrika/detail/5160) | matrika | 1858–1877 |  |  | 1 (N 1) |
+| [Mutěnice N 1878–1900 (kniha 5687)](https://www.mza.cz/actapublica/matrika/detail/5161) | matrika | 1878–1900 |  |  | 1 (N 1) |
+| [Mutěnice O 1718–1785 (kniha 5691)](https://www.mza.cz/actapublica/matrika/detail/5162) | matrika | 1718–1785 |  |  | 21 (O 21) |
+| [Mutěnice kn. 5692 – O 1823–1858 (s indexem)](https://www.mza.cz/actapublica/matrika/detail/5163) | matrika | 1823–1858 |  |  | 5 (O 5) |
+| [O Mutěnice 1859–1904, kniha č. 5693](https://www.mza.cz/actapublica/matrika/detail/5164) | matrika | 1859–1904 |  |  | 4 (O 4) |
+| [Z Mutěnice 1718–1785 (kniha 5696)](https://www.mza.cz/actapublica/matrika/detail/5165) | matrika | 1718–1785 |  |  | 12 (Z 12) |
+| [Mutěnice Z 1786–1812 (kniha 5697)](https://www.mza.cz/actapublica/matrika/detail/5166) | matrika | 1786–1812 |  |  | 11 (Z 11) |
+| [Mutěnice Z 1813–1862 (kniha 5698)](https://www.mza.cz/actapublica/matrika/detail/5167) | matrika | 1813–1862 |  |  | 17 (Z 17) |
 | [O, Z Rohatec 1785–1856 (s rejstříky), ř.-kat. fara Rohatec, kniha č. 5762 (oddaní od sn. ~2, 1803–1815 = sn. 8–13)](https://www.mza.cz/actapublica/matrika/detail/5196) | matrika | 1785–1856 |  |  | 1 (O 1) |
+| [N O Z Šardice 1705–1734, kniha č. 5864](https://www.mza.cz/actapublica/matrika/detail/5254) | matrika | 1705–1734 |  |  | 31 (N 15 O 7 Z 9) |
+| [N O Z Šardice 1735–1791, kniha č. 5865](https://www.mza.cz/actapublica/matrika/detail/5255) | matrika | 1735–1791 |  |  | 14 (N 6 O 6 Z 2) |
+| [Šardice N, O 1791–1833 (kniha 5866)](https://www.mza.cz/actapublica/matrika/detail/5256) | matrika | 1791–1833 |  |  | 1 (N 1) |
+| [Šardice O 1791–1840 (kniha 5876)](https://www.mza.cz/actapublica/matrika/detail/5261) | matrika | 1791–1840 |  |  | 2 (O 2) |
+| [Z Šardice 1791–1854, kniha č. 5880 (Šardice do 1828 sn. 1–90, Karlín sn. 90–130, rejstřík sn. 131–156)](https://www.mza.cz/actapublica/matrika/detail/5263) | matrika | 1791–1854 |  |  | 2 (Z 2) |
 | [N/O/Z Věteřov 1789–1856, kniha č. 5947 (oddaní sn. 1–61, narození 62–197, zemřelí 198–291; rejstřík v kn. 5957)](https://www.mza.cz/actapublica/matrika/detail/5354) | matrika | 1789–1856 |  |  | 6 (N 3 O 2 Z 1) |
 | [N 1759 - 1829, O 1759 - 1829, Z 1759 - 1829, kniha č. 5961, sv. I, původce Vlkoš u Kyjova](https://www.mza.cz/actapublica/matrika/detail/5357) | matrika |  |  |  | 7 (N 6 O 1) |
 | [N Vlkoš 1830–1878 (s rejstříkem), kniha č. 5962](https://www.mza.cz/actapublica/matrika/detail/5358) | matrika | 1830–1878 |  |  | 2 (N 2) |
@@ -3522,6 +3607,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Plešovec 1784–1883, sign. 7791](https://www.mza.cz/actapublica/matrika/detail/8843) | matrika | 1784–1883 |  |  | 2 (O 2) |
 | [Chropyně (fara), Z Chropyně 1784–1883, kniha č. 7798, německy (Acta Publica id 8845)](https://www.mza.cz/actapublica/matrika/detail/8845) | matrika | 1784–1883 |  |  | 4 (Z 4) |
 | [Z Plešovec 1784–1883, sign. 7801](https://www.mza.cz/actapublica/matrika/detail/8847) | matrika | 1784–1883 |  |  | 5 (Z 5) |
+| [Koryčany N, O, Z 1712–1728 (kniha 7822)](https://www.mza.cz/actapublica/matrika/detail/8854) | matrika | 1712–1728 |  |  | 3 (N 3) |
+| [Koryčany N, O, Z 1728–1759 (kniha 7823)](https://www.mza.cz/actapublica/matrika/detail/8855) | matrika | 1728–1759 |  |  | 2 (N 1 O 1) |
+| [Koryčany Z 1760–1823 (kniha 7845)](https://www.mza.cz/actapublica/matrika/detail/8865) | matrika | 1760–1823 |  |  | 2 (Z 2) |
 | [N Kvasice 1769–1819 (oddíly obcí; Sulimov sn. 218–234), sign. 8054](https://www.mza.cz/actapublica/matrika/detail/8975) | matrika | 1769–1819 |  |  | 1 (N 1) |
 | [N Kvasice 1820–1846 (Sulimov sn. 213–241), sign. 8055](https://www.mza.cz/actapublica/matrika/detail/8976) | matrika | 1820–1846 |  |  | 1 (N 1) |
 | [NOZ Karolínov 1823–1847 (fara Kvasice), sign. 8060](https://www.mza.cz/actapublica/matrika/detail/8979) | matrika | 1823–1847 |  |  | 2 (N 2) |
@@ -3572,7 +3660,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N 1854–1867, kniha č. 11448, původce Buchlovice (oddíly Buchlovice, Stříbrnice, Břestek, Staré Hutě)](https://www.mza.cz/actapublica/matrika/detail/9462) | matrika |  |  |  | 1 (N 1) |
 | [N 1884–1891, kniha č. 11450, původce Buchlovice](https://www.mza.cz/actapublica/matrika/detail/9464) | matrika |  |  |  | 1 (N 1) |
 | [O Buchlovice 1786–1867, kniha 11458, římskokatolická fara Buchlovice; oddíly Buchlovice sn. 2–150, Stříbrnice 151–212, Břestek 213–273, Staré Hutě 274–309 (do 1864)](https://www.mza.cz/actapublica/matrika/detail/9468) | matrika | 1786–1867 |  |  | 1 (O 1) |
+| [Hluk N 1772–1838 (kniha 11494)](https://www.mza.cz/actapublica/matrika/detail/9487) | matrika | 1149–1838 |  |  | 1 (N 1) |
 | [N 1839–1851 Hluk, ř.-kat. fara Hluk, kniha č. 11495 (rejstřík sn. 213–228; K = sn. 218)](https://www.mza.cz/actapublica/matrika/detail/9488) | matrika | 1839–1851 |  |  | 1 (N 1) |
+| [O a Z Hluk 1750–1771, kniha č. 11503 (rejstřík oddaných sn. 80–82 jen asi do 1766)](https://www.mza.cz/actapublica/matrika/detail/9492) | matrika | 1150–1771 |  |  | 1 (O 1) |
+| [O Hluk 1772–1851, kniha č. 11504 (rejstřík na konci; od 1784 nové stránkování)](https://www.mza.cz/actapublica/matrika/detail/9493) | matrika | 1150–1851 |  |  | 1 (O 1) |
+| [Z Hluk 1772–1851, kniha č. 11509 (rejstříky sn. 253–289; od 1784 nové stránkování, pag. 25 = sn. 56)](https://www.mza.cz/actapublica/matrika/detail/9495) | matrika | 1150–1851 |  |  | 2 (Z 2) |
+| [N, O, Z Jalubí 1732–1768, kniha č. 11582 (bez rejstříku)](https://www.mza.cz/actapublica/matrika/detail/9526) | matrika | 1158–1768 |  |  | 2 (O 2) |
+| [N, O, Z Jalubí 1769–1786, kniha č. 11583 (bez rejstříku)](https://www.mza.cz/actapublica/matrika/detail/9527) | matrika | 1158–1786 |  |  | 1 (Z 1) |
+| [N Jalubí 1784–1802, kniha č. 11584](https://www.mza.cz/actapublica/matrika/detail/9528) | matrika | 1158–1802 |  |  | 1 (N 1) |
+| [O Jalubí 1784–1801, kniha č. 11599 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/9534) | matrika | 1159–1801 |  |  | 1 (O 1) |
 | [N 1841 - 1896, kniha č. 11619, sv. I, původce Jankovice](https://www.mza.cz/actapublica/matrika/detail/9545) | matrika |  |  |  | 2 (N 2) |
 | [N Korytná 1784–1811, kniha č. 11639](https://www.mza.cz/actapublica/matrika/detail/9551) | matrika | 1784–1811 |  |  | 2 (N 2) |
 | [O Korytná 1784–1846](https://www.mza.cz/actapublica/matrika/detail/9554) | matrika | 1784–1846 |  |  | 2 (O 2) |
