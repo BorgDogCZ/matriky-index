@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 401	1771-04-27	Z	Čadca	zemřelý: Adamus Hlawa aliter Hassicka[?]	věk: 51	střední	docek + claude-opus-5-5/medium 2026-11-25	
 402	1772-02-04	Z		zemřelý: Infans Joan. Adami Duray	věk: 1	vysoká	docek + claude-opus-5-5/medium 2026-11-25	
 402	1772-02-13	Z		zemřelý: Infans Susan (na) Adami Duray	věk: 2	vysoká	docek + claude-opus-5-5/medium 2026-11-25	
@@ -72,3 +72,6 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 441	1789-11-19	Z	Čadca	zemřelý: Virgo Eva Andreae Jurik[?] filia	věk: 60	střední	docek + claude-opus-5-5/medium 2026-11-25	
 442	1790-01-31	Z	Svrčinovec	zemřelý: Eva Marecsak[?] Vidua	věk: 60	střední	docek + claude-opus-5-5/medium 2026-11-25	
 442	1790-04-07	Z	Čadca	zemřelý: Vidua Dorothea Blasicsek	věk: 103	vysoká	docek + claude-opus-5-5/medium 2026-11-25	
+322	1897-06-08	O	Čadca	ženich: Josephus Munyák; otec ženicha: Andr(eas); nevěsta: Magdalena Duraj, c(oelebs); otec nevěsty: Andr(eas)	str. 516–517, č. 24; v zápisu „Csacza“; R. c.; věk 27 a 30; svědci: Joseph Križik[?], Joan Duraj; prom(ulgati)	vysoká (příjmení svědka nejisté)	Petr Soukeník + claude-opus-5-5/xhigh 2026-11-17		24 / (Junius) 8 / Josephus Munyák Andr(eae) filius / Csacza / 27 an(nos) / R(omano-)c(atholicus) / — Magdalena Duraj dtto Andr(eae) filia / dtto / 30 / Rc / c(oelebs) / Testes: Joseph Križik[?], Joan Duraj / prom(ulgati)
+192	1865-02-21	O	Čadca	ženich: Josephus Csicska, c(oelebs); nevěsta: Anna Strocska, c(oelebs)	str. 256–257; dny 17. a 21. února 1865 (v zápisu obě); místo zapsáno dto (= Csacza); R. C.; věk 27 a 25; svědci: Joannes Csicska, Georg Kolenik[?]; oddával dto	vysoká (příjmení svědka nejisté)	Petr Soukeník + claude-fable-5-2/medium 2026-12-06		[Kniha oddaných Čadca, str. 256–257, Anno Domini 1865, Februarius]|17. / 21. / Josephus Csicska – Anna Strocska / dto [Csacza] / R.C. / 27 – 25 / C(oelebs) – C(oelebs) / Testes: Joannes Csicska, Georg Kolenik[?] / dto / dto
+124	1833-09-30	O	Čadca	ženich: Georgius Csicska, h. juvenis; otec ženicha: Georgius Csicska; nevěsta: Sophia Jahodiar, h. virgo; otec nevěsty: Andreas Jahodiar	v zápisu „Csattza“; svědci: Joannes Sotter[?], Josephus Peska[?]; oddával D. Par. Loci	vysoká (příjmení svědků nejistá)	Petr Soukeník + claude-fable-5-2/medium 2026-12-06		30. / H. Juvenis Georgius Georgii Csicska filius Csatt. cum H. Virgine Sophia Andreae Jahodiar filia Csattzensi / Joannes Sotter[?] et Josephus Peska[?] / D. Par. Loci / Csattza

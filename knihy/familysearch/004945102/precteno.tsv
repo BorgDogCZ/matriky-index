@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 133	1742	N		dítě: Doroth[ea]; otec: Joan[nes] Blažek[?] (přeškrtnuto před tím 'Turoka[?]'); matka: Eva[?]	kmotři: Martinus Ho..r et Sophia Mistorofka[?]	střední	docek + claude-opus-5-5/medium 2026-11-18	
 141	1743-07-28	N	Raková	dítě: Anna; otec: Adam Slovák; matka: Justina	kmotři: Mich. Fekerka[?] et Catha Kovačkula	střední	docek + claude-opus-5-5/medium 2026-11-18	
 151	1744	N	Staškov	dítě: Eva; otec: Paulus Zverčík[?]; matka: Doroth.	kmotři: Geor. Blažič[?]iak et Barbara Urbanka	střední	docek + claude-opus-5-5/medium 2026-11-18	
@@ -40,3 +40,5 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 213	1754-07-10	N	Svrčinovec	dítě: Michael; otec: Jacobus Miša; matka: Eva	kmotři: Mathias Plahor et Anna Blašková	střední	docek + claude-opus-5-5/medium 2026-11-18	
 213	1754-09	N		dítě: Andr.; otec: Michael Blažek; matka: Anna	kmotři: Adamus Kormanec et Anna Plaček	střední	docek + claude-opus-5-5/medium 2026-11-18	
 213	1754-10-17	N	Svrčinovec	dítě: Joan.; otec: Joannes Blažek; matka: Catha.	kmotři: Simon Mančák[?] et Catha. Mišovka	střední	docek + claude-opus-5-5/medium 2026-11-18	
+607	1815-10-27	N	Čadca	dítě: Georgius; otec: Georgius Csicska; matka: Barbara Vancel	v zápisu „Csatt.“; kmotři: Franciscus Kopriva[?], Maria Zavisch[?]; křtil D. Coop.	vysoká (příjmení kmotrů nejistá)	Petr Soukeník + claude-fable-5-2/medium 2026-12-06		27. / Georgius / Georgius Csicska, Barbara Vancel / Franciscus Kopriva[?], Maria Zavisch[?] / D. Coop. / Csatt.
+598	1814-04-18	N	Čadca	dítě: Sophia; otec: Andr. Jahodyar; matka: Anna Hlobik	v zápisu „Csatt.“; kmotři: Mich. Hadlubecz[?], Anna Skolnik[?]; křtil D. C.	vysoká (příjmení kmotrů nejistá)	Petr Soukeník + claude-fable-5-2/medium 2026-12-06		18. / Sophia / Andr. Jahodyar, Anna Hlobik / Mich. Hadlubecz[?], Anna Skolnik[?] / D. C. / Csatt.
