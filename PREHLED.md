@@ -2,9 +2,9 @@
 
 Stav k 21. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4371 knih** (matrika 4222, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4372 knih** (matrika 4223, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 708 stran** převedených strojově (PERO OCR), **6 090 260 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **164 486 zápisů přečtených očima**: narození 68252, sňatky 28594, úmrtí 59401, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
+- **164 487 zápisů přečtených očima**: narození 68253, sňatky 28594, úmrtí 59401, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2994,7 +2994,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (782)
+## Moravský zemský archiv – Acta Publica (783)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3006,6 +3006,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Ždánice 1843–1934, kniha č. 6054 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/10017) | matrika | 1843–1934 |  |  | 1 (O 1) |
 | [O Brno-Zábrdovice 1927–1932, kniha č. 17299 (tomus XIII, 295 sn., soubor = (n−1)*10; str. 194 = sn. 99 vlevo, 199 = sn. 101 vpravo). Rejstřík O 1914–1935 = kniha 17349 (detail 10270; písmeno U = sn. 1](https://www.mza.cz/actapublica/matrika/detail/10018) | matrika | 1027–1935 |  |  | 1 (O 1) |
 | [Sčítání lidu 1857 – Skoronice (sada HO0551)](https://www.mza.cz/scitacioperaty/digisada/detail/10024) | sčítání lidu | 1857 |  |  | 359 (N 1 S 358) |
+| [N Cetkovice 1898–1919, kniha č. 214](https://www.mza.cz/actapublica/matrika/detail/10024) | matrika | 1898–1919 |  |  | 1 (N 1) |
 | [Prace, kn. 1598, N 1852–1914 (s indexem)](https://www.mza.cz/actapublica/matrika/detail/10034) | matrika | 1852–1914 |  |  | 1 (N 1) |
 | [Sčítání lidu 1857 – Svatobořice (sada HO0556)](https://www.mza.cz/scitacioperaty/digisada/detail/10035) | sčítání lidu | 1857 |  |  | 931 (S 931) |
 | [Novosedly (fara), N 1877–1909, kniha č. 3104 (Acta Publica id 10060)](https://www.mza.cz/actapublica/matrika/detail/10060) | matrika | 1877–1909 |  |  | 2 (N 2) |
@@ -3555,7 +3556,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Nové Město na Moravě (josefínská kniha oddaných po obcích od 1784), kniha č. 15932](https://www.mza.cz/actapublica/matrika/detail/6796) | matrika | 1784–1824 |  |  | 1 (O 1) |
 | [O Nové Město na Moravě 1825–1862, kniha č. 15934 (po obcích: Petrovice sn. 89–105, Jiříkovice 86–88 a 122–135; rejstřík sn. 210–236)](https://www.mza.cz/actapublica/matrika/detail/6798) | matrika | 1825–1862 |  |  | 3 (O 3) |
 | [O Nové Město na Moravě 1863–1895, kniha č. 15935 (po obcích: Nové Město 1–63, Petrovice 64–77, Radňovice 78–93, Jiříkovice 94–108, Vlachovice 109–120, Rokytno 120–128, Studnice 128–135, Maršovice 136–151, Pohledec 152–164, rejstřík 165–188)](https://www.mza.cz/actapublica/matrika/detail/6799) | matrika | 1863–1895 |  |  | 3 (O 3) |
-| [N Nové Veselí 1742–1784 (?), kniha č. 15950](https://www.mza.cz/actapublica/matrika/detail/6819) | matrika | 1595–1784 |  |  | 8 (N 6 O 2) |
+| [Nové Veselí 1698–1746, kniha č. 15950 (narození 1700–1746, sňatky a úmrtí 1698–1746)](https://www.mza.cz/actapublica/matrika/detail/6819) | matrika | 1698–1746 |  |  | 8 (N 6 O 2) |
 | [N Nové Veselí 1747–1784, kniha č. 15951](https://www.mza.cz/actapublica/matrika/detail/6820) | matrika | 1747–1784 |  |  | 3 (N 3) |
 | [N Nové Veselí 1784–1833, kniha č. 15952](https://www.mza.cz/actapublica/matrika/detail/6821) | matrika | 1595–1833 |  |  | 2 (N 2) |
 | [N Nové Veselí 1834–1873, kniha č. 15953](https://www.mza.cz/actapublica/matrika/detail/6822) | matrika | 1595–1873 |  |  | 1 (N 1) |
@@ -4443,13 +4444,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4458,3 +4452,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
