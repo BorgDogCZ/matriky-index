@@ -76,7 +76,13 @@ tools/
 
 Složka `knihy/<archiv>/`: `portafontium` (SOA Plzeň; snímek = pořadí snímku na portálu, jak ho ukazuje prohlížeč a jak ho píše Mapa
 matrik, ne číslo souboru obrázku – soubory mají mezery i vložené listy, převod dává `snimky.tsv` knihy z
-`tools/scan/pf_snimky.py`), `soapraha` (eBadatelna, kniha = id matriky), `soatrebon`, `vca`, `zayt`, `nacr`,
+`tools/scan/pf_snimky.py`), `soapraha` (eBadatelna, kniha = id matriky), `soatrebon`,
+`soalitomerice` (digitální badatelna SOA Litoměřice; `url` = trvalý odkaz
+`https://digi.soalitomerice.cz/digitalnibadatelna/permalink/<id>`, jak ho badatelna dává pod „Přímý odkaz na záznam“;
+kniha = u id ve tvaru uuid jeho prvních 8 znaků malými písmeny, např. `14324801`, u staršího id
+`<počítač>:<běh>:<čas>:<počitadlo>` poslední dvě části, dvojtečka nahrazená pomlčkou a minus počitadla ponechané, např.
+`09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0` → `12216bae987--7ce0`; signatura patří do pole `signatura`), `vca`,
+`zayt`, `nacr`,
 `mza` (Acta Publica, kniha = id z adresy matrika/detail/<id>; kolizi čísla se sčítací sadou řeší přípona, např. `10024-matrika`), `ahmp`, `familysearch` (kniha = číslo DGS),
 `zaopava`, `konskripce` (policejní přihlášky NA), `cuzk` (indikační skici stabilního katastru, kniha = id rastru
 z adresy ags.cuzk.gov.cz/archiv/openmap.html?typ=skicic&idrastru=<id>; čtou se v prohlížeči archivu map ČÚZK),

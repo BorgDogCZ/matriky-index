@@ -177,6 +177,26 @@ def rel(p):
     return p.relative_to(ROOT).as_posix()
 
 
+UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
+ID_LITOMERICE = re.compile(r"/digitalnibadatelna/(?:permalink|vysledekDetail)/([^/?#]+)")
+
+
+def klic_soalitomerice(url):
+    """Složka knihy SOA Litoměřice z id v adrese badatelny, jinak None (formát v docs/FORMAT.md).
+
+    Starší id má tvar <počítač>:<běh>:<čas>:<počitadlo>; počitadlo jde od záporných čísel ke kladným, proto minus
+    zůstává (12216bae987--7ce0 a 12216bae987-7ce0 jsou různé knihy)."""
+    if not (m := ID_LITOMERICE.search(str(url or ""))):
+        return None
+    i = m[1].replace("%3A", ":").replace("%3a", ":").lower()
+    if UUID.fullmatch(i):
+        return i[:8]
+    casti = i.split(":")
+    if len(casti) == 4 and all(re.fullmatch(r"-?[0-9a-f]+", c) for c in casti):
+        return f"{casti[2]}-{casti[3]}"
+    return None
+
+
 def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
     """d = knihy/<archiv>/<kniha>; prisne = kniha je v pull requestu, chybějící popis je chyba;
     pridane = {cesta souboru: čísla přidaných řádků}; nova = pull request knihu zakládá."""
@@ -220,6 +240,12 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
         if (archiv == "mza" and (m := re.search(r"/detail/(\d+)", str(url or "")))
                 and kniha != m[1] and not kniha.startswith(m[1] + "-")):
             h.chyba(rel(ky), f"složka knihy MZA má být id z url ({m[1]}), případně s příponou za pomlčkou, ne „{kniha}“")
+        if archiv == "soalitomerice" and url:
+            if not (klic := klic_soalitomerice(url)):
+                h.chyba(rel(ky), "url knihy SOA Litoměřice má být trvalý odkaz "
+                                 "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/<id>")
+            elif kniha != klic:
+                h.chyba(rel(ky), f"složka knihy SOA Litoměřice má být klíč z id v url ({klic}), ne „{kniha}“")
         if meta.get("archiv") not in (None, archiv):
             h.chyba(rel(ky), f"archiv „{meta.get('archiv')}“ nesouhlasí se složkou „{archiv}“")
         if meta.get("kniha") not in (None, kniha):
