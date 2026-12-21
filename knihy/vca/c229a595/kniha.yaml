@@ -1,0 +1,24 @@
+archiv: "vca"
+kniha: "c229a595"
+nazev: "Sobotka N 1757–1784, sign. 5225"
+url: "https://aron.vychodoceskearchivy.cz/apu/c229a595-40c0-462a-ab41-3899beb674b0"
+roky: "1757–1784"
+druh: "matrika"
+farnost: "Sobotka"
+obsah: "N; snímek = pořadí snímku v ARON"
+signatura: "5225"
+import:
+  prefix: ""
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "5f24fde2-28cb-4194-882d-78df7dedf4cc"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný (NONE)"
+  datum: "2026-12-20"
+  export: "sobotka-n-5225.pagexml.zip"
+  snimky: "1–276"
+  stranek: 276
+  radku: 66402
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
