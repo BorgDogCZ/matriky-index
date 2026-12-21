@@ -2,9 +2,9 @@
 
 Stav k 21. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4259 knih** (matrika 4110, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4284 knih** (matrika 4135, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 708 stran** převedených strojově (PERO OCR), **6 090 260 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **164 159 zápisů přečtených očima**: narození 68095, sňatky 28494, úmrtí 59331, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
+- **164 228 zápisů přečtených očima**: narození 68129, sňatky 28513, úmrtí 59347, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3905,14 +3905,17 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (375)
+## Zemský archiv v Opavě (400)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
 | [O, I-O Klimkovice 1784–1858, inv. č. 283, sign. Bi VI 7](https://digi.archives.cz/da/permalink?xid=be83ac36-f13c-102f-8255-0050568c0263) | matrika | 1784–1858 |  |  | 15 (O 15) |
+| [N Bruntál 1802–1821, ř.-kat. farní úřad Bruntál, sign. Br I 5, inv. č. 439](https://digi.archives.cz/da/permalink?xid=be83fcf4-f13c-102f-8255-0050568c0263) | matrika | 1802–1821 |  |  | 1 (N 1) |
 | [N Březová, Gručovice, Jančí, Jelenice, Leskovec, Lesní Albrechtice, Větřkovice 1865–1903, inv. č. 642, sign. Hr II 12](https://digi.archives.cz/da/permalink/be84625c-f13c-102f-8255-0050568c0263) | matrika | 1865–1903 |  |  | 5 (N 5) |
-| [N Koloredov 1791–1842, ř.-kat. farní úřad Místek, sign. M I 22, inv. č. 1596](https://digi.archives.cz/da/permalink?xid=be864bda-f13c-102f-8255-0050568c0263) | matrika | 1791–1842 |  |  | 1 (N 1) |
+| [N Koloredov 1791–1842, ř.-kat. farní úřad Místek, sign. M I 22, inv. č. 1596](https://digi.archives.cz/da/permalink?xid=be864bda-f13c-102f-8255-0050568c0263) | matrika | 1791–1842 |  |  | 8 (N 8) |
+| [N Koloredov 1843–1868, ř.-kat. farní úřad Místek, sign. M I 23, inv. č. 1597](https://digi.archives.cz/da/permalink?xid=be864c52-f13c-102f-8255-0050568c0263) | matrika | 1843–1868 |  |  | 1 (N 1) |
 | [Z Koloredov 1791–1860, ř.-kat. farní úřad Místek, sign. M I 27, inv. č. 1601](https://digi.archives.cz/da/permalink?xid=be864e1e-f13c-102f-8255-0050568c0263) | matrika | 1791–1860 |  |  | 1 (Z 1) |
+| [N Sviadnov 1784–1851, ř.-kat. farní úřad Místek, sign. M I 33, inv. č. 1607](https://digi.archives.cz/da/permalink?xid=be8650b2-f13c-102f-8255-0050568c0263) | matrika | 1784–1851 |  |  | 2 (N 2) |
 | [N, O Valašské Meziříčí (fara, vč. Křivého a Krhové) – N 1723–1769, O 1712–1769, sign. VM I 4, inv. č. 2167](https://digi.archives.cz/da/permalink?xid=be876c18-f13c-102f-8255-0050568c0263) | matrika | 1712–1769 |  |  | 2 (N 1 O 1) |
 | [N Křivé 1800–1874, sign. VM I 17, inv. č. 2180](https://digi.archives.cz/da/permalink?xid=be87724e-f13c-102f-8255-0050568c0263) | matrika | 1800–1874 |  |  | 10 (N 10) |
 | [N Hrachovec 1800–1893, sign. VM I 22, inv. č. 2185](https://digi.archives.cz/da/permalink?xid=be8774a6-f13c-102f-8255-0050568c0263) | matrika | 1800–1893 |  |  | 2 (N 2) |
@@ -3934,9 +3937,18 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z, I-Z Hutisko, Prostřední Bečva, Solanec pod Soláněm 1865–1889, sign. VM V 24, inv. č. 2272](https://digi.archives.cz/da/permalink?xid=be879f12-f13c-102f-8255-0050568c0263) | matrika | 1865–1889 |  |  | 6 (Z 6) |
 | [N Z O Zašová 1785–1853, sign. VM XII 1, inv. č. 2346](https://digi.archives.cz/da/permalink?xid=be87c5c8-f13c-102f-8255-0050568c0263) | matrika | 1785–1853 |  |  | 4 (N 2 O 2) |
 | [N Střítež nad Bečvou 1846–1902, sign. VM XII 8 (Svazek II), inv. č. 2353](https://digi.archives.cz/da/permalink?xid=be87c8e8-f13c-102f-8255-0050568c0263) | matrika | 1846–1902 |  |  | 1 (N 1) |
-| [N Frýdek, Lískovec, Nové Dvory, Staré Město 1846–1869, ř.-kat. farní úřad Frýdek, sign. Fr VII 6, inv. č. 2863](https://digi.archives.cz/da/permalink?xid=be88d9f4-f13c-102f-8255-0050568c0263) | matrika | 1846–1869 |  |  | 1 (N 1) |
-| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 11, inv. č. 2868](https://digi.archives.cz/da/permalink?xid=be88dc4c-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 1 (O 1) |
-| [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1849–1874, ř.-kat. farní úřad Frýdek, sign. Fr VII 18, inv. č. 2875](https://digi.archives.cz/da/permalink?xid=be88dfbc-f13c-102f-8255-0050568c0263) | matrika | 1849–1874 |  |  | 1 (Z 1) |
+| [N Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1791–1862, ř.-kat. farní úřad Bruzovice, sign. Fr III 4, inv. č. 2828](https://digi.archives.cz/da/permalink?xid=be88c5b8-f13c-102f-8255-0050568c0263) | matrika | 1791–1862 |  |  | 2 (N 2) |
+| [O Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1744–1872, ř.-kat. farní úřad Bruzovice, sign. Fr III 6, inv. č. 2830](https://digi.archives.cz/da/permalink?xid=be88c6ee-f13c-102f-8255-0050568c0263) | matrika | 1744–1872 |  |  | 1 (O 1) |
+| [O Bukovice, Dolní a Horní Domaslavice, Dolní a Horní Tošanovice, Kocurovice, Pitrov, Soběšovice, Šprochovice, Volovec, Zavadovice 1773–1868, ř.-kat. farní úřad Domaslavice, sign. Fr VI 4, inv. č. 2854](https://digi.archives.cz/da/permalink?xid=be88d51c-f13c-102f-8255-0050568c0263) | matrika | 1773–1868 |  |  | 1 (O 1) |
+| [N Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 4, inv. č. 2861](https://digi.archives.cz/da/permalink?xid=be88d90e-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 3 (N 3) |
+| [N Frýdek, Lískovec, Nové Dvory, Staré Město 1846–1869, ř.-kat. farní úřad Frýdek, sign. Fr VII 6, inv. č. 2863](https://digi.archives.cz/da/permalink?xid=be88d9f4-f13c-102f-8255-0050568c0263) | matrika | 1846–1869 |  |  | 2 (N 2) |
+| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 11, inv. č. 2868](https://digi.archives.cz/da/permalink?xid=be88dc4c-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 2 (O 2) |
+| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1817–1856, ř.-kat. farní úřad Frýdek, sign. Fr VII 12, inv. č. 2869](https://digi.archives.cz/da/permalink?xid=be88dcd8-f13c-102f-8255-0050568c0263) | matrika | 1817–1856 |  |  | 1 (O 1) |
+| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1857–1877, ř.-kat. farní úřad Frýdek, sign. Fr VII 13, inv. č. 2870](https://digi.archives.cz/da/permalink?xid=be88dd46-f13c-102f-8255-0050568c0263) | matrika | 1857–1877 |  |  | 1 (O 1) |
+| [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1849–1874, ř.-kat. farní úřad Frýdek, sign. Fr VII 18, inv. č. 2875](https://digi.archives.cz/da/permalink?xid=be88dfbc-f13c-102f-8255-0050568c0263) | matrika | 1849–1874 |  |  | 6 (Z 6) |
+| [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1875–1901, ř.-kat. farní úřad Frýdek, sign. Fr VII 19, inv. č. 2876](https://digi.archives.cz/da/permalink?xid=be88e052-f13c-102f-8255-0050568c0263) | matrika | 1875–1901 |  |  | 6 (Z 6) |
+| [N Baška, Janovice, Krásná, Raškovice, Skalice 1784–1850, ř.-kat. farní úřad Baška, sign. Fr XII 1, inv. č. 2898](https://digi.archives.cz/da/permalink?xid=be88ec28-f13c-102f-8255-0050568c0263) | matrika | 1784–1850 |  |  | 1 (N 1) |
+| [N Baška, Krásná, Raškovice, Skalice 1836–1877, ř.-kat. farní úřad Skalice, sign. Fr XII 2, inv. č. 2899](https://digi.archives.cz/da/permalink?xid=be88eca0-f13c-102f-8255-0050568c0263) | matrika | 1836–1877 |  |  | 1 (N 1) |
 | [N 1760–1779, římskokatolická fara Karviná, sign. Ka II 5, inv. č. 3000](https://digi.archives.cz/da/permalink?xid=be892260-f13c-102f-8255-0050568c0263) | matrika | 1760–1779 |  |  | 4 (N 4) |
 | [O 1756–1788, římskokatolická fara Karviná, sign. Ka II 9, inv. č. 3004](https://digi.archives.cz/da/permalink?xid=be8924ae-f13c-102f-8255-0050568c0263) | matrika | 1756–1788 |  |  | 1 (O 1) |
 | [O 1784–1813, římskokatolická fara Karviná, sign. Ka II 13, inv. č. 3008](https://digi.archives.cz/da/permalink?xid=be892698-f13c-102f-8255-0050568c0263) | matrika | 1784–1813 |  |  | 1 (O 1) |
@@ -3956,8 +3968,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N 1887–1892, evangelická fara a. v. Dolní Bludovice, sign. ET I 18, inv. č. 3801 (242 snímků; sn. 50–52 = listopad 1888, fol. 449–451)](https://digi.archives.cz/da/permalink?xid=be8ae0d2-f13c-102f-8255-0050568c0263) | matrika | 1887–1892 |  |  | 1 (N 1) |
 | [N 1893–1897, evangelická fara a. v. Dolní Bludovice, sign. ET I 19, inv. č. 3802](https://digi.archives.cz/da/permalink?xid=be8ae172-f13c-102f-8255-0050568c0263) | matrika | 1893–1897 |  |  | 1 (N 1) |
 | [O 1874–1895, evangelická fara a. v. Dolní Bludovice, sign. ET I 21, inv. č. 3804](https://digi.archives.cz/da/permalink?xid=be8ae2a8-f13c-102f-8255-0050568c0263) | matrika | 1874–1895 |  |  | 2 (O 2) |
+| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1878–1924, ř.-kat. farní úřad Frýdek, sign. Fr VII 24, inv. č. 8815](https://digi.archives.cz/da/permalink?xid=be8f106c-f13c-102f-8255-0050568c0263) | matrika | 1878–1924 |  |  | 5 (O 5) |
 | [O 1895–1918, evangelická fara a. v. Dolní Bludovice, sign. ET I 22, inv. č. 8943](https://digi.archives.cz/da/permalink?xid=be8f4dac-f13c-102f-8255-0050568c0263) | matrika | 1895–1918 |  |  | 1 (O 1) |
 | [Z 1890–1920, evangelická fara a. v. Dolní Bludovice, sign. ET I 23, inv. č. 8944](https://digi.archives.cz/da/permalink?xid=be8f4e2e-f13c-102f-8255-0050568c0263) | matrika | 1890–1920 |  |  | 1 (Z 1) |
+| [N Janovice 1844–1915, ř.-kat. farní úřad Baška, sign. Fr XII 10, inv. č. 10793](https://digi.archives.cz/da/permalink?xid=be917aa0-f13c-102f-8255-0050568c0263) | matrika | 1844–1915 |  |  | 2 (N 2) |
 | [Michálkovice ř.-k., O + I-O 1901–1939, sign. SO III 2, inv. č. 10800](https://digi.archives.cz/da/permalink/be917e4c-f13c-102f-8255-0050568c0263) | matrika | 1901–1939 |  |  | 1 (O 1) |
 | [N 1902–1906, evangelická fara a. v. Dolní Bludovice, sign. ET I 24, inv. č. 10812](https://digi.archives.cz/da/permalink?xid=be918414-f13c-102f-8255-0050568c0263) | matrika | 1902–1906 |  |  | 1 (N 1) |
 | [VB XIV 14, narození Grygov 1856–1900 (tom. III)](https://digi.archives.cz/da/permalink?xid=be92416a-f13c-102f-8255-0050568c0263) | matrika | 1856–1900 |  |  | 1 (N 1) |
@@ -3977,6 +3991,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [VB I 6, inv. č. 8137, narození 1803–1837](https://digi.archives.cz/da/permalink?xid=be929fca-f13c-102f-8255-0050568c0263) | matrika | 1803–1837 |  |  | 3 (N 3) |
 | [VB I 5, inv. č. 8136, narození 1789–1802](https://digi.archives.cz/da/permalink?xid=be92a04c-f13c-102f-8255-0050568c0263) | matrika | 1789–1802 |  |  | 3 (N 3) |
 | [VB I 4, inv. č. 8135, narození, oddaní, zemřelí 1784–1788](https://digi.archives.cz/da/permalink?xid=be92a0c4-f13c-102f-8255-0050568c0263) | matrika | 1784–1788 |  |  | 3 (N 1 O 2) |
+| [N 1692–1764 (rejstřík N 1730–1764 na konci), ř.-kat. farní úřad Dlouhá Loučka, sign. U II 2, inv. č. 8007](https://digi.archives.cz/da/permalink?xid=be92d2c4-f13c-102f-8255-0050568c0263) | matrika | 1692–1764 |  |  | 1 (N 1) |
+| [Z 1708–1770, ř.-kat. farní úřad Dlouhá Loučka, sign. U II 12, inv. č. 8017](https://digi.archives.cz/da/permalink?xid=be92e5d4-f13c-102f-8255-0050568c0263) | matrika | 1708–1770 |  |  | 1 (Z 1) |
 | [Ruda nad Moravou Z 1779–1825 (sign. Šu XIV 19, inv. 7923)](https://digi.archives.cz/da/permalink?xid=be930f8c-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
 | [Ruda nad Moravou O 1779–1825 (sign. Šu XIV 14, inv. 7918)](https://digi.archives.cz/da/permalink?xid=be9312c0-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [Ruda nad Moravou N 1779–1825 (sign. Šu XIV 5, inv. 7909)](https://digi.archives.cz/da/permalink?xid=be93172a-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
@@ -3991,6 +4007,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Št VI 16, inv. č. 7632, oddaní 1848–1882 (Tom VIII)](https://digi.archives.cz/da/permalink?xid=be93b1bc-f13c-102f-8255-0050568c0263) | matrika | 1848–1882 |  |  | 3 (O 3) |
 | [Št IV 14, oddaní 1784–1865](https://digi.archives.cz/da/permalink?xid=be93b8a6-f13c-102f-8255-0050568c0263) | matrika | 1784–1865 |  |  | 1 (O 1) |
 | [Št IV 4, narození 1784–1818](https://digi.archives.cz/da/permalink?xid=be93c684-f13c-102f-8255-0050568c0263) | matrika | 1784–1818 |  |  | 1 (N 1) |
+| [N Šternberk a okolní obce (Babice, Lužice, Stachov, Těšíkov…) 1771–1786, ř.-kat. farní úřad Šternberk, sign. Št I 5](https://digi.archives.cz/da/permalink?xid=be93dd54-f13c-102f-8255-0050568c0263) | matrika | 1771–1786 |  |  | 5 (N 5) |
+| [N, Z, O Šternberk a okolní obce 1731–1784, ř.-kat. farní úřad Šternberk, sign. Št I 3 (rejstřík oddaných 1757–1784 v Št I 42 jako „tom III“)](https://digi.archives.cz/da/permalink?xid=be93df7a-f13c-102f-8255-0050568c0263) | matrika | 1731–1784 |  |  | 2 (O 2) |
+| [N, Z, O, I-N, I-Z, I-O Jiříkov, Kněžpole, Křížov, Sovinec, Těchanov, Veveří 1741–1784, ř.-kat. farní úřad Jiříkov, sign. R VII 3, inv. č. 7476](https://digi.archives.cz/da/permalink?xid=be94020c-f13c-102f-8255-0050568c0263) | matrika | 1741–1784 |  |  | 6 (N 2 O 2 Z 2) |
+| [N, Z, O, I-N, I-Z, I-O Jiříkov, Kněžpole, Křížov, Sovinec, Veveří 1693–1771, ř.-kat. farní úřad Jiříkov, sign. R VII 2, inv. č. 7475](https://digi.archives.cz/da/permalink?xid=be940298-f13c-102f-8255-0050568c0263) | matrika | 1693–1771 |  |  | 6 (N 5 Z 1) |
+| [N, Z, O Dolní Moravice, Horní Moravice, Malá Štáhle, Velká Štáhle 1738–1780, ř.-kat. farní úřad Dolní Moravice, sign. R IV 3, inv. č. 7425](https://digi.archives.cz/da/permalink?xid=be941d6e-f13c-102f-8255-0050568c0263) | matrika | 1738–1780 |  |  | 1 (O 1) |
 | [O, I-O Heltínov, Luboměř, Spálov 1845–1890, Tom. IV](https://digi.archives.cz/da/permalink/be949a32-f13c-102f-8255-0050568c0263) | matrika | 1845–1890 |  |  | 4 (O 4) |
 | [O Heltínov, Luboměř, Spálov 1784–1844, fara Spálov, sign. Od XI 9, inv. č. 7182](https://digi.archives.cz/da/permalink?xid=be949b0e-f13c-102f-8255-0050568c0263) | matrika | 1784–1844 |  |  | 2 (O 2) |
 | [N Luboměř 1812–1859, fara Spálov, sign. Od XI 6, inv. č. 7179](https://digi.archives.cz/da/permalink?xid=be949bfe-f13c-102f-8255-0050568c0263) | matrika | 1812–1859 |  |  | 1 (N 1) |
@@ -4020,6 +4041,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Z O I-N Kelč a obce farnosti 1763–1787, sign. Ke I 4, inv. č. 6508](https://digi.archives.cz/da/permalink?xid=be95ed38-f13c-102f-8255-0050568c0263) | matrika | 1763–1787 |  |  | 1 (N 1) |
 | [Ch I 18, inv. č. 6314, zemřelí a oddaní 1759–1784](https://digi.archives.cz/da/permalink?xid=be9653ae-f13c-102f-8255-0050568c0263) | matrika | 1759–1784 |  |  | 1 (O 1) |
 | [Ch I 17, inv. č. 6313, oddaní 1720–1758](https://digi.archives.cz/da/permalink?xid=be965444-f13c-102f-8255-0050568c0263) | matrika | 1720–1758 |  |  | 3 (O 3) |
+| [O, I-O Moravský Beroun, Čabová, Dětřichov nad Bystřicí, Nová Véska, Ondrášov, Sedm Dvorů, Stará Libavá 1740–1775, ř.-kat. farní úřad Moravský Beroun, sign. Dv VIII 11](https://digi.archives.cz/da/permalink?xid=be967e6a-f13c-102f-8255-0050568c0263) | matrika | 1740–1775 |  |  | 2 (O 2) |
+| [O, I-O Moravský Beroun, Čabová, Dětřichov nad Bystřicí, Nová Véska, Ondrášov, Sedm Dvorů, Stará Libavá 1776–1826, ř.-kat. farní úřad Moravský Beroun, sign. Dv VIII 12](https://digi.archives.cz/da/permalink?xid=be967f6e-f13c-102f-8255-0050568c0263) | matrika | 1776–1826 |  |  | 1 (O 1) |
+| [O Karlovec, Nová Pláň 1788–1851, ř.-kat. farní úřad Karlovec, sign. Dv V 3, inv. č. 6205](https://digi.archives.cz/da/permalink?xid=be968dce-f13c-102f-8255-0050568c0263) | matrika | 1788–1851 |  |  | 1 (O 1) |
 | [Henčlov (fara Troubky), O 1790–1872, sign. D XIII 7, inv. č. 6163](https://digi.archives.cz/da/permalink?xid=be96a8f4-f13c-102f-8255-0050568c0263) | matrika | 1790–1872 |  |  | 2 (O 2) |
 | [Henčlov (fara Troubky), N 1788–1885, sign. D XIII 5, inv. č. 6161](https://digi.archives.cz/da/permalink?xid=be96a9d0-f13c-102f-8255-0050568c0263) | matrika | 1788–1885 |  |  | 2 (N 2) |
 | [D V 9, inv. č. 6057, matrika a rejstříky 1841–1872](https://digi.archives.cz/da/permalink?xid=be96d734-f13c-102f-8255-0050568c0263) | matrika | 1841–1872 |  |  | 4 (O 1 Z 3) |
@@ -4061,6 +4085,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Návsí 1896–1908, evang. a. v., sign. ET IV 7 (inv. č. 3846)](https://digi.archives.cz/da/vysledekDetail/be8afbd0-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [Návsí (evang. a. v.), O 1791–1869, sign. ET IV 8 (inv. č. 3847)](https://digi.archives.cz/da/permalink/be8afc66-f13c-102f-8255-0050568c0263) | matrika | 1791–1869 |  |  | 1637 (O 1637) |
 | [Frýdek (fara), Z Frýdek (město) 1902–1929, sign. Fr VII 26, inv. č. 10792, německy](https://digi.archives.cz/da/permalink/be917a1e-f13c-102f-8255-0050568c0263) | matrika | 1902–1929 |  |  | 1 (Z 1) |
+| [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1902–1937, ř.-kat. farní úřad Frýdek, sign. Fr VII 39, inv. č. 13115](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2f6a35b5:1416dd44d60:-7cb6) | matrika | 1902–1937 |  |  | 1 (Z 1) |
 | [Francova Lhota (+ Valašská Senice) N 1787–1854, inv. č. 2497; rejstřík N 1787–1884 inv. č. 2499](https://digi.archives.cz/da/entityDetail/be88112c-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N Uhřičice 1860–1908, fara Kojetín, sign. Km VI 26, inv. č. 11225](https://digi.archives.cz/da/permalink?xid=dd4acd7737c68136:35b157ca:120f9b45c5a:-736d) | matrika | 1860–1908 |  |  | 2 (N 2) |
 | [O Uhřičice 1860–1949, fara Kojetín, sign. Km VI 36, inv. č. 12749](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:262ea947:14854cd873e:-7fba) | matrika | 1860–1949 |  |  | 1 (O 1) |
@@ -4331,13 +4356,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4346,3 +4364,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
