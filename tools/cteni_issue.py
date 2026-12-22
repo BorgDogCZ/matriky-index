@@ -35,6 +35,7 @@ import base64
 import collections
 import csv
 import datetime
+import functools
 import hashlib
 import io
 import json
@@ -162,17 +163,15 @@ def kniha_ok(k):
 
 def kniha_z_issue(issue):
     """(kniha, chyba): <archiv>/<kniha> z názvu issue, jinak z textu (cesta nebo odkaz na portál)."""
-    from z_issue import PORTALY
+    from z_issue import odkazy
     nalezene, jine = [], []
     for zdroj in (issue.get("title") or "", issue.get("body") or ""):
         for archiv, slozka in re.findall(r"(?<![\w/])([a-z]+)/([A-Za-z0-9][A-Za-z0-9._-]{0,79})", zdroj):
             if (KNIHY / archiv / slozka / "kniha.yaml").exists():
                 (nalezene if archiv in ARCHIVY else jine).append(f"{archiv}/{slozka}")
-        for archiv, vzor, slozka_z_id, _ in PORTALY:
-            for m in vzor.finditer(zdroj):
-                k = f"{archiv}/{slozka_z_id(m.group(1))}"
-                if (KNIHY / k / "kniha.yaml").exists():
-                    (nalezene if archiv in ARCHIVY else jine).append(k)
+        for archiv, ident, _, _ in odkazy(zdroj):
+            if slozka := knihy_s_odkazem(KNIHY).get((archiv, ident)):
+                (nalezene if archiv in ARCHIVY else jine).append(f"{archiv}/{slozka}")
         if nalezene or jine:
             break
     nalezene = list(dict.fromkeys(nalezene))
@@ -1171,20 +1170,21 @@ POLE_USEKU = {"roky": re.compile(r"^1\d{3}(–1\d{3})?$"), "typ": re.compile(r"^
 TEXT_USEKU = {"obec": 80, "poznamka": 300}
 
 
+@functools.cache
+def knihy_s_odkazem(knihy):
+    """{(archiv, id knihy na portálu): složka} knih indexu (z_issue.knihy_v_indexu), jednou za běh."""
+    from z_issue import knihy_v_indexu
+    return knihy_v_indexu(knihy)
+
+
 def kniha_z_odkazu(url):
     """<archiv>/<kniha> knihy z indexu, na kterou vede odkaz na portál archivu, jinak None."""
-    import yaml
     from z_issue import id_z_odkazu
     portal = id_z_odkazu(url)
-    if not portal:
+    if not portal or not (slozka := knihy_s_odkazem(KNIHY).get(portal[:2])):
         return None
-    kniha = f"{portal[0]}/{portal[2]}"
-    ky = KNIHY / kniha / "kniha.yaml"
-    if not POLE_PROSBY["kniha"].match(kniha) or not ky.exists():
-        return None
-    meta = yaml.safe_load(ky.read_text(encoding="utf-8")) or {}
-    v_indexu = id_z_odkazu(str(meta.get("url") or ""))
-    return kniha if v_indexu and v_indexu[:2] == portal[:2] else None
+    kniha = f"{portal[0]}/{slozka}"
+    return kniha if POLE_PROSBY["kniha"].match(kniha) else None
 
 
 def zadost_knihy_z_issue(i):
