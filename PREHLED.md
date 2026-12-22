@@ -4,7 +4,7 @@ Stav k 22. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4521 knih** (matrika 4372, sčítání lidu 71, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 708 stran** převedených strojově (PERO OCR), **6 090 260 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **164 766 zápisů přečtených očima**: narození 68384, sňatky 28698, úmrtí 59445, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
+- **164 788 zápisů přečtených očima**: narození 68392, sňatky 28706, úmrtí 59451, převody gruntů 166, soupisy 5777, katastrální mapy 42, jiné 2254
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3072,7 +3072,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N 1868 - 1920, kniha č. 5636, sv. IV, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/11777) | matrika |  |  |  | 1 (N 1) |
 | [Matrika, MZA Acta Publica detail 11783 (vybrané přečtené zápisy)](https://www.mza.cz/actapublica/matrika/detail/11783) | matrika | 1888–1899 |  |  | 2 (N 2) |
 | [Novosedly (fara), O 1877–1942, kniha č. 3108 (Acta Publica id 11817)](https://www.mza.cz/actapublica/matrika/detail/11817) | matrika | 1877–1942 |  |  | 4 (O 4) |
-| [Opisy matrik fary Milotice NO 1688–1691 (opis 105, id 11859)](https://www.mza.cz/actapublica/matrika/detail/11859) | matrika |  |  |  | 25 (N 17 O 8) |
+| [Opisy matrik fary Milotice NO 1688–1691 (opis 105, id 11859)](https://www.mza.cz/actapublica/matrika/detail/11859) | matrika |  |  |  | 26 (N 17 O 9) |
 | [Břeclav Z 1910–1946, kniha č. 2457 (zemřelí)](https://www.mza.cz/actapublica/matrika/detail/11861) | matrika | 1910–1946 |  |  | 2 (Z 2) |
 | [O Vrbice 1864–1945 (fara Kobylí, od 1936 Vrbice), sign. 3660](https://www.mza.cz/actapublica/matrika/detail/11869) | matrika | 1864–1945 |  |  | 1 (O 1) |
 | [N, O, Z Tištín – Koválovice 1887–1920, kniha č. 9806](https://www.mza.cz/actapublica/matrika/detail/11903) | matrika | 1887–1920 |  |  | 3 (Z 3) |
@@ -3458,10 +3458,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Mikulčice O 1793–1852, kniha č. 5617](https://www.mza.cz/actapublica/matrika/detail/5127) | matrika | 1793–1852 |  |  | 1 (O 1) |
 | [O Mikulčice 1793–1852, kniha č. 5618](https://www.mza.cz/actapublica/matrika/detail/5128) | matrika | 1793–1852 |  |  | 1 (O 1) |
 | [Brtnice, kniha 6293, oddaní 1870–1919](https://www.mza.cz/actapublica/matrika/detail/513) | matrika | 1870–1919 |  |  | 1 (O 1) |
-| [Matriky, N 1690 - 1759, O 1691 - 1759, Z 1691 - 1759, kniha č. 5630, sv. I, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5135) | matrika |  |  |  | 17880 (N 8587 O 2097 Z 7196) |
+| [Matriky, N 1690 - 1759, O 1691 - 1759, Z 1691 - 1759, kniha č. 5630, sv. I, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5135) | matrika |  |  |  | 17896 (N 8593 O 2103 Z 7200) |
 | [Matriky, N 1760 - 1845, kniha č. 5631, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5136) | matrika |  |  |  | 7540 (J 2 N 7538) |
-| [Matriky, O 1760 - 1865, kniha č. 5638, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5139) | matrika |  |  |  | 2162 (O 2162) |
-| [Matriky, Z 1760 - 1863, kniha č. 5642, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5140) | matrika |  |  |  | 8015 (Z 8015) |
+| [Matriky, O 1760 - 1865, kniha č. 5638, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5139) | matrika |  |  |  | 2163 (O 2163) |
+| [Matriky, Z 1760 - 1863, kniha č. 5642, sv. II, původce Milotice](https://www.mza.cz/actapublica/matrika/detail/5140) | matrika |  |  |  | 8017 (Z 8017) |
 | [Matriky, N 1785 - 1807, kniha č. 5647, sv. I, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5142) | matrika |  |  |  | 1244 (N 1244) |
 | [Matriky, N 1808 - 1829, kniha č. 5648, sv. II, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5143) | matrika |  |  |  | 1317 (N 1316 O 1) |
 | [Matriky, N 1830 - 1855, kniha č. 5649, sv. III, původce Mistřín](https://www.mza.cz/actapublica/matrika/detail/5144) | matrika |  |  |  | 1898 (J 1 N 1897) |
@@ -3489,7 +3489,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Šardice O 1791–1840 (kniha 5876)](https://www.mza.cz/actapublica/matrika/detail/5261) | matrika | 1791–1840 |  |  | 2 (O 2) |
 | [Z Šardice 1791–1854, kniha č. 5880 (Šardice do 1828 sn. 1–90, Karlín sn. 90–130, rejstřík sn. 131–156)](https://www.mza.cz/actapublica/matrika/detail/5263) | matrika | 1791–1854 |  |  | 2 (Z 2) |
 | [N/O/Z Věteřov 1789–1856, kniha č. 5947 (oddaní sn. 1–61, narození 62–197, zemřelí 198–291; rejstřík v kn. 5957)](https://www.mza.cz/actapublica/matrika/detail/5354) | matrika | 1789–1856 |  |  | 6 (N 3 O 2 Z 1) |
-| [N 1759 - 1829, O 1759 - 1829, Z 1759 - 1829, kniha č. 5961, sv. I, původce Vlkoš u Kyjova](https://www.mza.cz/actapublica/matrika/detail/5357) | matrika |  |  |  | 7 (N 6 O 1) |
+| [N 1759 - 1829, O 1759 - 1829, Z 1759 - 1829, kniha č. 5961, sv. I, původce Vlkoš u Kyjova](https://www.mza.cz/actapublica/matrika/detail/5357) | matrika |  |  |  | 9 (N 8 O 1) |
 | [N Vlkoš 1830–1878 (s rejstříkem), kniha č. 5962](https://www.mza.cz/actapublica/matrika/detail/5358) | matrika | 1830–1878 |  |  | 2 (N 2) |
 | [Žarošice N 1657–1701, O 1661–1701, Z 1663–1701, kniha č. 6017 (fara Žarošice, vč. Násedlovic)](https://www.mza.cz/actapublica/matrika/detail/5386) | matrika | 1657–1701 |  |  | 2 (N 1 O 1) |
 | [Žarošice N, O, Z 1702–1745, kniha č. 6018 (fara Žarošice, vč. Násedlovic)](https://www.mza.cz/actapublica/matrika/detail/5387) | matrika | 1702–1745 |  |  | 2 (N 1 O 1) |
@@ -4593,6 +4593,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4601,10 +4608,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
