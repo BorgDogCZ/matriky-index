@@ -76,12 +76,26 @@ tools/
 
 Složka `knihy/<archiv>/`: `portafontium` (SOA Plzeň; snímek = pořadí snímku na portálu, jak ho ukazuje prohlížeč a jak ho píše Mapa
 matrik, ne číslo souboru obrázku – soubory mají mezery i vložené listy, převod dává `snimky.tsv` knihy z
-`tools/scan/pf_snimky.py`), `soapraha` (eBadatelna, kniha = id matriky), `soatrebon`, `vca`, `zayt`, `nacr`,
+`tools/scan/pf_snimky.py`), `soapraha` (eBadatelna, kniha = id matriky), `soatrebon`,
+`soalitomerice` (digitální badatelna SOA Litoměřice; `url` = trvalý odkaz
+`https://digi.soalitomerice.cz/digitalnibadatelna/permalink/<id>`, jak ho badatelna dává pod „Přímý odkaz na záznam“;
+kniha viz níže), `vca` (ARON, `url` = `https://aron.vychodoceskearchivy.cz/apu/<uuid>`; kniha viz níže), `zayt`, `nacr`,
 `mza` (Acta Publica, kniha = id z adresy matrika/detail/<id>; kolizi čísla se sčítací sadou řeší přípona, např. `10024-matrika`), `ahmp`, `familysearch` (kniha = číslo DGS),
-`zaopava`, `konskripce` (policejní přihlášky NA), `cuzk` (indikační skici stabilního katastru, kniha = id rastru
+`zaopava` (digitální badatelna ZA Opava, `url` = `https://digi.archives.cz/da/permalink?xid=<id>`; kniha viz níže),
+`konskripce` (policejní přihlášky NA), `cuzk` (indikační skici stabilního katastru, kniha = id rastru
 z adresy ags.cuzk.gov.cz/archiv/openmap.html?typ=skicic&idrastru=<id>; čtou se v prohlížeči archivu map ČÚZK),
 `ndk` (Národní digitální knihovna, noviny; kniha = titul a ročník, snímek = strana ročníku), `zob` (fotodokumentace
 židovských hřbitovů Židovské obce Brno, cemeteries.zob.cz; kniha = hřbitov, snímek = číslo hrobu, řádek = náhrobek typu Z).
+
+**Kniha podle id v adrese** (`vca`, `zaopava`, `soalitomerice`). Nástroj nejdřív hledá knihu v indexu podle `url`
+(každá kniha s adresou je v [data/knihy.json](https://pe-pan.github.io/matriky-index/data/knihy.json) na webu) a zápisy
+přidá do její složky, ať se jmenuje jakkoli. Teprve knihu, která v indexu není, pojmenuje podle id v adrese: u uuid
+jeho prvních 8 znaků malými písmeny (`14324801`), u staršího id `<počítač>:<běh>:<čas>:<počitadlo>` poslední dvě
+části, dvojtečka nahrazená pomlčkou a minus počitadla ponechané (`09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0` →
+`12216bae987--7ce0`; počitadlo jde od záporných čísel ke kladným, `…:7ce0` je jiná kniha). Dřívější složky VČA
+(`sign-…`) a ZA Opava (podle signatury) se nepřejmenovávají. Signatura patří do pole `signatura`. `tools/kontrola.py`
+hlídá, že nová kniha má složku podle pravidla (u Litoměřic každá kniha) a že žádná jiná kniha téhož archivu nemá
+v adrese stejné id.
 
 ## Signatura a indexy jinde
 

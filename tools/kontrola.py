@@ -177,6 +177,38 @@ def rel(p):
     return p.relative_to(ROOT).as_posix()
 
 
+UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
+STARSI_ID = re.compile(r"-?[0-9a-f]+:-?[0-9a-f]+:[0-9a-f]+:-?[0-9a-f]+")
+# Adresa se porovnává převedená na malá písmena.
+ID_V_URL = {"vca": re.compile(r"/apu/([0-9a-f-]{32,36})"),
+            "zaopava": re.compile(r"(?:[?&]xid=|/da/(?:permalink|vysledekdetail|entitydetail)/)([^/?&#]+)"),
+            "soalitomerice": re.compile(r"/digitalnibadatelna/(?:permalink|vysledekdetail)/([^/?#]+)")}
+ARCHIVY_S_ID = tuple(ID_V_URL)
+
+
+def id_knihy(archiv, url):
+    """Id knihy z adresy na portálu archivu: uuid bez pomlček, nebo starší id <počítač>:<běh>:<čas>:<počitadlo>;
+    jinak None."""
+    vzor = ID_V_URL.get(archiv)
+    if not vzor or not (m := vzor.search(str(url or "").lower())):
+        return None
+    i = m[1].replace("%3a", ":")
+    if UUID.fullmatch(i):
+        return i.replace("-", "")
+    return i if STARSI_ID.fullmatch(i) else None
+
+
+def klic_knihy(id_):
+    """Složka knihy z id (formát v docs/FORMAT.md): u uuid prvních 8 znaků, u staršího id čas a počitadlo.
+
+    Počitadlo jde od záporných čísel ke kladným, proto minus zůstává (12216bae987--7ce0 a 12216bae987-7ce0 jsou
+    různé knihy)."""
+    if ":" not in id_:
+        return id_[:8]
+    _, _, cas, pocitadlo = id_.split(":")
+    return f"{cas}-{pocitadlo}"
+
+
 def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
     """d = knihy/<archiv>/<kniha>; prisne = kniha je v pull requestu, chybějící popis je chyba;
     pridane = {cesta souboru: čísla přidaných řádků}; nova = pull request knihu zakládá."""
@@ -209,17 +241,25 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
             h.chyba(rel(ky), "kniha.yaml musí být slovník polí (archiv, kniha, nazev, url…)")
             meta = {}
         url = meta.get("url")
-        if url and (jinde := [k for k in urls_v_indexu().get(normalizuj_url(url), []) if k != f"{archiv}/{kniha}"]):
+        if url and (jinde := [k for k in urls_v_indexu().get(klic_url(archiv, url), []) if k != f"{archiv}/{kniha}"]):
             if nova:
-                h.chyba(rel(ky), f"kniha s touto url už v indexu je ({', '.join(jinde)}) – zápisy patří tam")
+                h.chyba(rel(ky), f"kniha s touto url (nebo stejným id v url) už v indexu je ({', '.join(jinde)}) "
+                                 "– zápisy patří tam")
             elif not prisne:
-                h.varuj(rel(ky), f"stejnou url má i {', '.join(jinde)}")
+                h.varuj(rel(ky), f"stejnou url (nebo stejné id v url) má i {', '.join(jinde)}")
         # U MZA je složka id knihy z adresy matrika/detail/<id>, aby se stejná kniha nezaložila dvakrát.
         # Stejné číslo mají i sčítací sady (scitacioperaty/digisada/detail/<id>); matrika s kolidujícím
         # číslem nese příponu za pomlčkou (10024-matrika).
         if (archiv == "mza" and (m := re.search(r"/detail/(\d+)", str(url or "")))
                 and kniha != m[1] and not kniha.startswith(m[1] + "-")):
             h.chyba(rel(ky), f"složka knihy MZA má být id z url ({m[1]}), případně s příponou za pomlčkou, ne „{kniha}“")
+        # Složky dřívějších knih VČA a ZA Opava (sign-…, signatury) se nepřejmenovávají; pravidlo platí pro nové knihy.
+        if archiv == "soalitomerice" and url and not id_knihy(archiv, url):
+            h.chyba(rel(ky), "url knihy SOA Litoměřice má být trvalý odkaz "
+                             "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/<id>")
+        if ((archiv == "soalitomerice" or (nova and archiv in ARCHIVY_S_ID)) and (i := id_knihy(archiv, url))
+                and kniha != (klic := klic_knihy(i))):
+            h.chyba(rel(ky), f"složka knihy má být klíč z id v url ({klic}), ne „{kniha}“ (docs/FORMAT.md, Archivy)")
         if meta.get("archiv") not in (None, archiv):
             h.chyba(rel(ky), f"archiv „{meta.get('archiv')}“ nesouhlasí se složkou „{archiv}“")
         if meta.get("kniha") not in (None, kniha):
@@ -348,11 +388,18 @@ def normalizuj_url(url):
     return re.sub(r"^http://", "https://", str(url).strip()).rstrip("/").lower()
 
 
+def klic_url(archiv, url):
+    """Podle čeho se pozná tatáž kniha: id z adresy u archivů, které ho v adrese mají (tatáž kniha mívá adresu
+    v několika podobách), jinak normalizovaná adresa."""
+    i = id_knihy(archiv, url)
+    return f"{archiv}:{i}" if i else normalizuj_url(url)
+
+
 _URLS = None
 
 
 def urls_v_indexu():
-    """{normalizovaná url: [archiv/kniha, …]} všech knih v indexu."""
+    """{klic_url: [archiv/kniha, …]} všech knih v indexu."""
     global _URLS
     if _URLS is None:
         _URLS = collections.defaultdict(list)
@@ -362,7 +409,7 @@ def urls_v_indexu():
             except yaml.YAMLError:
                 continue
             if isinstance(meta, dict) and meta.get("url"):
-                _URLS[normalizuj_url(meta["url"])].append(f"{ky.parent.parent.name}/{ky.parent.name}")
+                _URLS[klic_url(ky.parent.parent.name, meta["url"])].append(f"{ky.parent.parent.name}/{ky.parent.name}")
     return _URLS
 
 

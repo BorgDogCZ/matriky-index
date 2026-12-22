@@ -54,6 +54,7 @@ ARCHIVY = {
     "soapraha": ("SOA Praha (eBadatelna)", "střední Čechy"),
     "ahmp": ("Archiv hl. m. Prahy", "Praha"),
     "konskripce": ("NA – pražské policejní přihlášky", "Praha"),
+    "soalitomerice": ("SOA Litoměřice (digitální badatelna)", "severní Čechy"),
     "vca": ("SOA Zámrsk (VČA, ARON)", "východní Čechy"),
     "mza": ("Moravský zemský archiv (Acta Publica)", "jižní Morava"),
     "zaopava": ("Zemský archiv v Opavě", "severní Morava a Slezsko"),
