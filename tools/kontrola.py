@@ -178,10 +178,11 @@ def rel(p):
 
 
 UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}")
-STARSI_ID = re.compile(r"[0-9a-f]+:[0-9a-f]+:[0-9a-f]+:-?[0-9a-f]+")
+STARSI_ID = re.compile(r"-?[0-9a-f]+:-?[0-9a-f]+:[0-9a-f]+:-?[0-9a-f]+")
+# Adresa se porovnává převedená na malá písmena.
 ID_V_URL = {"vca": re.compile(r"/apu/([0-9a-f-]{32,36})"),
-            "zaopava": re.compile(r"[?&]xid=([^&#]+)"),
-            "soalitomerice": re.compile(r"/digitalnibadatelna/(?:permalink|vysledekDetail)/([^/?#]+)")}
+            "zaopava": re.compile(r"(?:[?&]xid=|/da/(?:permalink|vysledekdetail|entitydetail)/)([^/?&#]+)"),
+            "soalitomerice": re.compile(r"/digitalnibadatelna/(?:permalink|vysledekdetail)/([^/?#]+)")}
 ARCHIVY_S_ID = tuple(ID_V_URL)
 
 
