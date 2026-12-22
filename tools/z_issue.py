@@ -8,8 +8,11 @@ typ, obec, osoby, ostatni, jistota. Sloupec cetl je u všech zápisů text pole 
 Pole „Prosba“ (jen z formuláře zápisu na webu) nese číslo prosby o přečtení; popis pull requestu ho uvede, aby po
 sloučení workflow prosba-precteno.yml dal žadateli vědět.
 
-Text issue je nedůvěryhodný: skript z něj jen zapisuje do knihy/<archiv>/<kniha>/ (složka vzniká z odkazu podle
-vzorů níže, nikdy z volného textu) a co z něj vrací do komentářů, escapuje.
+Kniha se hledá nejdřív v indexu podle id v odkazu (docs/FORMAT.md, „Kniha podle id v adrese“); složku z id dostane
+jen kniha, která v indexu ještě není.
+
+Text issue je nedůvěryhodný: skript z něj jen zapisuje do knihy/<archiv>/<kniha>/ (složka vzniká z id v odkazu,
+nikdy z volného textu) a co z něj vrací do komentářů, escapuje.
 Návratový kód: 0 převedeno (pr.md), 1 chyby ve formuláři (chyby.md), 2 issue není z formuláře, nic se nedělá.
 """
 import html
@@ -20,6 +23,10 @@ from pathlib import Path
 
 import yaml
 
+# Běží s -I; id knih bere z kontrola.py ve vlastní složce, aby knihu poznal stejně jako kontrola.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kontrola import id_knihy, klic_knihy  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
 HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
@@ -29,7 +36,6 @@ POLE_PROSBA = "Prosba"
 MAX_ZAPISU = 10000
 ZWSP = "\u200b"
 
-UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 # (archiv, vzor odkazu, složka z id, kanonická url z id). Id je celé id knihy na portálu; složka nové knihy se
 # odvodí z id stejně jako u knih, které už v indexu jsou.
 PORTALY = [
@@ -43,13 +49,21 @@ PORTALY = [
      lambda i: i.split("/")[1], "https://www.portafontium.eu/register/{}"),
     ("soatrebon", re.compile(r"digi\.ceskearchivy\.cz/(\d+)(?=[/?#]|$)"),
      lambda i: i, "https://digi.ceskearchivy.cz/{}"),
-    ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/apu/({UUID})", re.I),
-     lambda i: i[:8].lower(), "https://aron.vychodoceskearchivy.cz/apu/{}"),
-    ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/)({UUID})", re.I),
-     lambda i: i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
     ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
 ]
+# (archiv, vzor adresy portálu, kanonická url z id). U těchto archivů id z adresy i složku nové knihy dávají
+# id_knihy a klic_knihy z kontrola.py; vzor jen najde adresu v textu.
+ADRESA = r"[^\s|<>\"'`()\[\]{}]+"
+PORTALY_S_ID = [
+    ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/{ADRESA}", re.I), "https://aron.vychodoceskearchivy.cz/apu/{}"),
+    ("zaopava", re.compile(rf"digi\.archives\.cz/da/{ADRESA}", re.I), "https://digi.archives.cz/da/permalink?xid={}"),
+    ("soalitomerice", re.compile(rf"digi\.soalitomerice\.cz/digitalnibadatelna/{ADRESA}", re.I),
+     "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{}"),
+]
+ARCHIVY_S_ID = {archiv for archiv, _, _ in PORTALY_S_ID}
+# Interpunkce, kterou věta nebo Markdown přilepí na konec adresy; id knihy jí nikdy nekončí.
+ZA_ADRESOU = ".,;:!?*_"
 ARCHIV_KNIHA = re.compile(r"^([a-z]+)/([A-Za-z0-9][A-Za-z0-9._-]{0,79})(?=\s|$)")
 ROKY = re.compile(r"\b(1[0-9]{3})\s*[–-]\s*(1[0-9]{3})\b")
 DATUM = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -66,19 +80,32 @@ def pole_formulare(telo):
     return {m[1].strip(): m[2].strip() for m in re.finditer(r"^### (.+?)\n(.*?)(?=^### |\Z)", telo, re.S | re.M)}
 
 
+def id_v_adrese(i):
+    """Id knihy, jak ho píše adresa portálu: uuid s pomlčkami, starší id beze změny."""
+    return i if ":" in i else "-".join((i[:8], i[8:12], i[12:16], i[16:20], i[20:]))
+
+
+def odkazy(text):
+    """(archiv, id, složka, kanonická url) každého známého odkazu v textu, po archivech v pořadí vzorů."""
+    for archiv, vzor, slozka, url in PORTALY:
+        for m in vzor.finditer(text):
+            ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
+            yield archiv, ident, slozka(m[1]), url.format(ident)
+    for archiv, vzor, url in PORTALY_S_ID:
+        for m in vzor.finditer(text):
+            if ident := id_knihy(archiv, m[0].rstrip(ZA_ADRESOU)):
+                yield archiv, ident, klic_knihy(ident), url.format(id_v_adrese(ident))
+
+
 def id_z_odkazu(text):
     """(archiv, id, složka, kanonická url) podle prvního známého odkazu v textu, jinak None."""
-    for archiv, vzor, slozka, url in PORTALY:
-        if m := vzor.search(text):
-            ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
-            return archiv, ident, slozka(m[1]), url.format(ident)
-    return None
+    return next(odkazy(text), None)
 
 
-def knihy_v_indexu():
+def knihy_v_indexu(knihy=KNIHY):
     """{(archiv, id knihy na portálu): složka} knih, které už v indexu jsou; složka se z url odvodit nemusí."""
     znamo = {}
-    for ky in KNIHY.glob("*/*/kniha.yaml"):
+    for ky in sorted(knihy.glob("*/*/kniha.yaml")):
         try:
             meta = yaml.safe_load(ky.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError:
@@ -128,6 +155,13 @@ def nacti(zapisy, znamo):
             popis = re.sub(r"https?://\S+", " ", radek).strip(" \t|,;:–-")
             if (archiv, ident) in znamo:
                 kniha = {"archiv": archiv, "kniha": znamo[(archiv, ident)], "nova": False, "radky": []}
+            elif archiv in ARCHIVY_S_ID and (KNIHY / archiv / slozka / "kniha.yaml").exists():
+                # Kniha s tímto id v indexu není, ale složka z id ano: patří jiné knize se stejně začínajícím id.
+                # Jen u těchto archivů: jinde mívá kniha v url jiný tvar adresy a složka může být táž kniha.
+                chyby.append(f"řádek {n}: složka {archiv}/{slozka}, kterou by kniha dostala z id v odkazu, v indexu "
+                             f"už patří jiné knize – tuto knihu založí správce, napište to prosím do issue")
+                kniha = None
+                continue
             elif not popis:
                 chyby.append(f"řádek {n}: kniha {archiv}/{slozka} v indexu ještě není – za odkaz napište její název "
                              f"a roky (např. „Poděbrady 71, Z 1893–1909“)")

@@ -529,5 +529,77 @@ with tempfile.TemporaryDirectory() as _t:
     prepisy.INDEX = _puvodni
 over(_prepsal == ["Jan + claude-opus-5-5/high 2026-12-18", "Eva 2026-12-19"], "oprava jména přepisujícího nahradí jeho řádky")
 
+# kniha podle id v adrese (docs/FORMAT.md): vca, zaopava a soalitomerice ve všech tvarech adresy, jako kontrola.py
+sys.path.insert(0, str(INDEX / "tools"))
+import cteni_issue  # noqa: E402
+import z_issue  # noqa: E402
+ARON = "https://aron.vychodoceskearchivy.cz/apu/1215ac03-cbfc-4b1c-9f7f-0a0ebf8f4f45"
+XID = "be930f8c-f13c-102f-8255-0050568c0263"
+STARSI = "29e3f91ac933f2f4:-2641c770:149084a24a7:-7d62"
+LIT = "09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0"
+LIT_URL = f"https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{LIT}"
+
+
+def _odkaz(text):
+    return (z_issue.id_z_odkazu(text) or (None,) * 4)
+
+
+over({_odkaz(u)[:3] for u in (ARON, ARON.upper(), f"{ARON}/dao/1215ac03-cbfc-4b1c-9f7f-0a0ebf8f4f45/file/abc",
+                              f"<{ARON}>")}
+     == {("vca", "1215ac03cbfc4b1c9f7f0a0ebf8f4f45", "1215ac03")} and _odkaz(ARON)[3] == ARON,
+     "odkaz ARON: id, složka a trvalý odkaz z kontrola.py, i velkými písmeny a s cestou k souboru")
+over({_odkaz(f"https://digi.archives.cz/da/{t}") for t in (f"permalink?xid={XID}", f"permalink/{XID}/12345",
+                                                            f"vysledekDetail/{XID}", f"entityDetail/{XID}?actualDetailTab=x")}
+     == {("zaopava", XID.replace("-", ""), "be930f8c", f"https://digi.archives.cz/da/permalink?xid={XID}")},
+     "odkaz ZA Opava s uuid: permalink?xid=, permalink/, vysledekDetail/ i entityDetail/ dají tutéž knihu")
+over({_odkaz(f"https://digi.archives.cz/da/{t}") for t in (f"permalink?xid={STARSI}", f"entityDetail/{STARSI}",
+                                                            "permalink/" + STARSI.replace(":", "%3A"))}
+     == {("zaopava", STARSI, "149084a24a7--7d62", f"https://digi.archives.cz/da/permalink?xid={STARSI}")},
+     "odkaz ZA Opava se starším id (minus i ve druhé části): složka z času a počitadla")
+over({_odkaz(t) for t in (LIT_URL, LIT_URL.replace("permalink", "vysledekDetail") + "?tab=1", f"[L134/6]({LIT_URL}), Roudnice",
+                          f"{LIT_URL}.")}
+     == {("soalitomerice", LIT, "12216bae987--7ce0", LIT_URL)}
+     and _odkaz("https://digi.soalitomerice.cz/digitalnibadatelna/permalink/14324801-c7de-4efa-93ab-e1a46b95a0dd")[2:]
+     == ("14324801", "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/14324801-c7de-4efa-93ab-e1a46b95a0dd"),
+     "odkaz SOA Litoměřice: permalink i vysledekDetail, trvalý odkaz /permalink/<id>, interpunkce za adresou")
+over(_odkaz("https://digi.soalitomerice.cz/digitalnibadatelna/") == (None,) * 4
+     and _odkaz("https://aron.vychodoceskearchivy.cz/apu/hledani") == (None,) * 4, "adresa portálu bez id knihy nedá knihu")
+
+with tempfile.TemporaryDirectory() as _t:
+    _knihy = Path(_t)
+    for _k, _url in (("vca/sign-120-1", ARON), ("zaopava/su-xiv-19", f"https://digi.archives.cz/da/permalink?xid={XID}"),
+                     ("zaopava/vk-vii-19", f"https://digi.archives.cz/da/entityDetail/{STARSI}"),
+                     ("soalitomerice/12216bae987--7ce0", LIT_URL),
+                     ("vca/0c5e6f1a", "https://aron.vychodoceskearchivy.cz/apu/0c5e6f1a-1234-4abc-8def-0123456789ab")):
+        (_knihy / _k).mkdir(parents=True)
+        (_knihy / _k / "kniha.yaml").write_text(f'archiv: "{_k.split("/")[0]}"\nurl: "{_url}"\n', encoding="utf-8")
+    _puvodni_z, _puvodni_c, z_issue.KNIHY, cteni_issue.KNIHY = z_issue.KNIHY, cteni_issue.KNIHY, _knihy, _knihy
+    try:
+        _znamo = z_issue.knihy_v_indexu(_knihy)
+        _knihy_z, _chyby_z = z_issue.nacti("\n".join((
+            f"https://digi.archives.cz/da/vysledekDetail/{XID}", "57L\t1808-09-11\tZ\tBušín 58\tzemřelý: Franz\t\tvysoká",
+            f"{ARON}/dao/x", "463L\t1773-02-14\tO\tPohoří\tženich: Georgius\t\tstřední",
+            f"https://digi.archives.cz/da/permalink/{STARSI}", "1R\t1800-01-01\tN\t\tdítě: Jan\t\tvysoká",
+            LIT_URL.replace("permalink", "vysledekDetail"), "2L\t1801-01-01\tN\t\tdítě: Anna\t\tvysoká",
+            "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc "
+            "Roudnice N 1784–1847", "3R\t1802-01-01\tN\t\tdítě: Josef\t\tvysoká",
+            "https://aron.vychodoceskearchivy.cz/apu/0c5e6f1a-9999-4abc-8def-0123456789ab Lhota Z 1800–1820",
+            "4L\t1803-01-01\tZ\t\tzemřelý: Jan\t\tvysoká")), _znamo)
+        over([(k["archiv"], k["kniha"], k["nova"]) for k in _knihy_z]
+             == [("zaopava", "su-xiv-19", False), ("vca", "sign-120-1", False), ("zaopava", "vk-vii-19", False),
+                 ("soalitomerice", "12216bae987--7ce0", False), ("soalitomerice", "12216bae987--7cdc", True)]
+             and _knihy_z[-1]["url"] == LIT_URL.replace("-7ce0", "-7cdc") and _knihy_z[-1]["roky"] == "1784–1847",
+             "formulář Nové čtení: kniha z indexu podle id v jakémkoli tvaru adresy (i složka podle signatury), "
+             "nová kniha pod složkou z id s trvalým odkazem")
+        over(len(_chyby_z) == 2 and "vca/0c5e6f1a" in _chyby_z[0] and "jiné knize" in _chyby_z[0]
+             and "zápis bez knihy" in _chyby_z[1],
+             "nová kniha, jejíž složka z id už patří jiné knize, se odmítne")
+        over(cteni_issue.kniha_z_odkazu(f"https://digi.archives.cz/da/entityDetail/{XID}") == "zaopava/su-xiv-19"
+             and cteni_issue.kniha_z_odkazu(LIT_URL.replace("permalink", "vysledekDetail")) == "soalitomerice/12216bae987--7ce0"
+             and cteni_issue.kniha_z_odkazu("https://aron.vychodoceskearchivy.cz/apu/0c5e6f1a-9999-4abc-8def-0123456789ab")
+             is None, "žádost o knihu: kniha z indexu podle id, i ve složce podle signatury")
+    finally:
+        z_issue.KNIHY, cteni_issue.KNIHY = _puvodni_z, _puvodni_c
+
 print(f"\n{'všechno prošlo' if not chyby else f'{len(chyby)} chyb'}")
 sys.exit(1 if chyby else 0)
